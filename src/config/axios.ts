@@ -4,15 +4,16 @@ const API_BASE_URL = import.meta.env.VITE_API_URL;
 
 const api = axios.create({
     baseURL: API_BASE_URL,
-    withCredentials: true
+    headers: { 'Access-Control-Allow-Credentials': '*' }
 });
 
 api.interceptors.request.use(
     (config) => {
         const accessToken = localStorage.getItem('accessToken');
-
+        
         if(accessToken) {
             config.headers.Authorization = 'Bearer ${accessToken}';
+            
         }
 
         return config;

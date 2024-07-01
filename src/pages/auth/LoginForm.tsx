@@ -7,8 +7,8 @@ interface LoginFormProps {
 }
 
 export default function LoginForm({ onSuccess }: LoginFormProps) {
-  const [credentials, setCredentials] = useState({
-    userName: '',
+    const [credentials, setCredentials] = useState({
+    username: '',
     password: ''
   });
 
@@ -22,12 +22,13 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     
-    api.post('/Login', credentials)
+    api.post('/login', { UserName: credentials.username, Password: credentials.password })
       .then((response) => {
         const token = response.data.token;
         localStorage.setItem('accessToken', token);
         onSuccess();
-      }).catch((error) => console.log(error));
+      })
+      .catch((error) => console.log(error));
   };
 
   return (
@@ -37,8 +38,8 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
           <label>Username:</label>
           <input
             type="text"
-            name="userName"
-            value={credentials.userName}
+            name="username"
+            value={credentials.username}
             onChange={handleChange}
             required
           />
