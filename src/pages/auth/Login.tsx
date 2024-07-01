@@ -4,7 +4,7 @@ import LoginForm from "src/pages/auth/LoginForm";
 
 export default function Login() {
     const navigate = () => {
-        api.get('/user')
+        api.get('/users')
             .then((response) => console.log(response))
             .catch((error) => console.log(error));
     };
