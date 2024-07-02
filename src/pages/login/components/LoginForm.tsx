@@ -1,13 +1,15 @@
 
-import api from "src/config/axios";
 import React, { useState } from "react";
+import useAuth from "src/hooks/useAuth";
 
 interface LoginFormProps {
   onSuccess: () => void;
 }
 
 export default function LoginForm({ onSuccess }: LoginFormProps) {
-    const [credentials, setCredentials] = useState({
+  const auth = useAuth();
+  
+  const [credentials, setCredentials] = useState({
     username: '',
     password: ''
   });
@@ -22,13 +24,12 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     
-    api.post('/login', { UserName: credentials.username, Password: credentials.password })
-      .then((response) => {
-        const token = response.data.token;
-        localStorage.setItem('accessToken', token);
-        onSuccess();
+    auth.login({ 
+        Username: credentials.username,
+        Password: credentials.password 
       })
-      .catch((error) => console.log(error));
+      .then(() => onSuccess())
+      .catch((error) => console.log(error))
   };
 
   return (
