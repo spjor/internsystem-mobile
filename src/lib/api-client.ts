@@ -1,23 +1,21 @@
 import axios from "axios";
-import { getAccessToken } from "src/utils/tokens";
+import { getAccessToken } from "./token-storage";
 
-const API_BASE_URL = process.env.VITE_API_URL;
+const API_BASE_URL = import.meta.env.VITE_API_URL;
 
 const api = axios.create({
     baseURL: API_BASE_URL,
     headers: { 'Access-Control-Allow-Credentials': '*' }
 });
 
-// Adds jwt access token to request headers (if token exists)
+/* Adds jwt access token to request headers (if token exists) */
 api.interceptors.request.use(
     async (config) => {
         const accessToken = getAccessToken();
         
         if(accessToken) {
-            config.headers.Authorization = 'Bearer ${accessToken}';    
+            config.headers.Authorization = `Bearer ${accessToken}`;    
         }
-
-        console.log(config)
 
         return config;
     },

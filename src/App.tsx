@@ -1,23 +1,32 @@
 import 'src/index.css'
 import '@fontsource/roboto';
-import Login from 'src/pages/login/Login';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import Dashboard from 'src/pages/dashboard/Dashboard';
-import PrivateRoutes from 'src/components/PrivateRoutes';
+import Information from './routes/information/information';
+import AuthProvider from './lib/auth-provider';
+import Login from './routes/login/login';
+import RootLayout from './components/layouts/root-layout';
+import InsiderLayout from './components/layouts/insider-layout';
+import Events from './routes/events/events';
+import Volunteers from './routes/volunteers/volunteers';
+import Dashboard from './routes/dashboard/dashboard';
 
-function App() {  
+export default function App() {  
   return (
-    <div>
-      <BrowserRouter>
-        <Routes>
-            <Route element={<PrivateRoutes isAllowed={true} redirectPath='/login' />}>
-              <Route path="/" element={<Dashboard />} />
-            </Route>
+    <BrowserRouter>
+      <AuthProvider>
+        <RootLayout>
+          <Routes>
             <Route path='/login' element={<Login />} />  
-        </Routes>
-      </BrowserRouter>
-    </div>
+            <Route element={<InsiderLayout/>}>
+              <Route index element={<Dashboard />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/information" element={<Information />} />
+              <Route path="/events" element={<Events />} />
+              <Route path="/volunteers" element={<Volunteers />} />
+            </Route>
+          </Routes>
+        </RootLayout>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
-
-export default App;
