@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getAccessToken } from "./token-storage";
+import { getAccessToken } from "src/lib/token-storage";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL;
 

@@ -1,14 +1,14 @@
 import 'src/index.css'
 import '@fontsource/roboto';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import Information from './routes/information/information';
-import AuthProvider from './lib/auth-provider';
-import Login from './routes/login/login';
-import RootLayout from './components/layouts/root-layout';
-import InsiderLayout from './components/layouts/insider-layout';
-import Events from './routes/events/events';
-import Volunteers from './routes/volunteers/volunteers';
-import Dashboard from './routes/dashboard/dashboard';
+import Information from 'src/routes/information/information';
+import AuthProvider from 'src/lib/auth-provider';
+import Login from 'src/routes/login/login';
+import RootLayout from 'src/components/layouts/root-layout';
+import InsiderLayout from 'src/components/layouts/insider-layout';
+import Events from 'src/routes/events/events';
+import Volunteers from 'src/routes/volunteers/volunteers';
+import Dashboard from 'src/routes/dashboard/dashboard';
 
 export default function App() {  
   return (
