@@ -1,7 +1,7 @@
 
-import PrivateRoute from "src/components/private-route";
-import Navbar from "src/components/navbar/navbar";
+import Navbar from "src/components/navbar";
 import useAuth from "src/hooks/use-auth";
+import PrivateRoute from "../private-route";
 
 export default function InsiderLayout() {
     const { isAuthenticated } = useAuth();

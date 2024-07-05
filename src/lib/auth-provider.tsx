@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { clearAccessToken, getAccessToken, storeAccessToken } from "src/lib/token-storage";
-import api from "src/lib/api-client";
 import { createContext } from "react";
+import api from "src/lib/api-client";
 
 export type Auth = {
     login: (username: string, password: string) => Promise<void>,
@@ -25,12 +25,10 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         const response = await api.post('/login', payload);
 
         storeAccessToken(response.data.token);
-        console.log(`Login - token: ${getAccessToken()}`)
     }
 
     const logout = () => {
         clearAccessToken();
-        console.log(`Logout - token: ${getAccessToken()}`)
         navigate('/login');
     }
 

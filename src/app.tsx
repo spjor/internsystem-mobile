@@ -3,14 +3,14 @@ import '@fontsource/roboto';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import AuthProvider from 'src/lib/auth-provider';
 import RootLayout from 'src/components/layouts/root-layout';
-import InsiderLayout from 'src/components/layouts/insider-layout';
+import InsiderLayout from 'src/components/layouts/default-layout';
 import React from 'react';
 
-const Login = React.lazy(() => import('src/routes/login/login'))
-const Dashboard = React.lazy(() => import('src/routes/dashboard/dashboard'))
-const Information = React.lazy(() => import('src/routes/information/information'))
-const Events = React.lazy(() => import('src/routes/events/events'))
-const Users = React.lazy(() => import('src/routes/users/users'))
+const Login = React.lazy(() => import('src/routes/login'))
+const Dashboard = React.lazy(() => import('src/routes/dashboard'))
+const Information = React.lazy(() => import('src/routes/information'))
+const Events = React.lazy(() => import('src/routes/events'))
+const Users = React.lazy(() => import('src/routes/users'))
 
 export default function App() {  
   return (

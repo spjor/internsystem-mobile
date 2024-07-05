@@ -16,9 +16,9 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
     const navigate = useNavigate();
     const { isAuthenticated, login } = useAuth();
     const { register, handleSubmit } = useForm<LoginFormValues>();
-    
+
     if(isAuthenticated()) {
-        navigate("/login");
+        navigate("/");
     }
 
     const onSubmit = (data: LoginFormValues) => login(data.phone, data.password).then(onSuccess);

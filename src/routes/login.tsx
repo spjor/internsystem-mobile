@@ -1,7 +1,7 @@
 import { Navigate, useNavigate } from "react-router-dom";
 import logo_burgundy from 'src/images/logo/kronbar_burgundy_no_name_150.png';
 import { Box, Container, Paper, Typography} from "@mui/material";
-import LoginForm from "./components/login-form";
+import LoginForm from "../features/auth/components/login-form";
 import useAuth from "src/hooks/use-auth";
 
 export default function Login() {
@@ -12,7 +12,7 @@ export default function Login() {
         return <Navigate to="/" />;
     }
     
-    const onSuccess = () => navigate('/dashboard');
+    const onSuccess = () => navigate('/');
 
     return (
         <Container maxWidth="xs">
