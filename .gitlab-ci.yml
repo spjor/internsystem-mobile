@@ -6,7 +6,7 @@ variables:
   
 deploy:
   stage: deploy
-  image: node:16.5.0
+  image: registry.gitlab.com/static-web-apps/azure-static-web-apps-deploy
   cache:
     key:
       files:
