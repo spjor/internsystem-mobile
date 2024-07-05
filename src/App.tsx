@@ -1,13 +1,35 @@
 import 'src/index.css'
 import '@fontsource/roboto';
-import Login from 'src/pages/auth/Login';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import AuthProvider from 'src/lib/auth-provider';
+import RootLayout from 'src/components/layouts/root-layout';
+import InsiderLayout from 'src/components/layouts/insider-layout';
 
-function App() {  
+import React from 'react';
+
+const Login = React.lazy(() => import('src/routes/login/login'))
+const Information = React.lazy(() => import('src/routes/information/information'))
+const Events = React.lazy(() => import('src/routes/events/events'))
+const Users = React.lazy(() => import('src/routes/users/users'))
+
+export default function App() {  
   return (
-    <div>
-          <Login />
-    </div>
+    <BrowserRouter>
+      <AuthProvider>
+      <React.Suspense  fallback={<>...</>}>
+        <RootLayout>
+          <Routes>
+            <Route path='/login' element={<Login />} />  
+            <Route element={<InsiderLayout/>}>
+              <Route path="/" element={<Information />} />
+              <Route path="/information" element={<Information />} />
+              <Route path="/events" element={<Events />} />
+              <Route path="/users" element={<Users />} />
+            </Route>
+          </Routes>
+        </RootLayout>
+        </React.Suspense>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
-
-export default App;
