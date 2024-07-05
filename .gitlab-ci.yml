@@ -7,9 +7,21 @@ variables:
 deploy:
   stage: deploy
   image: registry.gitlab.com/static-web-apps/azure-static-web-apps-deploy
+  cache:
+    key:
+      files:
+        - package-lock.json
+      prefix: npm
+    paths:
+      - node_modules/
+  artifacts:
+    paths:
+      - public
   script:
     - npm install
     - npm run build
     - cp -a dist/. public/
     - echo "App deployed successfully."
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     
