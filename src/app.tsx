@@ -16,19 +16,19 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-      <React.Suspense  fallback={<>...</>}>
-        <RootLayout>
-          <Routes>
-            <Route path='/login' element={<Login />} />  
-            <Route element={<InsiderLayout/>}>
-              <Route index element={<Dashboard />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/information" element={<Information />} />
-              <Route path="/events" element={<Events />} />
-              <Route path="/users" element={<Users />} />
-            </Route>
-          </Routes>
-        </RootLayout>
+        <React.Suspense  fallback={<>...</>}>
+          <RootLayout>
+            <Routes>
+              <Route path='/login' element={<Login />} />  
+              <Route element={<InsiderLayout/>}>
+                <Route index element={<Dashboard />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/information" element={<Information />} />
+                <Route path="/events" element={<Events />} />
+                <Route path="/users" element={<Users />} />
+              </Route>
+            </Routes>
+          </RootLayout>
         </React.Suspense>
       </AuthProvider>
     </BrowserRouter>
