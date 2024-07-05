@@ -8,10 +8,9 @@ import InsiderLayout from 'src/components/layouts/insider-layout';
 import React from 'react';
 
 const Login = React.lazy(() => import('src/routes/login/login'))
-const Dashboard = React.lazy(() => import('src/routes/dashboard/dashboard'))
 const Information = React.lazy(() => import('src/routes/information/information'))
 const Events = React.lazy(() => import('src/routes/events/events'))
-const Volunteers = React.lazy(() => import('src/routes/volunteers/volunteers'))
+const Users = React.lazy(() => import('src/routes/users/users'))
 
 export default function App() {  
   return (
@@ -22,11 +21,10 @@ export default function App() {
           <Routes>
             <Route path='/login' element={<Login />} />  
             <Route element={<InsiderLayout/>}>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/" element={<Information />} />
               <Route path="/information" element={<Information />} />
               <Route path="/events" element={<Events />} />
-              <Route path="/volunteers" element={<Volunteers />} />
+              <Route path="/users" element={<Users />} />
             </Route>
           </Routes>
         </RootLayout>
