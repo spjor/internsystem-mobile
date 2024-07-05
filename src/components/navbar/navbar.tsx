@@ -27,15 +27,16 @@ export default function Navbar() {
                         edge="start"
                         color="inherit"
                         aria-label="menu"
+                        onClick={() => navigate('/')}
                         sx={{ mr: 2 }}
                     >
-                        <img src={logo_burgundy} height='20px' alt="" />
+                        <img src={logo_burgundy} height='40px' alt="" />
                     </IconButton>
                     <Typography
                         variant="h6"
                         noWrap
                         component="a"
-                        href="/"
+                        onClick={() => navigate('/')}
                         sx={{
                             mr: 2,
                             display: { xs: 'none', md: 'flex' },

@@ -1,10 +1,9 @@
 import axios from "axios";
+import env from "src/config/env";
 import { getAccessToken } from "src/lib/token-storage";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL;
-
 const api = axios.create({
-    baseURL: API_BASE_URL,
+    baseURL: env.API_URL,
     headers: { 'Access-Control-Allow-Credentials': '*' }
 });
 
