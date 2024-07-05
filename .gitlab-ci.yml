@@ -1,24 +1,13 @@
 variables:
   API_TOKEN: $DEPLOYMENT_TOKEN
   APP_PATH: '$CI_PROJECT_DIR/src'
+  OUTPUT_PATH: '$CI_PROJECT_DIR/dist'
 
 deploy:
   stage: deploy
   image: registry.gitlab.com/static-web-apps/azure-static-web-apps-deploy
-  cache:
-  key:
-    files:
-      - package-lock.json
-    prefix: npm
-  paths:
-    - node_modules/
-script:
-  - npm install
-  - npm run build
-  - cp -a dist/. public/
-  - echo "App deployed successfully"
-artifacts:
-  paths:
-    - public
-rules:
-  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - npm install
+    - npm run build
+    - cp -a dist/. public/
+    - echo "App deployed successfully."
