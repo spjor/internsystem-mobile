@@ -12,4 +12,5 @@ export default defineConfig({
   server: {
     port: 3000
   },
+  base: "agreeable-pebble-020b91603.5.azurestaticapps.net"
 })
