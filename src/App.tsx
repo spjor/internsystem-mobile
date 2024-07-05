@@ -4,7 +4,6 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import AuthProvider from 'src/lib/auth-provider';
 import RootLayout from 'src/components/layouts/root-layout';
 import InsiderLayout from 'src/components/layouts/insider-layout';
-
 import React from 'react';
 
 const Login = React.lazy(() => import('src/routes/login/login'))
