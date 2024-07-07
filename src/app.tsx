@@ -1,36 +1,14 @@
-import 'src/index.css'
-import '@fontsource/roboto';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import AuthProvider from 'src/lib/auth-provider';
-import RootLayout from 'src/components/layouts/root-layout';
-import InsiderLayout from 'src/components/layouts/default-layout';
-import React from 'react';
+import { MantineProvider } from '@mantine/core';
+import Router from 'src/router';
+import { theme } from 'src/theme';
 
-const Login = React.lazy(() => import('src/routes/login'))
-const Dashboard = React.lazy(() => import('src/routes/dashboard'))
-const Information = React.lazy(() => import('src/routes/information'))
-const Events = React.lazy(() => import('src/routes/events'))
-const Users = React.lazy(() => import('src/routes/users'))
-
-export default function App() {  
-  return (
-    <BrowserRouter>
-      <AuthProvider>
-        <React.Suspense  fallback={<>...</>}>
-          <RootLayout>
-            <Routes>
-              <Route path='/login' element={<Login />} />  
-              <Route element={<InsiderLayout/>}>
-                <Route index element={<Dashboard />} />
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/information" element={<Information />} />
-                <Route path="/events" element={<Events />} />
-                <Route path="/users" element={<Users />} />
-              </Route>
-            </Routes>
-          </RootLayout>
-        </React.Suspense>
-      </AuthProvider>
-    </BrowserRouter>
-  );
+export default function App() {
+    return (
+        <MantineProvider theme={theme}>
+            <AuthProvider>
+                <Router />
+            </AuthProvider>
+        </MantineProvider>
+    );
 }
