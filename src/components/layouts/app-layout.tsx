@@ -1,13 +1,14 @@
 import useAuth from 'src/hooks/use-auth';
 import { Outlet, useNavigate } from 'react-router-dom';
-import { AppShell, Burger, Divider, Group, NavLink, Text } from '@mantine/core';
+import { AppShell, Burger, Button, Divider, Drawer, Flex, Group, rem, ScrollArea } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import KronbarLogo from 'src/components/logo/kronbar-logo';
+import Navbar from '../navbar/navbar';
+import KronbarLogoLink from '../logo/kronbar-logo-link';
 
 export default function AppLayout() {
-    const [opened, { toggle }] = useDisclosure();
     const { isAuthenticated, logout } = useAuth();
     const navigate = useNavigate();
+    const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
 
     if(!isAuthenticated()) {
         navigate('/login');
@@ -15,32 +16,42 @@ export default function AppLayout() {
 
     return (
         <AppShell
-            navbar={{ width: 300, breakpoint: 'sm', collapsed: { mobile: !opened } }}
+            header={{ height: "60" }}
             padding="md"
         >
-            <AppShell.Navbar>
-                <AppShell.Section my="md">
-                    <Group h="100%" px="md">
-                        <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
-                        <KronbarLogo size="50px" />
-                        <Text size="lg">Kronbar Intern</Text>
+            <AppShell.Header >
+                <Group justify='space-between' px="lg" h="100%">
+                    <Group h="100%">
+                        <KronbarLogoLink size="50" />
+                        <Navbar direction='row' h="100%" visibleFrom="sm" />    
                     </Group>
-                </AppShell.Section>
+                    <Button  visibleFrom="sm"  onClick={logout}>Logg ut</Button>   
+                    <Burger opened={drawerOpened} onClick={toggleDrawer} hiddenFrom="sm" size="md" />
+                </Group>
+            </AppShell.Header>
 
-                <Divider/>
-
-                <AppShell.Section grow my="md">
-                    <NavLink label="Dashbord" onClick={() => navigate("/dashboard")} />
-                    <NavLink label="Informasjon" onClick={() => navigate("/information")} />
-                    <NavLink label="Arrangementer" onClick={() => navigate("/events")} />
-                    <NavLink label="Frivillige" onClick={() => navigate("/users")} />
-                </AppShell.Section>
-                
-                <AppShell.Section>
-                    <NavLink label="Logg ut" onClick={() => logout().then(() => navigate("/login"))} />
-                </AppShell.Section>
+            <AppShell.Navbar>
+                <Drawer
+                    opened={drawerOpened}
+                    onClose={closeDrawer}
+                    position="left"
+                    size="md"
+                    title={<KronbarLogoLink size="50" />}
+                    padding="md"
+                    hiddenFrom="sm"
+                    zIndex={1000000}
+                >
+                    <ScrollArea h={`calc(100vh - ${rem(80)})`} mx="-md">
+                        <Divider  />
+                        <Navbar direction='column' onNavLinkClick={closeDrawer}/>
+                        <Divider my="sm" />
+                        <Flex px="xs"  direction="column" >
+                            <Button onClick={logout}>Logg ut</Button>   
+                        </Flex>
+                    </ScrollArea>
+                </Drawer>
             </AppShell.Navbar>
-
+            
             <AppShell.Main >
                 <Outlet />
             </AppShell.Main >

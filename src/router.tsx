@@ -7,7 +7,7 @@ const Login = React.lazy(() => import('src/routes/login'));
 const Dashboard = React.lazy(() => import('src/routes/dashboard'));
 const Information = React.lazy(() => import('src/routes/information'));
 const Events = React.lazy(() => import('src/routes/events'));
-const Users = React.lazy(() => import('src/routes/users'));
+const Members = React.lazy(() => import('src/routes/members'));
 
 export default function Router() {
     return (
@@ -21,7 +21,7 @@ export default function Router() {
                             <Route path="/dashboard" element={<Dashboard />} />
                             <Route path="/information" element={<Information />} />
                             <Route path="/events" element={<Events />} />
-                            <Route path="/users" element={<Users />} />
+                            <Route path="/members" element={<Members />} />
                         </Route>
                     </Route>
                 </Routes>
