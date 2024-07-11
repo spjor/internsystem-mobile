@@ -1,5 +1,5 @@
 import { Container, Paper, Title } from "@mantine/core";
-import AddMemberForm from "src/features/members/components/add-member-form";
+import CreateMemberForm from "src/features/members/components/create-member-form";
 
 export default function Members() {
     return (
@@ -10,7 +10,7 @@ export default function Members() {
                     Legg til ny frivillig
                 </Title>
 
-                <AddMemberForm onSuccess={() => {}} />
+                <CreateMemberForm onSuccess={() => {}} />
             </Paper>
         </Container>
     
