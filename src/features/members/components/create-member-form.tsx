@@ -1,12 +1,12 @@
 import { Button, Checkbox, Divider, Fieldset, Group, MultiSelect, Radio,  Stack, Text, Textarea, TextInput, Tooltip } from "@mantine/core";
+import { DateInput } from '@mantine/dates';
 import { useForm } from "@mantine/form";
-
 
 interface AddMemberFormProps {
     onSuccess: () => void
 }
 
-export default function AddMemberForm({ onSuccess }: AddMemberFormProps) {
+export default function CreateMemberForm({ onSuccess }: AddMemberFormProps) {
     const form = useForm({
         mode: 'uncontrolled',
       
@@ -46,7 +46,13 @@ export default function AddMemberForm({ onSuccess }: AddMemberFormProps) {
                         key={form.key('email')}
                         {...form.getInputProps('email')}
                     />
+                    <DateInput 
+                    label="Fødselsdato"
+                    required
+                    key={form.key('birthDate')}
+                    {...form.getInputProps('birthDate')}/>
                 </Fieldset>
+                
 
                 <Fieldset legend="Tilgang">
                     <Radio.Group
