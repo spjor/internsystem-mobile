@@ -1,5 +1,5 @@
 import useAuth from 'src/hooks/use-auth';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Navigate, Outlet, useNavigate } from 'react-router-dom';
 import { AppShell, Burger, Button, Divider, Drawer, Flex, Group, rem, ScrollArea } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import Navbar from '../navbar/navbar';
@@ -11,8 +11,10 @@ export default function AppLayout() {
     const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
 
     if(!isAuthenticated()) {
-        navigate('/login');
+        return <Navigate to="login" />;
     }
+
+    const onClickLogout = () => logout().then(() => navigate("/login"));
 
     return (
         <AppShell
@@ -25,7 +27,7 @@ export default function AppLayout() {
                         <KronbarLogoLink size="50" />
                         <Navbar direction='row' h="100%" visibleFrom="sm" />    
                     </Group>
-                    <Button  visibleFrom="sm"  onClick={logout}>Logg ut</Button>   
+                    <Button  visibleFrom="sm"  onClick={onClickLogout}>Logg ut</Button>   
                     <Burger opened={drawerOpened} onClick={toggleDrawer} hiddenFrom="sm" size="md" />
                 </Group>
             </AppShell.Header>
@@ -46,7 +48,7 @@ export default function AppLayout() {
                         <Navbar direction='column' onNavLinkClick={closeDrawer}/>
                         <Divider my="sm" />
                         <Flex px="xs"  direction="column" >
-                            <Button onClick={logout}>Logg ut</Button>   
+                            <Button onClick={onClickLogout}>Logg ut</Button>   
                         </Flex>
                     </ScrollArea>
                 </Drawer>
