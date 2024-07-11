@@ -1,24 +1,24 @@
-import axios from "axios";
-import env from "src/config/env";
-import { getAccessToken } from "src/lib/token-storage";
+import axios from 'axios';
+import env from 'src/config/env';
+import { getAccessToken } from 'src/lib/token-storage';
 
 const api = axios.create({
     baseURL: env.API_URL,
-    headers: { 'Access-Control-Allow-Credentials': '*' }
+    headers: { 'Access-Control-Allow-Credentials': '*' },
 });
 
 /* Adds jwt access token to request headers (if token exists) */
 api.interceptors.request.use(
     async (config) => {
         const accessToken = getAccessToken();
-        
-        if(accessToken) {
-            config.headers.Authorization = `Bearer ${accessToken}`;    
+
+        if (accessToken) {
+            config.headers.Authorization = `Bearer ${accessToken}`;
         }
 
         return config;
     },
-    (error) => Promise.reject(error)
+    (error) => Promise.reject(error),
 );
 
 api.interceptors.response.use(
@@ -29,7 +29,7 @@ api.interceptors.response.use(
         }
 
         return Promise.reject(error);
-    }
+    },
 );
 
 export default api;

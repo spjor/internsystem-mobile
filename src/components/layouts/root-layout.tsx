@@ -1,13 +1,5 @@
-import { Paper } from "@mui/material";
+import { Outlet } from 'react-router-dom';
 
-interface RootLayoutProps {
-    children: React.ReactElement
-}
-
-export default function RootLayout({ children }: RootLayoutProps) {
-    return (
-        <Paper className="background" style={{ height: "100vh" }}>
-            {children}
-        </Paper>
-    );
+export default function RootLayout() {
+    return <Outlet />;
 }
