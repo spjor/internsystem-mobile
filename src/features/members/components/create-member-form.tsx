@@ -1,6 +1,6 @@
-import { Button, Checkbox, Divider, Fieldset, Group, MultiSelect, Radio,  Stack, Text, Textarea, TextInput, Tooltip } from "@mantine/core";
-import { DateInput } from '@mantine/dates';
+import { Button, Checkbox, Divider, Fieldset, Select,  Stack, Text, Textarea, TextInput, Tooltip } from "@mantine/core";
 import { useForm } from "@mantine/form";
+import DateInput from "src/components/inputs/date-input";
 
 interface AddMemberFormProps {
     onSuccess: () => void
@@ -9,7 +9,13 @@ interface AddMemberFormProps {
 export default function CreateMemberForm({ onSuccess }: AddMemberFormProps) {
     const form = useForm({
         mode: 'uncontrolled',
-      
+        initialValues: {
+            firstName: '',
+            lastName: '',
+            phone: '',
+            email: '',
+            access: 'ordinary',
+        }
     });
 
     const handleSubmit = (data: typeof form.values) => {
@@ -47,44 +53,40 @@ export default function CreateMemberForm({ onSuccess }: AddMemberFormProps) {
                         {...form.getInputProps('email')}
                     />
                     <DateInput 
-                    label="Fødselsdato"
-                    required
-                    key={form.key('birthDate')}
-                    {...form.getInputProps('birthDate')}/>
+                        label="Fødselsdag"
+                        required
+                        key={form.key('birthDate')}
+                        {...form.getInputProps('birthData')} 
+                    />  
                 </Fieldset>
                 
 
                 <Fieldset legend="Tilgang">
-                    <Radio.Group
-                        label="Velg nye spedbarnets tilgangsnivå på internsiden"
-                        required
+                    <Select
+                        label="Velg nye barn sitt tilgangsnivå på internsiden"
+                        data= {[
+                            { value: "ordinary", label :"Ordinær" },
+                            { value: "shift leader", label: "Ansvarsvakt" },
+                            { value: "superuser", label: "Superbruker" }
+                        ]}
                         key={form.key('access')}
                         {...form.getInputProps('access')}    
-                    >
-                        <Group mt="xs">
-                            <Radio value="ordinary" label="Ordinær" />
-                            <Radio value="shift leader" label="Ansvarsvakt" />
-                            <Radio value="superuser" label="Superbruker" />
-                        </Group>
-                    </Radio.Group>
+                    />
                 </Fieldset>
 
-                <Fieldset legend="Roller">
-                    <MultiSelect
+                <Fieldset legend="Brukergrupper">
+                    <Checkbox.Group 
                         label="Velg kronbaringens roller/grupper"
-                        searchable
                         required
-                        data={[
-                             { value: "bartender", label: "Barpersonell kveld" },
-                            { value: "barista", label: "Barpersonell dag" },
-                            { value: "sound technician", label: "Lydtekniker" },
-                            { value: "light technician", label: "Lystekniker" },
-                            { value: "shift leader", label: "Ansvarsvakt" }
-                        ]}
                         key={form.key('groups')}
                         {...form.getInputProps('groups')}  
-                        
-                    />
+                    >
+                        <Checkbox value="bartender" label="Barpersonell kveld" />
+                        <Checkbox value="barista" label="Barpersonell dag" />
+                        <Checkbox value="sound technician" label="Lydtekniker" />
+                        <Checkbox value="light technician" label="Lystekniker"  />
+                        <Checkbox value="shift leader" label="Ansvarsvakt" />
+                    </Checkbox.Group>
                 </Fieldset>
 
                 <Fieldset legend="Studie">
@@ -109,7 +111,7 @@ export default function CreateMemberForm({ onSuccess }: AddMemberFormProps) {
             </Stack>
 
             <Button type="submit" fullWidth mt="md" radius="md">
-                Legg til kronbaring
+                Legg til
             </Button>
         </form>
     );
@@ -120,7 +122,7 @@ function TermsLabel() {
 
     return (
         <Tooltip multiline label={terms}>
-            <Text size="xs" lineClamp={1}>¨
+            <Text size="xs" lineClamp={1}>
                 {terms}
             </Text>
         </Tooltip>
