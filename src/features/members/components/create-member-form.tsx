@@ -1,4 +1,4 @@
-import { Button, Checkbox, Divider, Fieldset, Select,  Stack, Text, Textarea, TextInput, Tooltip } from "@mantine/core";
+import { Button, Checkbox, Fieldset, Select,  Stack, Text, TextInput, Tooltip } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import DateInput from "src/components/inputs/date-input";
 
@@ -14,7 +14,9 @@ export default function CreateMemberForm({ onSuccess }: AddMemberFormProps) {
             lastName: '',
             phone: '',
             email: '',
+            birthDate: new Date(0),
             access: 'ordinary',
+            roles: ['']
         }
     });
 
@@ -56,7 +58,7 @@ export default function CreateMemberForm({ onSuccess }: AddMemberFormProps) {
                         label="Fødselsdag"
                         required
                         key={form.key('birthDate')}
-                        {...form.getInputProps('birthData')} 
+                        {...form.getInputProps('birthDate')} 
                     />  
                 </Fieldset>
                 
@@ -66,8 +68,8 @@ export default function CreateMemberForm({ onSuccess }: AddMemberFormProps) {
                         label="Velg nye barn sitt tilgangsnivå på internsiden"
                         data= {[
                             { value: "ordinary", label :"Ordinær" },
-                            { value: "shift leader", label: "Ansvarsvakt" },
-                            { value: "superuser", label: "Superbruker" }
+                            { value: "shift leader", label: "Ansvarsvakter" },
+                            { value: "admin", label: "Superbruker" }
                         ]}
                         key={form.key('access')}
                         {...form.getInputProps('access')}    
@@ -89,23 +91,7 @@ export default function CreateMemberForm({ onSuccess }: AddMemberFormProps) {
                     </Checkbox.Group>
                 </Fieldset>
 
-                <Fieldset legend="Studie">
-                    <TextInput                        
-                        label="Klasse"
-                        required
-                        key={form.key('class')}
-                        {...form.getInputProps('class')}
-                    />
-                </Fieldset>
-
                 <Fieldset legend="Annet">
-                    <Textarea                     
-                        label="Noen fine kommentarer om vår nye godklump?"
-                        key={form.key('comment')}
-                        {...form.getInputProps('comment')}
-                    />
-
-                    <Divider my="xs" />
                     <Checkbox size="xs" label={<TermsLabel />} />
                 </Fieldset>
             </Stack>
