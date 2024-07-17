@@ -1,8 +1,8 @@
 import { Container, Paper, Title } from "@mantine/core";
 import { useNavigate } from "react-router-dom";
-import CreateMemberForm from "src/features/members/components/create-member-form";
+import NewMemberForm from "src/routes/members/components/new-member-form";
 
-export default function Members() {
+export default function NewMember() {
     const navigate = useNavigate();
     
     const navigateToMembers = () => navigate("/members");
@@ -15,7 +15,7 @@ export default function Members() {
                         Legg til ny frivillig
                     </Title>
 
-                    <CreateMemberForm onSuccess={navigateToMembers} />
+                    <NewMemberForm onSuccess={navigateToMembers} />
                 </Paper>
             </Container>    
         </>

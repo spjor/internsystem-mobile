@@ -1,28 +1,41 @@
-import { Button, Checkbox, Fieldset, Select,  Stack, Text, TextInput, Tooltip } from "@mantine/core";
+import { Button, Checkbox, Fieldset, PasswordInput, Stack, Text, TextInput, Tooltip } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import DateInput from "src/components/inputs/date-input";
+import useRegisterMember from "../hooks/use-register-member";
 
-interface AddMemberFormProps {
+interface NewMemberFormProps {
     onSuccess: () => void
 }
 
-export default function CreateMemberForm({ onSuccess }: AddMemberFormProps) {
+export default function NewMemberForm({ onSuccess }: NewMemberFormProps) {
+    const { createMember } = useRegisterMember();
+
     const form = useForm({
         mode: 'uncontrolled',
         initialValues: {
             firstName: '',
             lastName: '',
             phone: '',
-            email: '',
-            birthDate: new Date(0),
-            access: 'ordinary',
-            roles: ['']
+            password: ''
         }
     });
 
     const handleSubmit = (data: typeof form.values) => {
         console.log(data)
-        onSuccess();
+        
+        const request = {
+            Phone: data.phone,
+            Name: `${data.firstName} ${data.lastName}`,
+            Password: data.password,
+        }
+
+        createMember(request)
+            .then((phone) =>  {
+                console.log(phone)
+                onSuccess();
+            })
+            .catch((error) => {
+                console.log(error)
+            });
     }
 
     return (
@@ -48,47 +61,12 @@ export default function CreateMemberForm({ onSuccess }: AddMemberFormProps) {
                         key={form.key('phone')}
                         {...form.getInputProps('phone')}
                     />
-                    <TextInput                        
-                        label="E-post"
+                    <PasswordInput 
+                        label="Passord"
                         required
-                        key={form.key('email')}
-                        {...form.getInputProps('email')}
+                        key={form.key('password')}
+                        {...form.getInputProps('password')}
                     />
-                    <DateInput 
-                        label="Fødselsdag"
-                        required
-                        key={form.key('birthDate')}
-                        {...form.getInputProps('birthDate')} 
-                    />  
-                </Fieldset>
-                
-
-                <Fieldset legend="Tilgang">
-                    <Select
-                        label="Velg nye barn sitt tilgangsnivå på internsiden"
-                        data= {[
-                            { value: "ordinary", label :"Ordinær" },
-                            { value: "shift leader", label: "Ansvarsvakter" },
-                            { value: "admin", label: "Superbruker" }
-                        ]}
-                        key={form.key('access')}
-                        {...form.getInputProps('access')}    
-                    />
-                </Fieldset>
-
-                <Fieldset legend="Brukergrupper">
-                    <Checkbox.Group 
-                        label="Velg kronbaringens roller/grupper"
-                        required
-                        key={form.key('groups')}
-                        {...form.getInputProps('groups')}  
-                    >
-                        <Checkbox value="bartender" label="Barpersonell kveld" />
-                        <Checkbox value="barista" label="Barpersonell dag" />
-                        <Checkbox value="sound technician" label="Lydtekniker" />
-                        <Checkbox value="light technician" label="Lystekniker"  />
-                        <Checkbox value="shift leader" label="Ansvarsvakt" />
-                    </Checkbox.Group>
                 </Fieldset>
 
                 <Fieldset legend="Annet">

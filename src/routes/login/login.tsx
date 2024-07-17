@@ -1,7 +1,7 @@
 import {  Center, Container, Paper, Title } from '@mantine/core';
 import { useNavigate } from 'react-router-dom';
 import KronbarLogo from 'src/components/logo/kronbar-logo';
-import LoginForm from 'src/features/auth/components/login-form';
+import LoginForm from 'src/routes/login/components/login-form';
 import useAuth from 'src/hooks/use-auth';
 
 export default function Login() {

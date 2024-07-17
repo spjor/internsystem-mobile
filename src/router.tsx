@@ -3,12 +3,12 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import AppLayout from 'src/components/layouts/app-layout';
 import RootLayout from 'src/components/layouts/root-layout';
 
-const Login = React.lazy(() => import('src/routes/login'));
-const Dashboard = React.lazy(() => import('src/routes/dashboard'));
-const Information = React.lazy(() => import('src/routes/information'));
-const Events = React.lazy(() => import('src/routes/events'));
+const Login = React.lazy(() => import('src/routes/login/login'));
+const Dashboard = React.lazy(() => import('src/routes/dashboard/dashboard'));
+const Information = React.lazy(() => import('src/routes/information/information'));
+const Events = React.lazy(() => import('src/routes/events/events'));
 const Members = React.lazy(() => import('src/routes/members/members'));
-const CreateMember = React.lazy(() => import('src/routes/members/create-member'));
+const NewMember = React.lazy(() => import('src/routes/members/new-member'));
 
 export default function Router() {
     return (
@@ -24,7 +24,7 @@ export default function Router() {
                             <Route path="/events" element={<Events />} />
                             <Route path="/members">
                                 <Route index element={<Members />} />
-                                <Route path="create" element={<CreateMember />} />
+                                <Route path="new" element={<NewMember />} />
                             </Route>
                         </Route>
                     </Route>
