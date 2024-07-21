@@ -1,14 +1,13 @@
 import { Button, Checkbox, Fieldset, PasswordInput, Stack, Text, TextInput, Tooltip } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import useRegisterMember from "../hooks/use-register-member";
+import useCreateUser from "../hooks/use-create-user";
 
-interface NewMemberFormProps {
-    onSuccess: () => void
+interface CreateUserFormProps {
+    onSuccess: (phone: string) => void
 }
 
-export default function NewMemberForm({ onSuccess }: NewMemberFormProps) {
-    const { createMember } = useRegisterMember();
-
+export default function CreateUserForm({ onSuccess }: CreateUserFormProps) {
+    const createUser = useCreateUser();
     const form = useForm({
         mode: 'uncontrolled',
         initialValues: {
@@ -19,23 +18,16 @@ export default function NewMemberForm({ onSuccess }: NewMemberFormProps) {
         }
     });
 
-    const handleSubmit = (data: typeof form.values) => {
-        console.log(data)
-        
-        const request = {
-            Phone: data.phone,
-            Name: `${data.firstName} ${data.lastName}`,
-            Password: data.password,
-        }
+    const handleSubmit = async (input: typeof form.values) => {
+        console.log(input)
 
-        createMember(request)
-            .then((phone) =>  {
-                console.log(phone)
-                onSuccess();
-            })
-            .catch((error) => {
-                console.log(error)
-            });
+        createUser.mutate({
+            name: `${input.firstName} ${input.lastName}`,
+            phone: input.phone,
+            password: input.password
+        }, {
+            onSuccess: ({ phone }) => onSuccess(phone)
+        });
     }
 
     return (

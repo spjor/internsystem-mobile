@@ -33,7 +33,7 @@ export default function Navbar({ onNavLinkClick, ...other }: NavbarProps) {
                 <NavbarLink label="Dashboard" to="/dashboard" onClick={onNavLinkClick} />
                 <NavbarLink label="Arrangementer" to="/events" onClick={onNavLinkClick} />
                 <NavbarLink label="Informasjon" to="/information" onClick={onNavLinkClick}/>
-                <NavbarLink label="Frivillige" to="/members" onClick={onNavLinkClick} />
+                <NavbarLink label="Frivillige" to="/users" onClick={onNavLinkClick} />
             </Flex>
         </>
     );

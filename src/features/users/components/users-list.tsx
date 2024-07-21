@@ -1,21 +1,15 @@
 import { Accordion, ActionIcon, Center, Stack, Text } from "@mantine/core";
 import { IconDots } from '@tabler/icons-react';
-import Member from "src/types/member";
+import User from "src/types/user";
+import useUsers from "../hooks/use-users";
 
-interface MembersListItemProps {
-    name: string
-    phone: string
-    email: string
-    roles: string[]
+interface UsersListItemProps extends User {
+
 }
 
-function MembersListItem({ name, phone, roles }: MembersListItemProps) {
-    const rolesText = roles.reduce((previousText, currentRole) => {
-        return `${previousText}, ${currentRole}`;
-    })
-
+function UsersListItem({ name, phone, email, SSN, priveledge }: UsersListItemProps) {
     return (
-        <Accordion.Item value={phone}>
+        <Accordion.Item key={phone} value={phone}>
             <Center>
                 <Accordion.Control> 
                     <Text>{name}</Text>
@@ -28,26 +22,19 @@ function MembersListItem({ name, phone, roles }: MembersListItemProps) {
             <Accordion.Panel px="lg">
                 <Stack gap="xs" px="lg">
                     <Text size="sm">Telefon:  {phone}</Text>
-                    <Text size="sm">Roller:  {rolesText}</Text>
+                    <Text size="sm">E-post:  {email}</Text>
+                    <Text size="sm">Fødselsdag: {SSN}</Text>
+                    <Text size="sm">Tilgang: {priveledge}</Text>
                 </Stack>
             </Accordion.Panel>
         </Accordion.Item>
     );
 }
 
-interface MembersListProps {
-    members: Member[]
-}
+export default function UsersList() {
+    const users = useUsers();
 
-export default function MembersList({ members }: MembersListProps) {
-    const items = members.map((member) => (
-        <MembersListItem
-            name={member.Name}
-            phone={member.Phone}
-            email={member.Email}
-            roles={member.Roles.map((role) => role.Description)}
-        />
-    ));
+    const items = users.data ? users.data.map((user) => <UsersListItem {...user} />) : <p>ingen her om sommeren</p>;
 
     return (
         <Accordion chevronPosition="left" variant="contained" mx="auto" multiple>

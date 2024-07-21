@@ -1,6 +1,6 @@
 import useAuth from 'src/hooks/use-auth';
 import { Navigate, Outlet, useNavigate } from 'react-router-dom';
-import { AppShell, Burger, Button, Divider, Drawer, Flex, Group, rem, ScrollArea } from '@mantine/core';
+import { AppShell, Burger, Button, Container, Divider, Drawer, Flex, Group, rem, ScrollArea } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import Navbar from '../navbar/navbar';
 import KronbarLogoLink from '../logo/kronbar-logo-link';
@@ -19,7 +19,7 @@ export default function AppLayout() {
     return (
         <AppShell
             header={{ height: "60" }}
-            padding="md"
+            padding="lg"
         >
             <AppShell.Header >
                 <Group justify='space-between' px="lg" h="100%">
