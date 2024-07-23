@@ -20,11 +20,10 @@ export default function Login() {
                 <Center>
                     <KronbarLogo size="180px" />
                 </Center>
-                
                 <Title order={2}  ta="center" mt="md" mb={10}>
-                    Logg inn
-                </Title>
-
+                Logg inn
+            </Title>
+    
                 <LoginForm onSuccess={onLoggedIn}/>
             </Paper>
         </Container>

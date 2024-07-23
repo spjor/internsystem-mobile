@@ -19,7 +19,7 @@ export default function AppLayout() {
     return (
         <AppShell
             header={{ height: "60" }}
-            padding="md"
+            padding="lg"
         >
             <AppShell.Header >
                 <Group justify='space-between' px="lg" h="100%">
@@ -27,7 +27,9 @@ export default function AppLayout() {
                         <KronbarLogoLink size="50" />
                         <Navbar direction='row' h="100%" visibleFrom="sm" />    
                     </Group>
+
                     <Button  visibleFrom="sm"  onClick={onClickLogout}>Logg ut</Button>   
+
                     <Burger opened={drawerOpened} onClick={toggleDrawer} hiddenFrom="sm" size="md" />
                 </Group>
             </AppShell.Header>

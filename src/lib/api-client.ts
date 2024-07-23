@@ -1,6 +1,6 @@
 import axios from 'axios';
 import env from 'src/config/env';
-import { getAccessToken } from 'src/lib/token-storage';
+import { clearAccessToken, getAccessToken } from 'src/lib/token-storage';
 
 const api = axios.create({
     baseURL: env.API_URL,
@@ -26,6 +26,7 @@ api.interceptors.response.use(
     (error) => {
         if (error.response && error.response.status === 401) {
             // Handle token expiration here (e.g., logout, refresh token)
+            clearAccessToken();
         }
 
         return Promise.reject(error);
