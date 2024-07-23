@@ -1,4 +1,4 @@
-import { Container, Flex, Paper, ScrollArea } from "@mantine/core";
+import { Container, Flex, ScrollArea } from "@mantine/core";
 import { useNavigate } from "react-router-dom";
 import IconAddButton from "src/components/buttons/IconAddButton";
 import DefaultPageLayout from "src/components/layouts/default-page-layout";
