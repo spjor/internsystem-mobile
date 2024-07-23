@@ -1,29 +1,32 @@
-import { Button, Flex, Paper, Title } from "@mantine/core";
+import { Modal } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import IconAddButton from "src/components/buttons/IconAddButton";
+import DefaultPageLayout from "src/components/layouts/default-page-layout";
+import EventSignUpForm from "src/features/events/components/event-signup-form";
 import EventsCalendar from "src/features/events/components/events-calendar"
 
 export default function Events() {
     const navigate = useNavigate();
-    
+    const [eventId, setEventId] = useState(-1); 
+    const [openedEvent, { open: openEvent, close: closeEvent }] = useDisclosure(false); 
+
     const navigateToCreateEvent = () => navigate("new");
     
+    const onEventClick = (id: number) => {
+        setEventId(id);
+        openEvent();
+    }
+
     return (
         <>     
-            <Title order={2} ta="center" mt="md" mb={10}>
-                Arrangementer
-            </Title>
-
-            <Paper withBorder shadow="md" p={15} px={30} mb={30} radius="md" >  
-                <Flex direction="row">
-                    <Button ta="center" onClick={navigateToCreateEvent}>
-                        Legg til arrangement
-                    </Button>
-                </Flex>
-            </Paper>
-
-            <Paper withBorder shadow="md" p={30} mt={20} radius="md" >
-                <EventsCalendar />
-            </Paper>
+            <Modal title="Om arrangement" opened={openedEvent} onClose={closeEvent}>
+                <EventSignUpForm eventId={eventId} onSuccess={closeEvent} />            
+            </Modal>
+           <DefaultPageLayout title="Arrangementer">
+                <EventsCalendar onEventClick={onEventClick} rightHeaderComponent={<IconAddButton onClick={navigateToCreateEvent} />} />
+            </DefaultPageLayout>
 
         </>
     );

@@ -1,5 +1,7 @@
-import { Button, Flex, Paper, ScrollArea, Title } from "@mantine/core";
+import { Container, Flex, Paper, ScrollArea } from "@mantine/core";
 import { useNavigate } from "react-router-dom";
+import IconAddButton from "src/components/buttons/IconAddButton";
+import DefaultPageLayout from "src/components/layouts/default-page-layout";
 import UsersList from "src/features/users/components/users-list";
 
 export default function Users() {
@@ -9,30 +11,16 @@ export default function Users() {
 
     return (
         <> 
-            <Title order={2} ta="center" mt="md" mb={10}>
-                Frivillige
-            </Title>
-
-            <Title m={5} order={4}>
-                Kontrollpanel
-            </Title>   
-            <Paper withBorder shadow="md" p={15} px={30} mb={30} radius="md" >  
-                <Flex direction="row">
-                    <Button ta="center" onClick={navigateToCreateUser}>
-                        Legg til frivillig
-                    </Button>
-                </Flex>
-            </Paper>
-            
-                
-            <Title m={5} order={4}>
-                Alle frivillige    
-            </Title>  
-            <Paper withBorder shadow="md" p={30} radius="md" >   
-                <ScrollArea>
-                    <UsersList />
-                </ScrollArea>
-            </Paper>
+            <DefaultPageLayout title={"Frivillige"}>
+                <Container>
+                    <Flex direction="row" justify="end" align="center" mb="sm">
+                        <IconAddButton onClick={navigateToCreateUser} />
+                    </Flex>
+                    <ScrollArea>
+                        <UsersList />
+                    </ScrollArea>
+                </Container>
+            </DefaultPageLayout>
         </>
     );
 }

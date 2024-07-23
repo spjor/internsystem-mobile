@@ -7,6 +7,10 @@ type CreateUserInput = {
     phone: string,
     name: string,
     password: string
+    email: string,
+    ssn: string,
+    roles: number[]
+    priviledge: number
 }
 
 type UserCreated = {
@@ -15,7 +19,7 @@ type UserCreated = {
 
 export async function createUser(payload: CreateUserInput): Promise<UserCreated>  {
     const { data } = await api.post(ENDPOINT, payload);
-
+ 
     return data;
 }
 

@@ -1,7 +1,8 @@
 import { useForm } from "@mantine/form";
 import useCreateEvent from "../hooks/use-create-event"
-import { Textarea, TextInput } from "@mantine/core";
+import { Button, NumberInput, Textarea, TextInput } from "@mantine/core";
 import { DateTimePicker } from "@mantine/dates";
+import useAuth from "src/hooks/use-auth";
 
 interface CreateEventFormProps {
     onSuccess: (id: number) => void
@@ -14,21 +15,29 @@ export default function CreateEventForm({ onSuccess }: CreateEventFormProps) {
         initialValues: {
             name: '',
             description: '',
-            type: '',
+            type: 0,
             fromDate: new Date(),
-            toDate: new Date()
+            toDate: new Date(),
+            hidden: 0,
         }
     });
+
+    const { getUserId } = useAuth();
 
     const handleSubmit = async (input: typeof form.values) => {
         console.log(input)
 
-        createEvent.mutate(
-            input, 
-            { 
-                onSuccess: (event) => onSuccess(event.id)
-            }
-        );
+        createEvent.mutate({
+            name: input.name,
+            description: input.description,
+            eventTypeId: input.type,
+            fromDate: input.fromDate,
+            toDate: input.toDate,
+            hidden: input.hidden,
+            creator: getUserId()
+        }, { 
+                onSuccess: (created) => onSuccess(created.eventId)
+        });
     }
 
     return(
@@ -47,7 +56,7 @@ export default function CreateEventForm({ onSuccess }: CreateEventFormProps) {
                 key={form.key('description')}
                 {...form.getInputProps('description')}
             />
-            <TextInput                        
+            <NumberInput                        
                 label="Type"
                 required
                 autoFocus
@@ -68,6 +77,17 @@ export default function CreateEventForm({ onSuccess }: CreateEventFormProps) {
                 key={form.key('toDate')}
                 {...form.getInputProps('toDate')}
             />
+            <NumberInput                        
+                label="Synlighet"
+                required
+                autoFocus
+                key={form.key('hidden')}
+                {...form.getInputProps('hidden')}
+            />
+
+            <Button type="submit" fullWidth mt="md" radius="md">
+                Legg til
+            </Button>
         </form>
     )
 }

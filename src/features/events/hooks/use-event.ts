@@ -11,7 +11,7 @@ export function getQueryKey(id: number) {
     return [QUERY_KEY, id];
 }
 
-export default function useEvents(id: number) {
+export default function useEvent(id: number) {
     const query = useQuery({
         queryKey: getQueryKey(id), 
         queryFn: () => getEvent(id)

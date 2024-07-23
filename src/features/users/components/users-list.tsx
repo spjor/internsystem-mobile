@@ -7,7 +7,7 @@ interface UsersListItemProps extends User {
 
 }
 
-function UsersListItem({ name, phone, email, SSN, priveledge }: UsersListItemProps) {
+function UsersListItem({ name, phone, email, ssn, priviledge }: UsersListItemProps) {
     return (
         <Accordion.Item key={phone} value={phone}>
             <Center>
@@ -23,8 +23,8 @@ function UsersListItem({ name, phone, email, SSN, priveledge }: UsersListItemPro
                 <Stack gap="xs" px="lg">
                     <Text size="sm">Telefon:  {phone}</Text>
                     <Text size="sm">E-post:  {email}</Text>
-                    <Text size="sm">Fødselsdag: {SSN}</Text>
-                    <Text size="sm">Tilgang: {priveledge}</Text>
+                    <Text size="sm">Fødselsdag: {ssn}</Text>
+                    <Text size="sm">Tilgang: {priviledge}</Text>
                 </Stack>
             </Accordion.Panel>
         </Accordion.Item>
@@ -32,9 +32,17 @@ function UsersListItem({ name, phone, email, SSN, priveledge }: UsersListItemPro
 }
 
 export default function UsersList() {
-    const users = useUsers();
+    const { data, isLoading, isError, error } = useUsers();
 
-    const items = users.data ? users.data.map((user) => <UsersListItem {...user} />) : <p>ingen her om sommeren</p>;
+    if(isLoading) {
+        return <p>Loading...</p>;
+    }
+
+    if(isError) {
+        return <p>Unexpected error: {error.message}</p>
+    }
+    
+    const items = data ? data.map((user) => <UsersListItem {...user} />) : <p>ingen her om sommeren</p>;
 
     return (
         <Accordion chevronPosition="left" variant="contained" mx="auto" multiple>
