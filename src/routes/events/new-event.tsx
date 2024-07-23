@@ -5,7 +5,7 @@ import CreateEventForm from "src/features/events/components/create-event-form";
 export default function NewEvent() {
     const navigate = useNavigate();
     
-    const navigateToEvents = (id: number) => navigate(`/events`);
+    const navigateToEvents = () => navigate(`/events`);
 
     return (
         <>
