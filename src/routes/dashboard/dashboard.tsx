@@ -21,13 +21,13 @@ export default function Dashboard() {
     return (
         <Container size="md">
             <Stack>
-                <Card withBorder radius="md">
+                <Card withBorder radius="md" mb="lg">
                     <Title order={4}>
                         Nytt Innlegg
                         </Title>
                     <CreatePostForm onSuccess={onCreatePostSuccess}/>
                 </Card>
-                <PostsList></PostsList>
+                <PostsList />
                 <PostEditor post={post} />
             </Stack>
             <p>dash and board</p>

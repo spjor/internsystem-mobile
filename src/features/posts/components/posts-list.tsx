@@ -2,14 +2,18 @@ import { Stack } from "@mantine/core";
 import usePosts from "../hooks/use-posts";
 import PostEditor from "./post-editor";
 
-interface PostsListProps {
-
-}
-
 export default function PostsList() {
-    const { data } = usePosts();
+    const { data, isLoading, isError, error } = usePosts();
 
-    const items = data?.map((post) => <PostEditor post={post} />);
+    if(isLoading) {
+        return <p>Loading posts...</p>;
+    }
+
+    if(isError) {
+        return <p>{error.message}</p>;
+    }
+
+    const items = data?.sort().map((post) => <PostEditor post={post} />);
 
     return (
         <Stack>

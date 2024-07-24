@@ -62,7 +62,7 @@ export default function PostEditor({ post }: PostEditorProps) {
     }
 
     const onDelete = () => {
-
+        
     }
     
     editor?.setEditable(editable);

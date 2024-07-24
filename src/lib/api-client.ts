@@ -24,6 +24,8 @@ api.interceptors.request.use(
 api.interceptors.response.use(
     (response) => response,
     (error) => {
+        console.log(error);
+        
         if (error.response && error.response.status === 401) {
             // Handle token expiration here (e.g., logout, refresh token)
             clearAccessToken();

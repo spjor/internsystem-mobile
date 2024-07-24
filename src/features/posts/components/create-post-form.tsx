@@ -23,6 +23,12 @@ export default function CreatePostForm({ onSuccess }: CreatePostFormProps) {
         content: ""
     });
 
+    const clearFields = () => {
+        setTitle('');
+        setVisibility('');
+        editor?.chain().clearContent();
+    }
+
     const onCreate = () => {
         if(!editor) {
             return;
@@ -34,12 +40,15 @@ export default function CreatePostForm({ onSuccess }: CreatePostFormProps) {
             text: editor.getHTML(),
             posterPhone: getUserId()
         }, {
-            onSuccess: (data) => onSuccess(data.id)
+            onSuccess: (data) =>  {
+                clearFields();
+                onSuccess(data.postId);
+            }
         })
     };
 
     return (
-        <Stack>
+        <Stack gap="xs">
             <TextInput 
                 label="Tittel"
                 value={title}

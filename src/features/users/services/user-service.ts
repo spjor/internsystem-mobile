@@ -19,7 +19,7 @@ type UserCreated = {
 
 export async function createUser(payload: CreateUserInput): Promise<UserCreated>  {
     const { data } = await api.post(ENDPOINT, payload);
- 
+
     return data;
 }
 
