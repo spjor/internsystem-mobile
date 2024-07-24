@@ -23,7 +23,7 @@ export async function createEvent(payload: NewEvent): Promise<EventCreated> {
     return data;
 }   
 
-type UnparsedEvent = {
+type EventResponse = {
     id: number,
     name: string,
     description: string,
@@ -32,27 +32,27 @@ type UnparsedEvent = {
     toDate: string
 }
 
-function parseEvent(unparsed: UnparsedEvent) {
+function transformEvent(data: EventResponse) {
     return {
-        id: unparsed.id,
-        name: unparsed.name,
-        description: unparsed.description,
-        type: unparsed.type,
-        fromDate: new Date(unparsed.fromDate),
-        toDate: new Date(unparsed.toDate)
+        id: data.id,
+        name: data.name,
+        description: data.description,
+        type: data.type,
+        fromDate: new Date(data.fromDate),
+        toDate: new Date(data.toDate)
     }
 }
 
 export async function getEvent(id: number): Promise<Event> {
     const { data } = await api.get(ENDPOINT + "/" + id); 
 
-    return parseEvent(data);
+    return transformEvent(data);
 } 
 
 export async function getAllEvents(): Promise<Event[]> {
     const { data } = await api.get(ENDPOINT);
 
-    return data.map((event: UnparsedEvent) => parseEvent(event));
+    return data.map((event: EventResponse) => transformEvent(event));
 }
 
 type EventSignUp = {

@@ -18,3 +18,4 @@ function pad(num: number, size: number) {
 
     return numStr;
 }
+
