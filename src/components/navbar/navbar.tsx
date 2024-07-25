@@ -57,6 +57,19 @@ export default function Navbar({ onNavLinkClick, ...other }: NavbarProps) {
                         </Menu.Item>
                     </Menu.Dropdown>
                 </Menu>
+
+                <Menu trigger="hover" offset={-3} position="bottom-start" shadow="md" width={200}>
+                    <NavbarLinkMenuTarget label="Profil" to="/profil" onClick={onNavLinkClick} />
+                    <Menu.Dropdown>
+                        <Menu.Item>
+                            <NavbarLink label="Endre Passord" to="/profil/endre-passord" onClick={onNavLinkClick} />
+                        </Menu.Item>
+                        <Menu.Item>
+                            <NavbarLink label="Endre Personalinfo" to="/profil/endre-info" onClick={onNavLinkClick} />
+                        </Menu.Item>
+                    </Menu.Dropdown>
+                </Menu>
+
             </Flex>
         </>
     );
