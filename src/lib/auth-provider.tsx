@@ -11,6 +11,7 @@ export type Auth = {
 }
 
 export const AuthContext = createContext({} as Auth);
+
 interface AuthProviderProps {
     children: React.ReactElement;
 }
@@ -30,7 +31,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     const logout = async () => {
         clearAccessToken();
         setUserId("");
-        router.navigate('login');
+        router.navigate('/login');
     };
 
     const isAuthenticated = () => {
@@ -38,6 +39,9 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     };
 
     const getUserId = () => {
+        if(!isAuthenticated()) {
+            router.navigate('/login')
+        }
         return userId;
     }
 

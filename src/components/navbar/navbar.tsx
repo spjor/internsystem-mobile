@@ -1,76 +1,121 @@
-import { NavLink as ReactRouterNavLink, } from "react-router-dom";
-import { Flex, FlexProps, NavLink as MantineNavLink, Menu, Text } from '@mantine/core';
+import { Navigate, NavLink as ReactRouterNavLink, useNavigate, } from "react-router-dom";
+import { Avatar, Burger, Button, Divider, Drawer, Flex, Group, NavLink as MantineNavLink, Menu, rem, ScrollArea, useMatches } from '@mantine/core';
+import React from "react";
+import KronbarLogoLink from "../logo/kronbar-logo-link";
+import { useDisclosure } from "@mantine/hooks";
+import useAuth from "src/hooks/use-auth";
 
-interface NavbarLinkProps {
-    label: string
-    to: string
+type NavbarLinkProps = {
+    label: React.ReactNode
+    route: string
     onClick?: () => void
+    children?: React.ReactElement<NavbarLinkProps>[] | React.ReactElement<NavbarLinkProps>
 }
 
-function NavbarLink({ label, onClick, ...other }: NavbarLinkProps) {
+function NavbarLink({ label, route, onClick, children }: NavbarLinkProps) {
+    if(!children) {
+        return (
+            <MantineNavLink 
+                onClick={onClick} 
+                renderRoot={(props) => (
+                    <ReactRouterNavLink to={route} {...props}>
+                        {label}
+                    </ReactRouterNavLink>
+                )} 
+            />
+        );
+    }
+
     return (
-        <MantineNavLink 
-            autoContrast 
-            variant="subtle"
-            onClick={onClick} 
-            renderRoot={(props) => 
-                <ReactRouterNavLink {...other} {...props}>
-                    <Text fw={400}>{label}</Text> 
-                </ReactRouterNavLink>
-        } />
+        <Menu trigger="hover" offset={-3} position="bottom-start" shadow="md" width={200}>
+            <MantineNavLink 
+                onClick={onClick} 
+                renderRoot={(props) => (
+                    <Menu.Target>
+                        <ReactRouterNavLink to={route} {...props}>
+                            {label}
+                        </ReactRouterNavLink>
+                    </Menu.Target>
+                )} 
+            />
+            
+            <Menu.Dropdown>
+                {Array.isArray(children) ? children.map((link) => <Menu.Item p={0}>{link}</Menu.Item>) : <Menu.Item>{children}</Menu.Item>}
+            </Menu.Dropdown>
+        </Menu>
     );
 }
 
-function NavbarLinkMenuTarget({ label, onClick, ...other }: NavbarLinkProps) {
-        return (
-            <MantineNavLink 
-                autoContrast 
-                variant="subtle"
-                onClick={onClick} 
-                renderRoot={(props) => 
-                    <Menu.Target>
-                        <ReactRouterNavLink {...other} {...props}>
-                            <Text fw={400}>{label}</Text> 
-                        </ReactRouterNavLink>
-                    </Menu.Target>
-            } />
-        );
-}
 
-interface NavbarProps extends FlexProps {
-    direction: "column" | "row"
-    onNavLinkClick?: () => void
-}
+export default function Navbar() {
+    const { isAuthenticated, logout } = useAuth();
+    const navigate = useNavigate();
+    const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
+    const justifyHeader = useMatches({ base: 'space-between', sm: 'space-around'});
 
-export default function Navbar({ onNavLinkClick, ...other }: NavbarProps) {
+    if(!isAuthenticated()) {
+        return <Navigate to="/login" />;
+    }
+
+    const onNavLinkClick = closeDrawer;
+    const onClickLogout = () => logout().then(() => navigate("/login"));
+
     return (
         <>
-            <Flex {...other}>
-                <NavbarLink label="Dashboard" to="/dashboard" onClick={onNavLinkClick} />
-                <NavbarLink label="Arrangementer" to="/events" onClick={onNavLinkClick} />
-
-                <Menu trigger="hover" offset={-3} position="bottom-start" shadow="md" width={200}>
-                    <NavbarLinkMenuTarget label="Frivillige" to="/users" onClick={onNavLinkClick} />
-                    <Menu.Dropdown>
-                        <Menu.Item>
-                            <NavbarLink label="Legg til ny tøffing" to="/users/new" onClick={onNavLinkClick} />
-                        </Menu.Item>
-                    </Menu.Dropdown>
-                </Menu>
-
-                <Menu trigger="hover" offset={-3} position="bottom-start" shadow="md" width={200}>
-                    <NavbarLinkMenuTarget label="Profil" to="/profil" onClick={onNavLinkClick} />
-                    <Menu.Dropdown>
-                        <Menu.Item>
-                            <NavbarLink label="Endre Passord" to="/profil/endre-passord" onClick={onNavLinkClick} />
-                        </Menu.Item>
-                        <Menu.Item>
-                            <NavbarLink label="Endre Personalinfo" to="/profil/endre-info" onClick={onNavLinkClick} />
-                        </Menu.Item>
-                    </Menu.Dropdown>
-                </Menu>
-
+        <Group justify={justifyHeader} px="lg" h="100%">
+            <Group h="100%">
+            <KronbarLogoLink size="50" />
+            <Flex direction="row" h="100%" visibleFrom="sm">
+                <NavbarLink label="Dashboard" route="/dashboard" onClick={onNavLinkClick} />
+                <NavbarLink label="Arrangementer" route="/events" onClick={onNavLinkClick} />
+                <NavbarLink label="Frivillige" route="/users" onClick={onNavLinkClick}>
+                    <NavbarLink label="Legg til ny tøffing" route="/users/new" onClick={onNavLinkClick} />
+                </NavbarLink>
             </Flex>
+            </Group>
+                
+            <Flex direction="row" h="100%" visibleFrom="sm">
+                <NavbarLink label={<Group><Avatar />Profil</Group>} route="/profil" onClick={onNavLinkClick}>
+                        <NavbarLink label="Endre Passord" route="/profil/endre-passord" onClick={onNavLinkClick} />
+                        <NavbarLink label="Endre Personalinfo" route="/profil/endre-info" onClick={onNavLinkClick} />
+                        <NavbarLink label={<Button fullWidth>Logg ut</Button>} route="/login" onClick={onClickLogout} />
+                </NavbarLink>
+            </Flex>
+            <Burger opened={drawerOpened} onClick={toggleDrawer} hiddenFrom="sm" size="md" />
+        </Group>
+
+        <Drawer
+            opened={drawerOpened}
+            onClose={closeDrawer}
+            position="left"
+            size="md"
+            title={<KronbarLogoLink size="50" />}
+            padding="md"
+            hiddenFrom="sm"
+            zIndex={1000000}
+        >
+            <ScrollArea h={`calc(100vh - ${rem(80)})`} mx="-md">
+                <Divider  />
+                <Flex direction="column" h="100%">
+                    <NavbarLink label="Dashboard" route="/dashboard" onClick={onNavLinkClick} />
+                    <NavbarLink label="Arrangementer" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Frivillige" route="/users" onClick={onNavLinkClick}>
+                        <NavbarLink label="Legg til ny tøffing" route="/users/new" onClick={onNavLinkClick} />
+                    </NavbarLink>
+                </Flex>
+                <Divider my="sm" />
+                <Flex px="xs"  direction="column" >
+                    <NavbarLink label={<Group><Avatar />Profil</Group>} route="/profil" onClick={onNavLinkClick}>
+                            <NavbarLink label="Endre Passord" route="/profil/endre-passord" onClick={onNavLinkClick} />
+                            <NavbarLink label="Endre Personalinfo" route="/profil/endre-info" onClick={onNavLinkClick} />
+                    </NavbarLink>
+                    <Divider my="sm" />
+                    <NavbarLink label={<Button fullWidth>Logg ut</Button>} route="/login" onClick={onClickLogout} />
+                </Flex>
+            </ScrollArea>
+        </Drawer>
+
+            
         </>
     );
 }

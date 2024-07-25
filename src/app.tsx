@@ -9,7 +9,6 @@ import { RouterProvider } from 'react-router-dom';
 
 export default function App() {
     return (
-        <React.Suspense fallback={<>...</>}>
             <MantineProvider theme={theme}>
                 <QueryClientProvider client={queryClient}>
                     <AuthProvider>
@@ -17,6 +16,5 @@ export default function App() {
                     </AuthProvider>
                 </QueryClientProvider>
             </MantineProvider>
-        </React.Suspense>
     );
 }

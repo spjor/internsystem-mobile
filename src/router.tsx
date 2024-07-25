@@ -3,7 +3,6 @@ import { createBrowserRouter, createRoutesFromElements, Route } from 'react-rout
 import AppLayout from 'src/components/layouts/app-layout';
 import RootLayout from 'src/components/layouts/root-layout';
 
-
 const Login = React.lazy(() => import('src/routes/login/login'));
 const Dashboard = React.lazy(() => import('src/routes/dashboard/dashboard'));
 const Events = React.lazy(() => import('src/routes/events/events'));
@@ -40,3 +39,4 @@ const routes = createRoutesFromElements(
 const router = createBrowserRouter(routes);
 
 export default router;
+
