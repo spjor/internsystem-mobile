@@ -15,7 +15,14 @@ export default function KronbarLogoLink({ size }: KronbarLogoLinkProps) {
         <UnstyledButton onClick={navToIndex} renderRoot={(props) => 
             <Group wrap="no-wrap" {...props} >
                 <KronbarLogo size={size} />
-                <Text size="lg" fw={500}>Kronbar Intern</Text>
+                <Text 
+                    variant="gradient"
+                    gradient={{ from: 'rgba(43, 0, 0, 0.9)', to: 'rgba(156, 34, 34, 1)', deg: 150 }}
+                    size="lg" 
+                    fw={500}
+                >
+                        Kronbar Intern
+                </Text>
             </Group>
         } />
     )

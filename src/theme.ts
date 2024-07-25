@@ -4,16 +4,16 @@ const theme: MantineThemeOverride = createTheme({
     /** Put your mantine theme override here */
     colors: {
         'royal-burgundy': [
-            "#ffecec",
-            "#f9d8da",
-            "#ecafb3",
-            "#e08489",
-            "#d65f66",
-            "#d0474f",
-            "#ce3a43",
-            "#b72c35",
-            "#a4252e",
-            "#911a26"
+            "#fbefef",
+            "#f0dbdb",
+            "#e3b2b2",
+            "#d88786",
+            "#cf6462",
+            "#ca4d4a",
+            "#c8413e",
+            "#b13330",
+            "#9e2c2a",
+            "#8b2323"
           ]
     },
     primaryColor: 'royal-burgundy'
