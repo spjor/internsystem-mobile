@@ -40,7 +40,7 @@ function NavbarLink({ label, route, onClick, children }: NavbarLinkProps) {
             />
             
             <Menu.Dropdown>
-                {Array.isArray(children) ? children.map((link) => <Menu.Item p={0}>{link}</Menu.Item>) : <Menu.Item>{children}</Menu.Item>}
+                {Array.isArray(children) ? children.map((link) => <Menu.Item p={0}>{link}</Menu.Item>) : <Menu.Item p={0}>{children}</Menu.Item>}
             </Menu.Dropdown>
         </Menu>
     );
