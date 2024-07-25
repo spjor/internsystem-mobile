@@ -1,6 +1,7 @@
 import { clearAccessToken, getAccessToken, storeAccessToken } from 'src/lib/token-storage';
 import { createContext, useState } from 'react';
 import api from 'src/lib/api-client';
+import router from 'src/router';
 
 export type Auth = {
     login: (username: string, password: string) => Promise<void>
@@ -28,6 +29,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     const logout = async () => {
         clearAccessToken();
         setUserId("");
+        router.navigate('login');
     };
 
     const isAuthenticated = () => {

@@ -42,7 +42,7 @@ export default function UsersList() {
         return <p>Unexpected error: {error.message}</p>
     }
     
-    const items = data ? data.map((user) => <UsersListItem {...user} />) : <p>ingen her om sommeren</p>;
+    const items = data ? data.map((user) => <UsersListItem key={user.phone} {...user} />) : <p>ingen her om sommeren</p>;
 
     return (
         <Accordion chevronPosition="left" variant="contained" mx="auto" multiple>

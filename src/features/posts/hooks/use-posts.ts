@@ -1,14 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { getAllPosts } from "../services/post-service";
 
-const QUERY_KEY = 'events';
+const QUERY_KEY = 'posts';
 
 export function getQueryKey(page?: string) {
     if(page) {
-        return [QUERY_KEY];
+        return [QUERY_KEY, page];
     }
 
-    return [QUERY_KEY, page];
+    return [QUERY_KEY];
 }
 
 export default function usePosts() {

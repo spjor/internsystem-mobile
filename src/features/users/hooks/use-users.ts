@@ -6,10 +6,10 @@ const QUERY_KEY = 'users';
 
 export function getQueryKey(page?: string) {
     if(page) {
-        return [QUERY_KEY];
+        return [QUERY_KEY, page];
     }
 
-    return [QUERY_KEY, page];
+    return [QUERY_KEY];
 }
 
 export default function useUsers() {

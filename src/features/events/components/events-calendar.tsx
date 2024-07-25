@@ -31,7 +31,7 @@ interface EventsCalendarDayProps {
 }
  
 function EventsCalendarDay({ date, events, onEventClick }: EventsCalendarDayProps) {
-    const items = events.map((e) => <EventsCalendarEvent onClick={() => onEventClick(e.id)} {...e} />)
+    const items = events.map((e) => <EventsCalendarEvent key={e.id} onClick={() => onEventClick(e.id)} {...e} />)
 
     return (
         <Card withBorder>
@@ -89,9 +89,14 @@ export default function EventsCalendar({ onEventClick, leftHeaderComponent, righ
         }
     
         data?.forEach((event) => {
-            if(event.fromDate.getMonth() === date.month() && event.fromDate.getFullYear() === date.year()) {
-                calendarDays[event.fromDate.getDate() - 1].events.push(event);
+            try {
+                if(event.fromDate.getMonth() === date.month() && event.fromDate.getFullYear() === date.year()) {
+                    calendarDays[event.fromDate.getDate() - 1].events.push(event);
+                }
+            } catch(error) {
+                console.log(error);
             }
+      
         }); 
 
         return calendarDays;
@@ -136,7 +141,7 @@ export default function EventsCalendar({ onEventClick, leftHeaderComponent, righ
 
             <Grid columns={7}>
                 {daysOfTheWeek.map((day) => (
-                    <Grid.Col span={1}>
+                    <Grid.Col key={day} span={1}>
                         <Center>
                             <Text >
                                 {day}
@@ -149,7 +154,7 @@ export default function EventsCalendar({ onEventClick, leftHeaderComponent, righ
             <SimpleGrid spacing="0" cols={7}>
                 {monthStartOffset}
                 {calendarDays.map((dayProps) => (
-                        <EventsCalendarDay {...dayProps} />
+                        <EventsCalendarDay key={dayProps.date} {...dayProps} />
                 ))}
             </SimpleGrid>
         </Paper>

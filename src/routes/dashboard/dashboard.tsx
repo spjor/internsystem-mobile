@@ -24,7 +24,7 @@ export default function Dashboard() {
                 <Card withBorder radius="md" mb="lg">
                     <Title order={4}>
                         Nytt Innlegg
-                        </Title>
+                    </Title>
                     <CreatePostForm onSuccess={onCreatePostSuccess}/>
                 </Card>
                 <PostsList />

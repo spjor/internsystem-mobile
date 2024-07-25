@@ -13,7 +13,7 @@ export default function PostsList() {
         return <p>{error.message}</p>;
     }
 
-    const items = data?.sort().map((post) => <PostEditor post={post} />);
+    const items = data?.map((post) => <PostEditor key={post.id} post={post} />);
 
     return (
         <Stack>

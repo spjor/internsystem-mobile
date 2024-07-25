@@ -1,6 +1,6 @@
 import useAuth from 'src/hooks/use-auth';
 import { Navigate, Outlet, useNavigate } from 'react-router-dom';
-import { AppShell, Burger, Button, Divider, Drawer, Flex, Group, rem, ScrollArea } from '@mantine/core';
+import { AppShell, Burger, Button, Divider, Drawer, Flex, Group, rem, ScrollArea, useMatches } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import Navbar from '../navbar/navbar';
 import KronbarLogoLink from '../logo/kronbar-logo-link';
@@ -9,6 +9,7 @@ export default function AppLayout() {
     const { isAuthenticated, logout } = useAuth();
     const navigate = useNavigate();
     const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
+    const justifyHeader = useMatches({ base: 'space-between', sm: 'space-around'});
 
     if(!isAuthenticated()) {
         return <Navigate to="login" />;
@@ -22,7 +23,7 @@ export default function AppLayout() {
             padding="lg"
         >
             <AppShell.Header >
-                <Group justify='space-between' px="lg" h="100%">
+                <Group justify={justifyHeader} px="lg" h="100%">
                     <Group h="100%">
                         <KronbarLogoLink size="50" />
                         <Navbar direction='row' h="100%" visibleFrom="sm" />    
