@@ -15,13 +15,12 @@ const EditProfile: React.FC = () => {
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} style={{ maxWidth: '400px', margin: 'auto' }}>
             <Stack>
-                <Fieldset legend="Edit Personal Information">
+                <Fieldset legend="Edit Personal Information" style={{ padding: '20px', borderRadius: '8px', border: '1px solid #ccc' }}>
                     <TextInput
                         label="Email"
                         placeholder="Enter your email"
@@ -44,12 +43,13 @@ const EditProfile: React.FC = () => {
                         dateFormat="yyyy/MM/dd"
                         placeholderText="Select your birthday"
                         isClearable
+                        
                     />
                     {error && <Text color="red">{error}</Text>}
                 </Fieldset>
             </Stack>
 
-            <Button type="submit" fullWidth mt="md" radius="md">
+            <Button type="submit" fullWidth mt="md" radius="md" style={{ maxWidth: '400px', margin: 'auto' }}>
                 Save Changes
             </Button>
         </form>
