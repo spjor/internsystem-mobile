@@ -1,4 +1,4 @@
-import { Accordion, ActionIcon, Center, Stack, Text } from "@mantine/core";
+import { Accordion, ActionIcon, Center, Loader, Stack, Text } from "@mantine/core";
 import { IconDots } from '@tabler/icons-react';
 import User from "src/types/user";
 import useUsers from "../hooks/use-users";
@@ -35,7 +35,7 @@ export default function UsersList() {
     const { data, isLoading, isError, error } = useUsers();
 
     if(isLoading) {
-        return <p>Loading...</p>;
+        return <Center w="100%" h="100%"><Loader /></Center>;
     }
 
     if(isError) {

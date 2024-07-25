@@ -1,4 +1,4 @@
-import { Stack } from "@mantine/core";
+import { Center, Loader, Stack } from "@mantine/core";
 import usePosts from "../hooks/use-posts";
 import PostEditor from "./post-editor";
 
@@ -6,7 +6,7 @@ export default function PostsList() {
     const { data, isLoading, isError, error } = usePosts();
 
     if(isLoading) {
-        return <p>Loading posts...</p>;
+        return <Center w="100%" h="100%"><Loader /></Center>;
     }
 
     if(isError) {

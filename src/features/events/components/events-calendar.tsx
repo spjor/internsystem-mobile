@@ -1,4 +1,4 @@
-import { ActionIcon, Card, Center, Flex, Grid, Title, Text, SimpleGrid, Stack, Button, AspectRatio, Paper } from "@mantine/core";
+import { ActionIcon, Card, Center, Flex, Grid, Title, Text, SimpleGrid, Stack, Button, AspectRatio, Paper, Loader } from "@mantine/core";
 import useEvents from "../hooks/use-events";
 import Event from "src/types/event"
 import dayjs from "dayjs";
@@ -60,7 +60,7 @@ export default function EventsCalendar({ onEventClick, leftHeaderComponent, righ
     const { data, isLoading, isError, error } = useEvents();
 
     if(isLoading) {
-        return <p>Loading...</p>;
+        return <Center w="100%" h="100%"><Loader /></Center>;
     }
 
     if(isError) {

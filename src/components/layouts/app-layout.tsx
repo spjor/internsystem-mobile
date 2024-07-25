@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
-import { AppShell } from '@mantine/core';
+import { AppShell, Center, Loader } from '@mantine/core';
 import Navbar from '../navbar/navbar';
+import React from 'react';
 
 export default function AppLayout() {
     return (
@@ -17,7 +18,10 @@ export default function AppLayout() {
             </AppShell.Navbar>
             
             <AppShell.Main >
-                <Outlet />
+                <React.Suspense fallback={<Center><Loader /></Center>}>
+                    <Outlet />
+                </React.Suspense>
+                
             </AppShell.Main >
         </AppShell>
     );

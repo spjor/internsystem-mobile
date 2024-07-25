@@ -87,7 +87,7 @@ export default function Navbar() {
         <Drawer
             opened={drawerOpened}
             onClose={closeDrawer}
-            position="left"
+            position="top"
             size="md"
             title={<KronbarLogoLink size="50" />}
             padding="md"
