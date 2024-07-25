@@ -3,20 +3,16 @@ import { createBrowserRouter, createRoutesFromElements, Route } from 'react-rout
 import AppLayout from 'src/components/layouts/app-layout';
 import RootLayout from 'src/components/layouts/root-layout';
 
+
 const Login = React.lazy(() => import('src/routes/login/login'));
 const Dashboard = React.lazy(() => import('src/routes/dashboard/dashboard'));
 const Events = React.lazy(() => import('src/routes/events/events'));
 const NewEvent = React.lazy(() => import('src/routes/events/new-event'));
 const Users = React.lazy(() => import('src/routes/users/users'));
 const NewUser = React.lazy(() => import('src/routes/users/new-user'));
-
-const login = createRoutesFromElements(
-    <Route path="/login" element={<Login />} />
-);
-
-const dashboard = createRoutesFromElements(
-    <Route path="/dashboard" element={<Dashboard />} />
-);
+const Profil = React.lazy(() => import('src/routes/profil/profil'));
+const EndrePass = React.lazy(() => import('src/routes/profil/endre-passord'));
+const EndreInfo = React.lazy(() => import('src/routes/profil/endre-info'));
 
 const routes = createRoutesFromElements(
     <Route element={<RootLayout />}>
@@ -32,6 +28,11 @@ const routes = createRoutesFromElements(
                 <Route index element={<Users />} />
                 <Route path="new" element={<NewUser />} />
             </Route>
+            <Route path="/profil">
+                <Route index element={<Profil />} />
+                <Route path="endre-passord" element={<EndrePass />} />
+                <Route path="endre-info" element={<EndreInfo/>} />
+            </Route>
         </Route>
     </Route>
 );
@@ -39,4 +40,3 @@ const routes = createRoutesFromElements(
 const router = createBrowserRouter(routes);
 
 export default router;
-

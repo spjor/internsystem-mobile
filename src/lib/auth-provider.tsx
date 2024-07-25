@@ -24,6 +24,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
 
         storeAccessToken(response.data.token);
         setUserId(response.data.phoneNumber);
+
     };
 
     const logout = async () => {

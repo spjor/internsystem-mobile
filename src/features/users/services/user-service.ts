@@ -29,7 +29,7 @@ type UserResponse = {
     password: string
     email: string,
     ssn: string,
-    roles: { 
+    roles?: { 
         roleId: number, 
         description: string
     }[],
@@ -38,17 +38,19 @@ type UserResponse = {
 }
 
 function transformUser(data: UserResponse): User {
+    
     return {
         phone: data.phone,
         name: data.name,
         email: data.email,
         ssn: data.ssn,
-        roles: data.roles.map((role) => {
-            return { 
-                id: role.roleId, 
-                description: role.description 
-            }
-        }),
+        roles: data.roles ? data.roles.map((role) => {
+           
+            return {
+            id: role.roleId, 
+            description: role.description
+            }; 
+        }) : [], 
         priviledge: data.priviledge,
         lastLogin: new Date(data.lastLogin)
     }
@@ -60,4 +62,26 @@ export async function getAllUsers(): Promise<User[]> {
     return data.map((user: UserResponse) => transformUser(user));
 }
 
+// Vlad
+export async function getCurrentUser(phone: string): Promise<User> {
+    const { data } = await api.get(`${ENDPOINT}/${phone}`);
+    return transformUser(data);
+}
+
+
+export async function updateUserPassword(phone: string, newPassword: string): Promise<void> {
+    try {
+        await api.put(`${ENDPOINT}/${phone}`, { newPassword }); // To be continued
+    } catch (error) {
+        console.error('Error updating password:', error);
+        throw error;
+    }
+}
+
+// To be continued
+/*export async function verifyPassword(storedHash: string, providedPassword: string): Promise<boolean> {
+    
+    return bcrypt.compareSync(providedPassword, storedHash);
+}
+*/
 
