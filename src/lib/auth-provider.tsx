@@ -19,6 +19,10 @@ interface AuthProviderProps {
 export default function AuthProvider({ children }: AuthProviderProps) {
     const [userId, setUserId] = useState("");
 
+    if(userId == '') {
+        clearAccessToken();
+    }
+
     const login = async (username: string, password: string) => {
         const payload = { username: username, password: password };
         const response = await api.post('/login', payload);
@@ -39,9 +43,6 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     };
 
     const getUserId = () => {
-        if(!isAuthenticated()) {
-            router.navigate('/login')
-        }
         return userId;
     }
 

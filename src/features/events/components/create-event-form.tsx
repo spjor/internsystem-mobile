@@ -1,6 +1,6 @@
 import { useForm } from "@mantine/form";
 import useCreateEvent from "../hooks/use-create-event"
-import { Button, NumberInput, Textarea, TextInput } from "@mantine/core";
+import { Button, Fieldset, NumberInput, Textarea, TextInput } from "@mantine/core";
 import { DateTimePicker } from "@mantine/dates";
 import useAuth from "src/hooks/use-auth";
 
@@ -42,48 +42,50 @@ export default function CreateEventForm({ onSuccess }: CreateEventFormProps) {
 
     return(
         <form onSubmit={form.onSubmit(handleSubmit)}>
-            <TextInput                        
-                label="Navn"
-                required
-                autoFocus
-                key={form.key('name')}
-                {...form.getInputProps('name')}
-            />
-            <Textarea                        
-                label="Beskrivelse"
-                required
-                autoFocus
-                key={form.key('description')}
-                {...form.getInputProps('description')}
-            />
-            <NumberInput                        
-                label="Type"
-                required
-                autoFocus
-                key={form.key('type')}
-                {...form.getInputProps('type')}
-            />
-            <DateTimePicker                       
-                label="Fra"
-                required
-                autoFocus
-                key={form.key('fromDate')}
-                {...form.getInputProps('fromDate')}
-            />
-            <DateTimePicker                      
-                label="Til"
-                required
-                autoFocus
-                key={form.key('toDate')}
-                {...form.getInputProps('toDate')}
-            />
-            <NumberInput                        
-                label="Synlighet"
-                required
-                autoFocus
-                key={form.key('hidden')}
-                {...form.getInputProps('hidden')}
-            />
+            <Fieldset variant="filled">
+                <TextInput                        
+                    label="Navn"
+                    required
+                    autoFocus
+                    key={form.key('name')}
+                    {...form.getInputProps('name')}
+                />
+                <Textarea                        
+                    label="Beskrivelse"
+                    required
+                    autoFocus
+                    key={form.key('description')}
+                    {...form.getInputProps('description')}
+                />
+                <NumberInput                        
+                    label="Type"
+                    required
+                    autoFocus
+                    key={form.key('type')}
+                    {...form.getInputProps('type')}
+                />
+                <DateTimePicker                       
+                    label="Fra"
+                    required
+                    autoFocus
+                    key={form.key('fromDate')}
+                    {...form.getInputProps('fromDate')}
+                />
+                <DateTimePicker                      
+                    label="Til"
+                    required
+                    autoFocus
+                    key={form.key('toDate')}
+                    {...form.getInputProps('toDate')}
+                />
+                <NumberInput                        
+                    label="Synlighet"
+                    required
+                    autoFocus
+                    key={form.key('hidden')}
+                    {...form.getInputProps('hidden')}
+                />
+            </Fieldset>
 
             <Button type="submit" fullWidth mt="md" radius="md">
                 Legg til

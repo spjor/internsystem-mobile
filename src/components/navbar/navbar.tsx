@@ -46,8 +46,7 @@ function NavbarLink({ label, route, onClick, children }: NavbarLinkProps) {
     );
 }
 
-
-export default function Navbar() {
+const Navbar = React.memo(function Navbar() {
     const { isAuthenticated, logout } = useAuth();
     const navigate = useNavigate();
     const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
@@ -62,60 +61,60 @@ export default function Navbar() {
 
     return (
         <>
-        <Group justify={justifyHeader} px="lg" h="100%">
-            <Group h="100%">
-            <KronbarLogoLink size="50" />
-            <Flex direction="row" h="100%" visibleFrom="sm">
-                <NavbarLink label="Dashboard" route="/dashboard" onClick={onNavLinkClick} />
-                <NavbarLink label="Arrangementer" route="/events" onClick={onNavLinkClick} />
-                <NavbarLink label="Frivillige" route="/users" onClick={onNavLinkClick}>
-                    <NavbarLink label="Legg til ny tøffing" route="/users/new" onClick={onNavLinkClick} />
-                </NavbarLink>
-            </Flex>
-            </Group>
-                
-            <Flex direction="row" h="100%" visibleFrom="sm">
-                <NavbarLink label={<Group><Avatar />Profil</Group>} route="/profil" onClick={onNavLinkClick}>
-                        <NavbarLink label="Endre Passord" route="/profil/endre-passord" onClick={onNavLinkClick} />
-                        <NavbarLink label="Endre Personalinfo" route="/profil/endre-info" onClick={onNavLinkClick} />
-                        <NavbarLink label={<Button fullWidth>Logg ut</Button>} route="/login" onClick={onClickLogout} />
-                </NavbarLink>
-            </Flex>
-            <Burger opened={drawerOpened} onClick={toggleDrawer} hiddenFrom="sm" size="md" />
-        </Group>
-
-        <Drawer
-            opened={drawerOpened}
-            onClose={closeDrawer}
-            position="top"
-            size="md"
-            title={<KronbarLogoLink size="50" />}
-            padding="md"
-            hiddenFrom="sm"
-            zIndex={1000000}
-        >
-            <ScrollArea h={`calc(100vh - ${rem(80)})`} mx="-md">
-                <Divider  />
-                <Flex direction="column" h="100%">
-                    <NavbarLink label="Dashboard" route="/dashboard" onClick={onNavLinkClick} />
+            <Group justify={justifyHeader} px="lg" h="100%">
+                <Group h="100%">
+                <KronbarLogoLink size="50" />
+                <Flex direction="row" h="100%" visibleFrom="sm">
+                    <NavbarLink label="Informasjon" route="/" onClick={onNavLinkClick} />
                     <NavbarLink label="Arrangementer" route="/events" onClick={onNavLinkClick} />
                     <NavbarLink label="Frivillige" route="/users" onClick={onNavLinkClick}>
                         <NavbarLink label="Legg til ny tøffing" route="/users/new" onClick={onNavLinkClick} />
                     </NavbarLink>
                 </Flex>
-                <Divider my="sm" />
-                <Flex px="xs"  direction="column" >
+                </Group>
+                    
+                <Flex direction="row" h="100%" visibleFrom="sm">
                     <NavbarLink label={<Group><Avatar />Profil</Group>} route="/profil" onClick={onNavLinkClick}>
                             <NavbarLink label="Endre Passord" route="/profil/endre-passord" onClick={onNavLinkClick} />
                             <NavbarLink label="Endre Personalinfo" route="/profil/endre-info" onClick={onNavLinkClick} />
+                            <NavbarLink label={<Button fullWidth>Logg ut</Button>} route="/login" onClick={onClickLogout} />
                     </NavbarLink>
-                    <Divider my="sm" />
-                    <NavbarLink label={<Button fullWidth>Logg ut</Button>} route="/login" onClick={onClickLogout} />
                 </Flex>
-            </ScrollArea>
-        </Drawer>
+                <Burger opened={drawerOpened} onClick={toggleDrawer} hiddenFrom="sm" size="md" />
+            </Group>
 
-            
+            <Drawer
+                opened={drawerOpened}
+                onClose={closeDrawer}
+                position="top"
+                size="md"
+                title={<KronbarLogoLink size="50" />}
+                padding="md"
+                hiddenFrom="sm"
+                zIndex={1000000}
+            >
+                <ScrollArea h={`calc(100vh - ${rem(80)})`} mx="-md">
+                    <Divider  />
+                    <Flex direction="column" h="100%">
+                        <NavbarLink label="Dashboard" route="/dashboard" onClick={onNavLinkClick} />
+                        <NavbarLink label="Arrangementer" route="/events" onClick={onNavLinkClick} />
+                        <NavbarLink label="Frivillige" route="/users" onClick={onNavLinkClick}>
+                            <NavbarLink label="Legg til ny tøffing" route="/users/new" onClick={onNavLinkClick} />
+                        </NavbarLink>
+                    </Flex>
+                    <Divider my="sm" />
+                    <Flex px="xs"  direction="column" >
+                        <NavbarLink label={<Group><Avatar />Profil</Group>} route="/profil" onClick={onNavLinkClick}>
+                                <NavbarLink label="Endre Passord" route="/profil/endre-passord" onClick={onNavLinkClick} />
+                                <NavbarLink label="Endre Personalinfo" route="/profil/endre-info" onClick={onNavLinkClick} />
+                        </NavbarLink>
+                        <Divider my="sm" />
+                        <NavbarLink label={<Button fullWidth>Logg ut</Button>} route="/login" onClick={onClickLogout} />
+                    </Flex>
+                </ScrollArea>
+            </Drawer>
         </>
     );
-}
+});
+
+export default Navbar;
