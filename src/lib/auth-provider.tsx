@@ -30,6 +30,8 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         const payload = { username: username, password: password };
         const response = await api.post('/login', payload);
 
+        console.log(response);
+
         storeAccessToken(response.data.token);
         setUserId(response.data.phone);
         setPriviledge(response.data.priviledge);

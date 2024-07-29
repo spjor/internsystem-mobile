@@ -1,6 +1,6 @@
 import { useForm } from "@mantine/form";
 import useCreateEvent from "../hooks/use-create-event"
-import { Button, Fieldset, NumberInput, Textarea, TextInput } from "@mantine/core";
+import { Button, Fieldset, NumberInput, Select, Textarea, TextInput } from "@mantine/core";
 import { DateTimePicker } from "@mantine/dates";
 import useAuth from "src/hooks/use-auth";
 
@@ -18,7 +18,7 @@ export default function CreateEventForm({ onSuccess }: CreateEventFormProps) {
             type: 0,
             fromDate: new Date(),
             toDate: new Date(),
-            hidden: 0,
+            hidden: "1",
         }
     });
 
@@ -33,16 +33,29 @@ export default function CreateEventForm({ onSuccess }: CreateEventFormProps) {
             eventTypeId: input.type,
             fromDate: input.fromDate,
             toDate: input.toDate,
-            hidden: input.hidden,
+            hidden: Number(input.hidden),
             creator: getUserId()
         }, { 
                 onSuccess: (created) => onSuccess(created.eventId)
         });
     }
 
+    const priviledges = [
+        {
+            label: 'Ordinær',
+            value: '1'
+        }, {
+            label: 'Ansvarsvakt',
+            value: '2'
+        }, {
+            label: 'Superbruker',
+            value: '3'
+        }
+    ]
+
     return(
         <form onSubmit={form.onSubmit(handleSubmit)}>
-            <Fieldset variant="filled">
+            <Fieldset radius="md">
                 <TextInput                        
                     label="Navn"
                     required
@@ -78,10 +91,9 @@ export default function CreateEventForm({ onSuccess }: CreateEventFormProps) {
                     key={form.key('toDate')}
                     {...form.getInputProps('toDate')}
                 />
-                <NumberInput                        
+                <Select
                     label="Synlighet"
-                    required
-                    autoFocus
+                    data={priviledges}
                     key={form.key('hidden')}
                     {...form.getInputProps('hidden')}
                 />

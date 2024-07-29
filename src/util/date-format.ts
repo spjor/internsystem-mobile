@@ -19,6 +19,10 @@ function pad(num: number, size: number) {
     return numStr;
 }
 
+export function toDateString(date: Date) {
+    return `${pad(date.getDate(), 2)}/${pad(date.getMonth(), 2)}/${date.getFullYear()}`;
+}
+
 export const formatPhoneNumber = (phoneNumber: string): string => {
     return phoneNumber.toString().replace(/(\d{3})(?=\d)/g, '$1 ');
   };

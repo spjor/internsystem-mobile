@@ -32,7 +32,7 @@ api.interceptors.response.use(
         if (error.response && error.response.status === 401) {
             // Handle token expiration here (e.g., logout, refresh token)
             clearAccessToken();
-            router.navigate('login');
+            router.navigate('/login');
         }
 
         return Promise.reject(error);

@@ -6,6 +6,10 @@ import StarterKit from '@tiptap/starter-kit';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import Post from 'src/types/post';
+import useDeletePost from '../hooks/use-delete-post';
+import useUpdatePost from '../hooks/use-update-post';
+import Restricted from 'src/components/restricted';
+import Priviledge from 'src/types/priviledge';
 
 function PostEditorToolbar() {
     return (
@@ -42,9 +46,14 @@ function PostEditorToolbar() {
 
 interface PostEditorProps {
     post: Post
+    onSave?: () => void
+    onDelete?: () => void
 }
 
-export default function PostEditor({ post }: PostEditorProps) {
+export default function PostEditor({ post, onDelete, onSave = () => {} }: PostEditorProps) {
+    const updatePost = useUpdatePost();
+    const deletePost = useDeletePost();
+
     const editor = useEditor({
         extensions: [StarterKit, Link],
         content: post.text,
@@ -52,17 +61,31 @@ export default function PostEditor({ post }: PostEditorProps) {
 
     const [editable, setEditable] = useState(post ? false : true);
     
-    const onEdit = () => {
+    const handleEdit = () => {
         setEditable(true);
         editor?.chain().focus();    
     }
 
-    const onSave = () => {
-        setEditable(false);
+    const handleSave = () => {
+        if(!editor) {
+            return;
+        }
+
+        updatePost.mutate({
+            ...post,
+            text: editor.getHTML()
+        }, {
+            onSuccess: () => {
+                setEditable(false);
+                onSave();
+            }
+        })
     }
 
-    const onDelete = () => {
-
+    const handleDelete = () => {
+        deletePost.mutate(post.id, {
+            onSuccess: onDelete
+        })
     }
     
     editor?.setEditable(editable);
@@ -83,11 +106,12 @@ export default function PostEditor({ post }: PostEditorProps) {
                         </Title>
                     </Group>
 
-                    
-                    <Group gap="xs">
-                        {editable ? <Button onClick={onSave}>Lagre</Button> : <Button onClick={onEdit}>Rediger</Button>}
-                        {!editable ? <ActionIcon color="red" size="lg"><IconTrash /></ActionIcon> : <></>}
-                    </Group>
+                    <Restricted priviledge={Priviledge.SuperUser}>
+                        <Group gap="xs">
+                            {editable ? <Button onClick={handleSave}>Lagre</Button> : <Button onClick={handleEdit}>Rediger</Button>}
+                            {!editable ? <ActionIcon color="red" size="lg" onClick={handleDelete}><IconTrash /></ActionIcon> : <></>}
+                        </Group>
+                    </Restricted>
                     
                 </Group>
             </Card.Section>
