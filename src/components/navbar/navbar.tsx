@@ -46,6 +46,12 @@ function NavbarLink({ label, route, onClick, children }: NavbarLinkProps) {
     );
 }
 
+interface NavbarItemProps {
+    label: React.ReactNode
+    route: string
+    children?: NavbarItemProps[]
+}
+
 const Navbar = React.memo(function Navbar() {
     const { isAuthenticated, logout } = useAuth();
     const navigate = useNavigate();
@@ -59,29 +65,74 @@ const Navbar = React.memo(function Navbar() {
     const onNavLinkClick = closeDrawer;
     const onClickLogout = () => logout().then(() => navigate("/login"));
 
+    const renderItem = ({ label, route, children }: NavbarItemProps) => {
+        if(!children) {
+            return (
+                <MantineNavLink 
+                    onClick={closeDrawer} 
+                    renderRoot={(props) => (
+                        <ReactRouterNavLink to={route} {...props}>
+                            {label}
+                        </ReactRouterNavLink>
+                    )} 
+                />
+            );
+        }
+    
+        return (
+            <Menu trigger="hover" offset={-3} position="bottom-start" shadow="md" width={200}>
+                <MantineNavLink 
+                    onClick={closeDrawer} 
+                    renderRoot={(props) => (
+                        <Menu.Target>
+                            <ReactRouterNavLink to={route} {...props}>
+                                {label}
+                            </ReactRouterNavLink>
+                        </Menu.Target>
+                    )} 
+                />
+                
+                <Menu.Dropdown>
+                    {children.map((props) => <Menu.Item p={0}>{renderItem(props)}</Menu.Item>)}
+                </Menu.Dropdown>
+            </Menu>
+        );
+    }
+
+    const mainItemsProps = [
+        { label: "Hovedside", route: "/" },
+        { label: "Arrangement", route: "/events" },
+        { label: "Frivillige", route: "/users" },
+        { label: "Vakt", route: "/shifts" },
+        { label: "Rolle", route: "/events" },
+        { label: "Informasjon", route: "/information" },
+        { label: "Systempanel", route: "/events"}
+    ]
+
+    const rightItemsProps = [
+        { label: (<Group><Avatar />Profil</Group>), route: "profil", children: [
+            { label: "Endre passord", route: "/profil/endre-passord" },
+            { label: "Endre personalinfo", route: "/profil/endre-info"},
+            { label: (<Button onClick={onClickLogout} fullWidth>Logg ut</Button>), route: "/login" }
+        ]}
+    ]
+
+    const mainItems = mainItemsProps.map((props) => renderItem(props));
+    const rightItems = rightItemsProps.map((props) => renderItem(props));
+
     return (
         <>
             <Group justify={justifyHeader} px="lg" h="100%">
                 <Group h="100%">
-                <KronbarLogoLink size="50" />
-                <Flex direction="row" h="100%" visibleFrom="sm">
-                    <NavbarLink label="Hovedside" route="/" onClick={onNavLinkClick} />
-                    <NavbarLink label="Arrangement" route="/events" onClick={onNavLinkClick} />
-                    <NavbarLink label="Frivillig" route="/users" onClick={onNavLinkClick} />
-                    <NavbarLink label="Vakt" route="/events" onClick={onNavLinkClick} />
-                    <NavbarLink label="Rolle" route="/events" onClick={onNavLinkClick} />
-                    <NavbarLink label="Informasjon" route="/events" onClick={onNavLinkClick} />
-                    <NavbarLink label="Systempanel" route="/events" onClick={onNavLinkClick} />
-                </Flex>
+                    <KronbarLogoLink size="50" />
+                    <Flex direction="row" h="100%" visibleFrom="sm">
+                        {mainItems}
+                    </Flex>
                 </Group>
                     
-                <Flex direction="row" h="100%" visibleFrom="sm">
-                    <NavbarLink label={<Group><Avatar />Profil</Group>} route="/profil" onClick={onNavLinkClick}>
-                            <NavbarLink label="Endre Passord" route="/profil/endre-passord" onClick={onNavLinkClick} />
-                            <NavbarLink label="Endre Personalinfo" route="/profil/endre-info" onClick={onNavLinkClick} />
-                            <NavbarLink label={<Button fullWidth>Logg ut</Button>} route="/login" onClick={onClickLogout} />
-                    </NavbarLink>
-                </Flex>
+                <Group h="100%" visibleFrom="sm">
+                    {rightItems}
+                </Group>
                 <Burger opened={drawerOpened} onClick={toggleDrawer} hiddenFrom="sm" size="md" />
             </Group>
 
@@ -98,22 +149,12 @@ const Navbar = React.memo(function Navbar() {
                 <ScrollArea h={`calc(100vh - ${rem(80)})`} mx="-md">
                     <Divider  />
                     <Flex direction="column" h="100%">
-                    <NavbarLink label="Hovedside" route="/" onClick={onNavLinkClick} />
-                    <NavbarLink label="Arrangement" route="/events" onClick={onNavLinkClick} />
-                    <NavbarLink label="Frivillig" route="/users" onClick={onNavLinkClick} />
-                    <NavbarLink label="Vakt" route="/events" onClick={onNavLinkClick} />
-                    <NavbarLink label="Rolle" route="/events" onClick={onNavLinkClick} />
-                    <NavbarLink label="Informasjon" route="/events" onClick={onNavLinkClick} />
-                    <NavbarLink label="Systempanel" route="/events" onClick={onNavLinkClick} />
-                </Flex>
+                        {mainItems}
+                    </Flex>
                     <Divider my="sm" />
                     <Flex px="xs"  direction="column" >
-                        <NavbarLink label={<Group><Avatar />Profil</Group>} route="/profil" onClick={onNavLinkClick}>
-                                <NavbarLink label="Endre Passord" route="/profil/endre-passord" onClick={onNavLinkClick} />
-                                <NavbarLink label="Endre Personalinfo" route="/profil/endre-info" onClick={onNavLinkClick} />
-                        </NavbarLink>
+                        {rightItems}
                         <Divider my="sm" />
-                        <NavbarLink label={<Button fullWidth>Logg ut</Button>} route="/login" onClick={onClickLogout} />
                     </Flex>
                 </ScrollArea>
             </Drawer>

@@ -8,8 +8,6 @@ import { useState } from 'react';
 import Post from 'src/types/post';
 import useDeletePost from '../hooks/use-delete-post';
 import useUpdatePost from '../hooks/use-update-post';
-import Restricted from 'src/components/restricted';
-import Priviledge from 'src/types/priviledge';
 
 function PostEditorToolbar() {
     return (
@@ -46,11 +44,12 @@ function PostEditorToolbar() {
 
 interface PostEditorProps {
     post: Post
+    allowEdit?: boolean
     onSave?: () => void
     onDelete?: () => void
 }
 
-export default function PostEditor({ post, onDelete, onSave = () => {} }: PostEditorProps) {
+export default function PostEditor({ post, allowEdit, onDelete, onSave = () => {} }: PostEditorProps) {
     const updatePost = useUpdatePost();
     const deletePost = useDeletePost();
 
@@ -87,7 +86,16 @@ export default function PostEditor({ post, onDelete, onSave = () => {} }: PostEd
             onSuccess: onDelete
         })
     }
-    
+
+    const renderButtons = () => {
+        return (
+            <>
+                {editable ? <Button onClick={handleSave}>Lagre</Button> : <Button onClick={handleEdit}>Rediger</Button>}
+                {!editable ? <ActionIcon color="red" size="lg" onClick={handleDelete}><IconTrash /></ActionIcon> : <></>}
+            </>
+        )
+    }
+
     editor?.setEditable(editable);
 
     return (
@@ -106,12 +114,9 @@ export default function PostEditor({ post, onDelete, onSave = () => {} }: PostEd
                         </Title>
                     </Group>
 
-                    <Restricted priviledge={Priviledge.SuperUser}>
-                        <Group gap="xs">
-                            {editable ? <Button onClick={handleSave}>Lagre</Button> : <Button onClick={handleEdit}>Rediger</Button>}
-                            {!editable ? <ActionIcon color="red" size="lg" onClick={handleDelete}><IconTrash /></ActionIcon> : <></>}
-                        </Group>
-                    </Restricted>
+                    <Group gap="xs">
+                        {allowEdit && renderButtons()}
+                    </Group>
                     
                 </Group>
             </Card.Section>

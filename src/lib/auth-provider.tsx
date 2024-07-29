@@ -1,4 +1,4 @@
-import { clearAccessToken, getAccessToken, storeAccessToken } from 'src/lib/token-storage';
+import { clearAccessToken, getAccessToken, storeAccessToken } from 'src/util/token-storage';
 import { createContext, useState } from 'react';
 import api from 'src/lib/api-client';
 import router from 'src/router';
@@ -20,7 +20,7 @@ interface AuthProviderProps {
 
 export default function AuthProvider({ children }: AuthProviderProps) {
     const [userId, setUserId] = useState("");
-    const [priviledge, setPriviledge] = useState(Priviledge.None);
+    const [priviledge, setPriviledge] = useState(Priviledge.Unauthenticated);
 
     if(userId == '') {
         clearAccessToken();
