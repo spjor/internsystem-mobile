@@ -1,6 +1,6 @@
 import axios from 'axios';
 import env from 'src/config/env';
-import { clearAccessToken, getAccessToken } from 'src/lib/token-storage';
+import { clearAccessToken, getAccessToken } from 'src/util/token-storage';
 import router from 'src/router';
 
 const api = axios.create({

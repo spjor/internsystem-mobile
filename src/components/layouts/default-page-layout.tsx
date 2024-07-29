@@ -2,7 +2,7 @@ import { Paper, Title } from "@mantine/core";
 
 interface DefaultPageLayoutProps {
     title: string
-    children: React.ReactElement
+    children: React.ReactElement | React.ReactElement[]
 }
 
 export default function DefaultPageLayout({ title, children }: DefaultPageLayoutProps) {

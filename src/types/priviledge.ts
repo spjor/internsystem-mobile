@@ -1,5 +1,5 @@
 enum Priviledge {
-    None = 0,
+    Unauthenticated = 0,
     Ordinary = 1,
     ShiftLeader = 2,
     SuperUser = 3

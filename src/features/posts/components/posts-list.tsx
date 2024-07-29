@@ -2,7 +2,11 @@ import { Center, Loader, Stack } from "@mantine/core";
 import usePosts from "../hooks/use-posts";
 import PostEditor from "./post-editor";
 
-export default function PostsList() {
+interface PostsListProps {
+    allowEdit?: boolean
+}
+
+export default function PostsList({ allowEdit }: PostsListProps) {
     const { data, isLoading, isError, error } = usePosts();
 
     if(isLoading) {
@@ -13,7 +17,7 @@ export default function PostsList() {
         return <p>{error.message}</p>;
     }
 
-    const items = data?.map((post) => <PostEditor key={post.id} post={post} />);
+    const items = data?.map((post) => <PostEditor key={post.id} post={post} allowEdit={allowEdit} />);
 
     return (
         <Stack>

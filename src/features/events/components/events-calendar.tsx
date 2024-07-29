@@ -14,7 +14,7 @@ interface EventsCalendarEventProps {
     onClick: () => void
 }
 
-function EventsCalendarEvent({ name, fromDate, toDate, onClick }: EventsCalendarEventProps) {
+export function EventsCalendarEvent({ name, fromDate, toDate, onClick }: EventsCalendarEventProps) {
     const time = toTimeIntervalString(fromDate, toDate);
 
     return (
