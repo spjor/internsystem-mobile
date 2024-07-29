@@ -1,6 +1,6 @@
 import { useForm } from "@mantine/form";
 import useCreateShift from "../hooks/use-create-shift"
-import { Button, Fieldset, NumberInput, Textarea, TextInput } from "@mantine/core";
+import { Button, Fieldset, NumberInput, Select } from "@mantine/core";
 import { DateTimePicker } from "@mantine/dates";
 import useAuth from "src/hooks/use-auth";
 
@@ -41,29 +41,20 @@ export default function CreateShiftForm({ onSuccess }: CreateShiftFormProps) {
             });
     }
 
+
+
     return(
         <form onSubmit={form.onSubmit(handleSubmit)}>
             <Fieldset variant="filled">
-                <TextInput
-                    label="Event"
-                    required
-                    autoFocus
+                <Select
+                    label="Velg arrangement"
                     key={form.key('event')}
                     {...form.getInputProps('event')}
                 />
-                <Textarea
+                <Select
                     label="Rolle"
-                    required
-                    autoFocus
                     key={form.key('role')}
                     {...form.getInputProps('role')}
-                />
-                <NumberInput
-                    label="Telefon"
-                    required
-                    autoFocus
-                    key={form.key('phone')}
-                    {...form.getInputProps('phone')}
                 />
                 <DateTimePicker
                     label="Fra"
@@ -88,7 +79,7 @@ export default function CreateShiftForm({ onSuccess }: CreateShiftFormProps) {
                 />
             </Fieldset>
 
-            <Button type="submit" fullWidth mt="md" radius="md">
+            <Button type="submit" fullWidth mt="sm" radius="md" style={{ width: '370px' }}>
                 Legg til
             </Button>
         </form>

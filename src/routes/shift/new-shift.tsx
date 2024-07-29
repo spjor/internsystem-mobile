@@ -8,7 +8,7 @@ export default function NewShift() {
     const navigateToShift = () => navigate("/shifts");
 
     return (
-        <FormPageLayout title="Legg til Skift">
+        <FormPageLayout title="Legg til vakt">
             <CreateShiftForm onSuccess={navigateToShift} />
         </FormPageLayout>
     );
