@@ -98,12 +98,14 @@ const Navbar = React.memo(function Navbar() {
                 <ScrollArea h={`calc(100vh - ${rem(80)})`} mx="-md">
                     <Divider  />
                     <Flex direction="column" h="100%">
-                        <NavbarLink label="Dashboard" route="/dashboard" onClick={onNavLinkClick} />
-                        <NavbarLink label="Arrangementer" route="/events" onClick={onNavLinkClick} />
-                        <NavbarLink label="Frivillige" route="/users" onClick={onNavLinkClick}>
-                            <NavbarLink label="Legg til ny tøffing" route="/users/new" onClick={onNavLinkClick} />
-                        </NavbarLink>
-                    </Flex>
+                    <NavbarLink label="Hovedside" route="/" onClick={onNavLinkClick} />
+                    <NavbarLink label="Arrangement" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Frivillig" route="/users" onClick={onNavLinkClick} />
+                    <NavbarLink label="Vakt" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Rolle" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Informasjon" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Systempanel" route="/events" onClick={onNavLinkClick} />
+                </Flex>
                     <Divider my="sm" />
                     <Flex px="xs"  direction="column" >
                         <NavbarLink label={<Group><Avatar />Profil</Group>} route="/profil" onClick={onNavLinkClick}>
