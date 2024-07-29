@@ -27,7 +27,7 @@ function NavbarLink({ label, route, onClick, children }: NavbarLinkProps) {
     }
 
     return (
-        <Menu trigger="hover" offset={-3} position="bottom-start" shadow="md">
+        <Menu trigger="hover" offset={-3} position="bottom-start" shadow="md" width={200}>
             <MantineNavLink 
                 onClick={onClick} 
                 renderRoot={(props) => (
@@ -39,7 +39,7 @@ function NavbarLink({ label, route, onClick, children }: NavbarLinkProps) {
                 )} 
             />
             
-            <Menu.Dropdown w={180}>
+            <Menu.Dropdown>
                 {Array.isArray(children) ? children.map((link) => <Menu.Item p={0}>{link}</Menu.Item>) : <Menu.Item p={0}>{children}</Menu.Item>}
             </Menu.Dropdown>
         </Menu>
@@ -65,14 +65,13 @@ const Navbar = React.memo(function Navbar() {
                 <Group h="100%">
                 <KronbarLogoLink size="50" />
                 <Flex direction="row" h="100%" visibleFrom="sm">
-                    <NavbarLink label="Kunngjøringer" route="/posts" onClick={onNavLinkClick} />
-                    <NavbarLink label="Arrangementer" route="/events" onClick={onNavLinkClick}>
-                        <NavbarLink label="Nytt arrangement" route="/events/new" onClick={onNavLinkClick} />
-                    </NavbarLink>
-                    <NavbarLink label="Frivillige" route="/users" onClick={onNavLinkClick}>
-                        <NavbarLink label="Legg til ny tøffing" route="/users/new" onClick={onNavLinkClick} />
-                    </NavbarLink>
-                    <NavbarLink label="Informasjon" route="information" onClick={onNavLinkClick} />
+                    <NavbarLink label="Hovedside" route="/" onClick={onNavLinkClick} />
+                    <NavbarLink label="Arrangement" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Frivillig" route="/users" onClick={onNavLinkClick} />
+                    <NavbarLink label="Vakt" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Rolle" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Informasjon" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Systempanel" route="/events" onClick={onNavLinkClick} />
                 </Flex>
                 </Group>
                     
@@ -99,14 +98,11 @@ const Navbar = React.memo(function Navbar() {
                 <ScrollArea h={`calc(100vh - ${rem(80)})`} mx="-md">
                     <Divider  />
                     <Flex direction="column" h="100%">
-                        <NavbarLink label="Kunngjøringer" route="/posts" onClick={onNavLinkClick} />
-                        <NavbarLink label="Arrangementer" route="/events" onClick={onNavLinkClick}>
-                            <NavbarLink label="Nytt arrangement" route="/events/new" onClick={onNavLinkClick} />
-                        </NavbarLink>
+                        <NavbarLink label="Dashboard" route="/dashboard" onClick={onNavLinkClick} />
+                        <NavbarLink label="Arrangementer" route="/events" onClick={onNavLinkClick} />
                         <NavbarLink label="Frivillige" route="/users" onClick={onNavLinkClick}>
                             <NavbarLink label="Legg til ny tøffing" route="/users/new" onClick={onNavLinkClick} />
                         </NavbarLink>
-                        <NavbarLink label="Informasjon" route="information" onClick={onNavLinkClick}/>
                     </Flex>
                     <Divider my="sm" />
                     <Flex px="xs"  direction="column" >
