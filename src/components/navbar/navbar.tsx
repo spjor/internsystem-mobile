@@ -52,7 +52,7 @@ const Navbar = React.memo(function Navbar() {
         { label: "Arrangement", route: "/events" },
         { label: "Frivillige", route: "/users" },
         { label: "Vakt", route: "/shifts/new" },
-        { label: "Rolle", route: "/events" },
+        { label: "Rolle", route: "/roles/new" },
         { label: "Informasjon", route: "/information" },
         { label: "Systempanel", route: "/events"}
     ]

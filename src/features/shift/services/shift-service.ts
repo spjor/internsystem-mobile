@@ -1,5 +1,6 @@
 import api from 'src/lib/api-client';
 import Shift from 'src/types/shift'
+import Event from 'src/types/event'
 
 const ENDPOINT = '/shift';
 
@@ -58,4 +59,22 @@ type ShiftSignUp = {
 
 export async function signUpForShift(payload: ShiftSignUp): Promise<void> {
     await api.post(ENDPOINT, payload);
+}
+
+type EventResponse = {
+    id: number,
+    name: string,
+}
+
+function transformEvent(data: EventResponse) {
+    return {
+        id: data.id,
+        name: data.name
+    }
+}
+
+export async function getAllEvents(): Promise<Event[]> {
+    const { data } = await api.get(ENDPOINT);
+
+    return data.map((event: EventResponse) => transformEvent(event));
 }
