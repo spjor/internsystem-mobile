@@ -68,7 +68,7 @@ const Navbar = React.memo(function Navbar() {
                     <NavbarLink label="Hovedside" route="/" onClick={onNavLinkClick} />
                     <NavbarLink label="Arrangement" route="/events" onClick={onNavLinkClick} />
                     <NavbarLink label="Frivillig" route="/users" onClick={onNavLinkClick} />
-                    <NavbarLink label="Vakt" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Vakt" route="/shifts/new" onClick={onNavLinkClick} />
                     <NavbarLink label="Rolle" route="/events" onClick={onNavLinkClick} />
                     <NavbarLink label="Informasjon" route="/events" onClick={onNavLinkClick} />
                     <NavbarLink label="Systempanel" route="/events" onClick={onNavLinkClick} />
