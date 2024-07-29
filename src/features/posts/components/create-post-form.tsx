@@ -1,4 +1,4 @@
-import { Button, Stack, TextInput, NumberInput} from '@mantine/core';
+import { Button, Stack, TextInput, Select} from '@mantine/core';
 import { RichTextEditor, Link } from '@mantine/tiptap';
 import { useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
@@ -12,7 +12,7 @@ interface CreatePostFormProps {
 
 export default function CreatePostForm({ onSuccess }: CreatePostFormProps) {
     const [title, setTitle] = useState('');
-    const [visibility, setVisibility] = useState<string | number>('');
+    const [visibility, setVisibility] = useState('1');
 
     const createPost = useCreatePost();
 
@@ -47,18 +47,33 @@ export default function CreatePostForm({ onSuccess }: CreatePostFormProps) {
         })
     };
 
+    const priviledges = [
+        {
+            label: 'Ordinær',
+            value: '1'
+        }, {
+            label: 'Ansvarsvakt',
+            value: '2'
+        }, {
+            label: 'Superbruker',
+            value: '3'
+        }
+    ]
+
     return (
         <Stack gap="xs">
             <TextInput 
-                label="Tittel"
+                label="Tittel"  
                 value={title}
                 onChange={(event) => setTitle(event.currentTarget.value)}
             />
-            <NumberInput 
+            <Select
                 label="Synlighet"
+                data={priviledges}
                 value={visibility}
-                onChange={(value) => setVisibility(value)}
+                onChange={(value) => value && setVisibility(value)}
             />
+            
             <RichTextEditor editor={editor}>
                 <RichTextEditor.Toolbar>
                     <RichTextEditor.ControlsGroup>

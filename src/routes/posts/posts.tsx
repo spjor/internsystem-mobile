@@ -2,11 +2,7 @@ import { Card, Container, Stack, Title } from "@mantine/core";
 import CreatePostForm from "src/features/posts/components/create-post-form";
 import PostsList from "src/features/posts/components/posts-list";
 
-export default function Dashboard() {
-
-    const onCreatePostSuccess = (id: number) => {
-
-    }
+export default function Posts() {
 
     return (
         <Container size="md">
@@ -15,11 +11,10 @@ export default function Dashboard() {
                     <Title order={4}>
                         Nytt Innlegg
                     </Title>
-                    <CreatePostForm onSuccess={onCreatePostSuccess}/>
+                    <CreatePostForm onSuccess={() => {}}/>
                 </Card>
                 <PostsList />
             </Stack>
-            <p>dash and board</p>
         </Container>
     );
 }

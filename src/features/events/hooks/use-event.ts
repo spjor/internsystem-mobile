@@ -3,8 +3,8 @@ import { getEvent } from "../services/event-service";
 
 const QUERY_KEY = 'event';
 
-export function getQueryKey(id: number) {
-    if(id) {
+export function getQueryKey(id?: number) {
+    if(!id) {
         return [QUERY_KEY];
     }
 
@@ -12,6 +12,7 @@ export function getQueryKey(id: number) {
 }
 
 export default function useEvent(id: number) {
+    console.log(id)
     const query = useQuery({
         queryKey: getQueryKey(id), 
         queryFn: () => getEvent(id)
