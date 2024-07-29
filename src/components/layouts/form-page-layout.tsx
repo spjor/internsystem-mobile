@@ -1,4 +1,5 @@
 import { Container, Divider, Paper, Stack, Title } from "@mantine/core";
+import { Outlet } from "react-router-dom";
 
 interface FormPageLayoutProps {
     title: string
@@ -14,7 +15,7 @@ export default function FormPageLayout({ title, children }: FormPageLayoutProps)
                         {title}
                     </Title>  
                     <Divider />
-                    {children}
+                    {children ? children : <Outlet />}
                 </Stack>
             </Paper>    
         </Container>

@@ -58,9 +58,9 @@ const Navbar = React.memo(function Navbar() {
     ]
 
     const rightItemsProps = [
-        { label: (<Group><Avatar />Profil</Group>), route: "profil", children: [
-            { label: "Endre passord", route: "/profil/endre-passord" },
-            { label: "Endre personalinfo", route: "/profil/endre-info"},
+        { label: (<Group><Avatar />Profil</Group>), route: "profile", children: [
+            { label: "Endre passord", route: "/profile/change-password" },
+            { label: "Endre personalinfo", route: "/profile/edit"},
             { label: (<Button onClick={onClickLogout} fullWidth>Logg ut</Button>), route: "/login" }
         ]}
     ]

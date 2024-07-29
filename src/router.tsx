@@ -2,37 +2,54 @@ import React from 'react';
 import { createBrowserRouter, createRoutesFromElements, Route } from 'react-router-dom';
 import AppLayout from 'src/components/layouts/app-layout';
 import RootLayout from 'src/components/layouts/root-layout';
+import ProtectedRoute from './routes/protected-route';
+import Priviledge from './types/priviledge';
 
-const Login = React.lazy(() => import('src/routes/login'));
-const Unauthorized = React.lazy(() => import('src/routes/unauthorized'))
-const Information = React.lazy(() => import('src/routes/information/information'))
+const Login = React.lazy(() => import('src/routes/login/login'));
+
 const Posts = React.lazy(() => import('src/routes/posts/posts'));
-const Events = React.lazy(() => import('src/routes/events/events'));
+
+const ViewEvents = React.lazy(() => import('src/routes/events/view-events'));
 const NewEvent = React.lazy(() => import('src/routes/events/new-event'));
-const Users = React.lazy(() => import('src/routes/users/users'));
+
+const ViewUsers = React.lazy(() => import('src/routes/users/view-users'));
 const NewUser = React.lazy(() => import('src/routes/users/new-user'));
-const Profil = React.lazy(() => import('src/routes/profil/profil'));
-const EndrePass = React.lazy(() => import('src/routes/profil/endre-passord'));
-const EndreInfo = React.lazy(() => import('src/routes/profil/endre-info'));
-const NewShift = React.lazy(() => import('src/routes/shift/new-shift'));
+
+const NewShift = React.lazy(() => import('src/routes/shifts/new-shift'));
+
+const Information = React.lazy(() => import('src/routes/information/information'))
+
+const Profile = React.lazy(() => import('src/routes/profile/profile'));
+const ChangePassword = React.lazy(() => import('src/routes/profile/change-password'));
+const EditProfile = React.lazy(() => import('src/routes/profile/edit-profile'));
 
 const routes = createRoutesFromElements(
     <Route element={<RootLayout />}>
-
         <Route path={"/login"} element={<Login />} />
-        <Route path={"/unauthorized"} element={<Unauthorized />} />
 
-        <Route element={<AppLayout />}>
+        <Route element={
+            <ProtectedRoute allowed={Priviledge.Ordinary} redirect='/login'>
+                <AppLayout />
+            </ProtectedRoute>
+        }>
             <Route index element={<Posts />} />
             
             <Route path="/events">
-                <Route index element={<Events />} />
-                <Route path="new" element={<NewEvent />} />
+                <Route index element={<ViewEvents />} />
+                <Route path="new" element={
+                    <ProtectedRoute allowed={Priviledge.SuperUser}>
+                        <NewEvent />
+                    </ProtectedRoute>
+                } />
             </Route>
             
             <Route path="/users">
-                <Route index element={<Users />} />
-                <Route path="new" element={<NewUser />} />
+                <Route index element={<ViewUsers />} />
+                <Route path="new" element={
+                     <ProtectedRoute allowed={Priviledge.SuperUser}>
+                        <NewUser />
+                    </ProtectedRoute>
+                } />
             </Route>
 
             <Route path="/shifts">
@@ -41,10 +58,10 @@ const routes = createRoutesFromElements(
 
             <Route path="/information" element={<Information />} />
 
-            <Route path="/profil">
-                <Route index element={<Profil />} />
-                <Route path="endre-passord" element={<EndrePass />} />
-                <Route path="endre-info" element={<EndreInfo/>} />
+            <Route path="/profile">
+                <Route index element={<Profile />} />
+                <Route path="change-password" element={<ChangePassword />} />
+                <Route path="edit" element={<EditProfile />} />
             </Route>
 
         </Route>
