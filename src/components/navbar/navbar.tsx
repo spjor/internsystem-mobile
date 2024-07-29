@@ -5,47 +5,6 @@ import KronbarLogoLink from "../logo/kronbar-logo-link";
 import { useDisclosure } from "@mantine/hooks";
 import useAuth from "src/hooks/use-auth";
 
-type NavbarLinkProps = {
-    label: React.ReactNode
-    route: string
-    onClick?: () => void
-    children?: React.ReactElement<NavbarLinkProps>[] | React.ReactElement<NavbarLinkProps>
-}
-
-function NavbarLink({ label, route, onClick, children }: NavbarLinkProps) {
-    if(!children) {
-        return (
-            <MantineNavLink 
-                onClick={onClick} 
-                renderRoot={(props) => (
-                    <ReactRouterNavLink to={route} {...props}>
-                        {label}
-                    </ReactRouterNavLink>
-                )} 
-            />
-        );
-    }
-
-    return (
-        <Menu trigger="hover" offset={-3} position="bottom-start" shadow="md" width={200}>
-            <MantineNavLink 
-                onClick={onClick} 
-                renderRoot={(props) => (
-                    <Menu.Target>
-                        <ReactRouterNavLink to={route} {...props}>
-                            {label}
-                        </ReactRouterNavLink>
-                    </Menu.Target>
-                )} 
-            />
-            
-            <Menu.Dropdown>
-                {Array.isArray(children) ? children.map((link) => <Menu.Item p={0}>{link}</Menu.Item>) : <Menu.Item p={0}>{children}</Menu.Item>}
-            </Menu.Dropdown>
-        </Menu>
-    );
-}
-
 interface NavbarItemProps {
     label: React.ReactNode
     route: string
@@ -62,7 +21,6 @@ const Navbar = React.memo(function Navbar() {
         return <Navigate to="/login" />;
     }
 
-    const onNavLinkClick = closeDrawer;
     const onClickLogout = () => logout().then(() => navigate("/login"));
 
     const renderItem = ({ label, route, children }: NavbarItemProps) => {

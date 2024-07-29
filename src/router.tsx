@@ -29,10 +29,6 @@ const routes = createRoutesFromElements(
                 <Route index element={<Events />} />
                 <Route path="new" element={<NewEvent />} />
             </Route>
-
-            <Route path="/shifts">
-                <Route
-            </Route>
             
             <Route path="/users">
                 <Route index element={<Users />} />
