@@ -1,6 +1,8 @@
 type Role = {
-    id: number,
-    description: string
+    roleId: number,
+    navn: string,
+    arbeidskrav: number,
+    vekting: number
 }
 
 export default Role;
