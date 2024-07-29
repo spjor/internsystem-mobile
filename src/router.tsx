@@ -17,7 +17,7 @@ const NewUser = React.lazy(() => import('src/routes/users/new-user'));
 
 const NewShift = React.lazy(() => import('src/routes/shifts/new-shift'));
 
-const NewRole = React.lazy(() => import('src/routes/role/new-role'));
+const NewRole = React.lazy(() => import('src/routes/roles/new-role'));
 
 const Information = React.lazy(() => import('src/routes/information/information'))
 
