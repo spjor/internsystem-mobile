@@ -12,6 +12,7 @@ const NewUser = React.lazy(() => import('src/routes/users/new-user'));
 const Profil = React.lazy(() => import('src/routes/profil/profil'));
 const EndrePass = React.lazy(() => import('src/routes/profil/endre-passord'));
 const EndreInfo = React.lazy(() => import('src/routes/profil/endre-info'));
+const NewShift = React.lazy(() => import('src/routes/shift/new-shift'));
 
 const routes = createRoutesFromElements(
     <Route element={<RootLayout />}>
@@ -30,6 +31,9 @@ const routes = createRoutesFromElements(
                 <Route index element={<Profil />} />
                 <Route path="endre-passord" element={<EndrePass />} />
                 <Route path="endre-info" element={<EndreInfo/>} />
+            </Route>
+            <Route path="/shifts">
+                <Route path="new" element={<NewShift />} />
             </Route>
         </Route>
     </Route>
