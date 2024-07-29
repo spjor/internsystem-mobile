@@ -1,6 +1,5 @@
-import { ActionIcon, Button, Card, Group, Text, Title } from '@mantine/core';
+import { Button, Card, Group, Text, Title } from '@mantine/core';
 import { RichTextEditor, Link } from '@mantine/tiptap';
-import { IconTrash } from '@tabler/icons-react';
 import { useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import dayjs from 'dayjs';
@@ -8,6 +7,7 @@ import { useState } from 'react';
 import Post from 'src/types/post';
 import useDeletePost from '../hooks/use-delete-post';
 import useUpdatePost from '../hooks/use-update-post';
+import IconDeleteButton from 'src/components/buttons/IconDeleteButton';
 
 function PostEditorToolbar() {
     return (
@@ -45,11 +45,12 @@ function PostEditorToolbar() {
 interface PostEditorProps {
     post: Post
     allowEdit?: boolean
+    allowDelete?: boolean
     onSave?: () => void
     onDelete?: () => void
 }
 
-export default function PostEditor({ post, allowEdit, onDelete, onSave = () => {} }: PostEditorProps) {
+export default function PostEditor({ post, allowEdit, allowDelete, onSave, onDelete }: PostEditorProps) {
     const updatePost = useUpdatePost();
     const deletePost = useDeletePost();
 
@@ -59,6 +60,10 @@ export default function PostEditor({ post, allowEdit, onDelete, onSave = () => {
     });
 
     const [editable, setEditable] = useState(post ? false : true);
+
+    const showEdit = !editable && allowEdit;
+    const showSave = editable;
+    const showDelete = allowDelete;
     
     const handleEdit = () => {
         setEditable(true);
@@ -76,7 +81,10 @@ export default function PostEditor({ post, allowEdit, onDelete, onSave = () => {
         }, {
             onSuccess: () => {
                 setEditable(false);
-                onSave();
+
+                if(onSave) {
+                    onSave();
+                }
             }
         })
     }
@@ -85,15 +93,6 @@ export default function PostEditor({ post, allowEdit, onDelete, onSave = () => {
         deletePost.mutate(post.id, {
             onSuccess: onDelete
         })
-    }
-
-    const renderButtons = () => {
-        return (
-            <>
-                {editable ? <Button onClick={handleSave}>Lagre</Button> : <Button onClick={handleEdit}>Rediger</Button>}
-                {!editable ? <ActionIcon color="red" size="lg" onClick={handleDelete}><IconTrash /></ActionIcon> : <></>}
-            </>
-        )
     }
 
     editor?.setEditable(editable);
@@ -115,7 +114,9 @@ export default function PostEditor({ post, allowEdit, onDelete, onSave = () => {
                     </Group>
 
                     <Group gap="xs">
-                        {allowEdit && renderButtons()}
+                        {showEdit && <Button onClick={handleEdit}>Rediger</Button>}
+                        {showSave && <Button onClick={handleSave}>Lagre</Button>}
+                        {showDelete && <IconDeleteButton onClick={handleDelete} />}
                     </Group>
                     
                 </Group>

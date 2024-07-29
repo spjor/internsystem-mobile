@@ -1,16 +1,14 @@
-import { ActionIcon, Button, Flex, Group, Loader, Stack, Text, Title } from "@mantine/core";
+import { Flex, Loader, Stack, Text, Title } from "@mantine/core";
 import useEvent from "../hooks/use-event";
-import Restricted from "src/components/restricted";
-import Priviledge from "src/types/priviledge";
-import { IconTrash } from "@tabler/icons-react";
 import { toDateString, toTimeString } from "src/util/date-format";
-import { useEffect } from "react";
+import React from "react";
 
 interface EventDetailsProps {
     eventId: number
+    rightHeaderComponent?: React.ReactElement
 }
  
-export default function EventDetails({ eventId }: EventDetailsProps) {
+export default function EventDetails({ eventId, rightHeaderComponent }: EventDetailsProps) {
     const { data, isLoading, isError, error } = useEvent(eventId);
 
     if(isLoading) {
@@ -29,11 +27,11 @@ export default function EventDetails({ eventId }: EventDetailsProps) {
         <Stack gap="xs">
             <Flex direction="row" justify="space-between">
                 <Title order={4}>{data.name}</Title>
+                {rightHeaderComponent}
             </Flex>
             <Text fw="400">Dato: {toDateString(data.fromDate)}</Text>
             <Text fw="400">Fra:  {toTimeString(data.fromDate)}</Text>
             <Text fw="400">Til:  {toTimeString(data.fromDate)}</Text>
-
             
         </Stack>
     );
