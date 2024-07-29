@@ -24,19 +24,6 @@ const Navbar = React.memo(function Navbar() {
     const onClickLogout = () => logout().then(() => navigate("/login"));
 
     const renderItem = ({ label, route, children }: NavbarItemProps) => {
-        if(!children) {
-            return (
-                <MantineNavLink 
-                    onClick={closeDrawer} 
-                    renderRoot={(props) => (
-                        <ReactRouterNavLink to={route} {...props}>
-                            {label}
-                        </ReactRouterNavLink>
-                    )} 
-                />
-            );
-        }
-    
         return (
             <Menu trigger="hover" offset={-3} position="bottom-start" shadow="md" width={200}>
                 <MantineNavLink 
@@ -50,10 +37,13 @@ const Navbar = React.memo(function Navbar() {
                     )} 
                 />
                 
-                <Menu.Dropdown>
-                    {children.map((props) => <Menu.Item p={0}>{renderItem(props)}</Menu.Item>)}
-                </Menu.Dropdown>
+                {children && (
+                    <Menu.Dropdown>
+                        {children.map((props) => <Menu.Item p={0}>{renderItem(props)}</Menu.Item>)}
+                    </Menu.Dropdown>
+                )} 
             </Menu>
+    
         );
     }
 
@@ -61,7 +51,7 @@ const Navbar = React.memo(function Navbar() {
         { label: "Hovedside", route: "/" },
         { label: "Arrangement", route: "/events" },
         { label: "Frivillige", route: "/users" },
-        { label: "Vakt", route: "/shifts" },
+        { label: "Vakt", route: "/shifts/new" },
         { label: "Rolle", route: "/events" },
         { label: "Informasjon", route: "/information" },
         { label: "Systempanel", route: "/events"}
