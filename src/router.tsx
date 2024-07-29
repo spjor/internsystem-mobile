@@ -17,12 +17,13 @@ const NewUser = React.lazy(() => import('src/routes/users/new-user'));
 
 const NewShift = React.lazy(() => import('src/routes/shifts/new-shift'));
 
+const NewRole = React.lazy(() => import('src/routes/role/new-role'));
+
 const Information = React.lazy(() => import('src/routes/information/information'))
 
 const Profile = React.lazy(() => import('src/routes/profile/profile'));
 const ChangePassword = React.lazy(() => import('src/routes/profile/change-password'));
 const EditProfile = React.lazy(() => import('src/routes/profile/edit-profile'));
-const NewRole = React.lazy(() => import('src/routes/role/new-role'));
 
 const routes = createRoutesFromElements(
     <Route element={<RootLayout />}>
