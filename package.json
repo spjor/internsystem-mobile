@@ -23,6 +23,7 @@
         "@tiptap/react": "^2.5.5",
         "@tiptap/starter-kit": "^2.5.5",
         "axios": "^1.7.2",
+        "bootstrap": "^5.3.3",
         "dayjs": "^1.11.12",
         "install": "^0.13.0",
         "npm": "^10.8.2",
@@ -52,6 +53,7 @@
         "postcss-preset-mantine": "^1.15.0",
         "postcss-simple-vars": "^7.0.1",
         "prettier": "3.3.2",
+        "react-bootstrap": "^2.10.4",
         "typescript": "^5.2.2",
         "vite": "^5.3.1"
     }

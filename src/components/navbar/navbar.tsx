@@ -65,11 +65,13 @@ const Navbar = React.memo(function Navbar() {
                 <Group h="100%">
                 <KronbarLogoLink size="50" />
                 <Flex direction="row" h="100%" visibleFrom="sm">
-                    <NavbarLink label="Informasjon" route="/" onClick={onNavLinkClick} />
-                    <NavbarLink label="Arrangementer" route="/events" onClick={onNavLinkClick} />
-                    <NavbarLink label="Frivillige" route="/users" onClick={onNavLinkClick}>
-                        <NavbarLink label="Legg til ny tøffing" route="/users/new" onClick={onNavLinkClick} />
-                    </NavbarLink>
+                    <NavbarLink label="Hovedside" route="/" onClick={onNavLinkClick} />
+                    <NavbarLink label="Arrangement" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Frivillig" route="/users" onClick={onNavLinkClick} />
+                    <NavbarLink label="Vakt" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Rolle" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Informasjon" route="/events" onClick={onNavLinkClick} />
+                    <NavbarLink label="Systempanel" route="/events" onClick={onNavLinkClick} />
                 </Flex>
                 </Group>
                     
