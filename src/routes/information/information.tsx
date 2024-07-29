@@ -1,21 +1,22 @@
-import { Card, Container, Stack, Title } from "@mantine/core";
-import CreatePostForm from "src/features/posts/components/create-post-form";
-import PostsList from "src/features/posts/components/posts-list";
+import DefaultPageLayout from "src/components/layouts/default-page-layout";
+import PostEditor from "src/features/posts/components/post-editor";
 
 export default function Information() {
 
     return (
-        <Container size="md">
-            <Stack>
-                <Card withBorder radius="md" mb="lg">
-                    <Title order={4}>
-                        Nytt Innlegg
-                    </Title>
-                    <CreatePostForm onSuccess={() => {}}/>
-                </Card>
-                <PostsList />
-            </Stack>
-            <p>dash and board</p>
-        </Container>
-    );
+        <DefaultPageLayout title="Informasjon">
+             <PostEditor post={{
+                id: 0,
+                title: "",
+                text: "Infomockdata",
+                date: new Date(),
+                visibility: 0,
+                poster: {
+                    phone: "",
+                    name: ""
+                }
+            }} />
+        </DefaultPageLayout>
+           
+    )
 }

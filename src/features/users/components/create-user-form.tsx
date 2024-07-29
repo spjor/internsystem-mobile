@@ -52,7 +52,6 @@ export default function CreateUserForm({ onSuccess }: CreateUserFormProps) {
 
     const fieldsetProps = {
         radius: "md",
-        variant: "filled"
     }
 
     const roles = [
