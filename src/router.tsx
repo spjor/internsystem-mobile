@@ -10,10 +10,10 @@ const Events = React.lazy(() => import('src/routes/events/events'));
 const NewEvent = React.lazy(() => import('src/routes/events/new-event'));
 const Users = React.lazy(() => import('src/routes/users/users'));
 const NewUser = React.lazy(() => import('src/routes/users/new-user'));
-const Information = React.lazy(() => import('src/routes/information/information'))
 const Profil = React.lazy(() => import('src/routes/profil/profil'));
 const EndrePass = React.lazy(() => import('src/routes/profil/endre-passord'));
 const EndreInfo = React.lazy(() => import('src/routes/profil/endre-info'));
+const NewShift = React.lazy(() => import('src/routes/shift/new-shift'));
 
 const routes = createRoutesFromElements(
     <Route element={<RootLayout />}>
@@ -22,8 +22,7 @@ const routes = createRoutesFromElements(
         <Route path={"/unauthorized"} element={<Unauthorized />} />
 
         <Route element={<AppLayout />}>
-            <Route index element={<Posts />} />
-            <Route path="/posts" element={<Posts />} />
+            <Route index element={<Information />} />
 
             <Route path="/events">
                 <Route index element={<Events />} />
@@ -35,12 +34,14 @@ const routes = createRoutesFromElements(
                 <Route path="new" element={<NewUser />} />
             </Route>
 
-            <Route path="/information" element={<Information />} />
 
             <Route path="/profil">
                 <Route index element={<Profil />} />
                 <Route path="endre-passord" element={<EndrePass />} />
                 <Route path="endre-info" element={<EndreInfo/>} />
+            </Route>
+            <Route path="/shifts">
+                <Route path="new" element={<NewShift />} />
             </Route>
         </Route>
     </Route>
