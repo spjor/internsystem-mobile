@@ -1,22 +1,31 @@
-import { Flex, Paper, Title } from "@mantine/core";
+import { Center, Divider, Flex, Paper, Stack, Title } from "@mantine/core";
 import { Outlet } from "react-router-dom";
 
 interface DefaultPageLayoutProps {
-    title: string
+    title?: string
+    width?: string | number
     children?: React.ReactElement | React.ReactElement[]
 }
 
-export default function DefaultPageLayout({ title, children }: DefaultPageLayoutProps) {
+export default function DefaultPageLayout({ title, width = "100vw", children }: DefaultPageLayoutProps) {
     return (
         <> 
-            <Title order={2} ta="center"  mb={0}>
-                {title}
-            </Title>
-            <Paper p={30} radius="md">
-                <Flex justify="space-around">
-                    {children ? children : <Outlet />}
-                </Flex>
-            </Paper>    
+            <Stack>
+                <Title order={2} pt={24} ta="center" >
+                    {title}
+                </Title>
+                <Center>
+                    <Divider w="460" />
+                </Center>
+            
+                <Center>
+                    <Paper w={width} px={60}>
+                        <Flex direction="column" justify="space-around" gap="sm">
+                            {children ? <>{children}</> : <Outlet />}
+                        </Flex>
+                    </Paper>    
+                </Center>
+            </Stack>
         </>
     );
 }

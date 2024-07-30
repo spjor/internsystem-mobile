@@ -39,27 +39,39 @@ const routes = createRoutesFromElements(
             <Route path="/events">
                 <Route index element={<ViewEvents />} />
                 <Route path="new" element={
-                    <ProtectedRoute allowed={Priviledge.SuperUser}>
+                    <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
                         <NewEvent />
                     </ProtectedRoute>
                 } />
             </Route>
             
             <Route path="/users">
-                <Route index element={<ViewUsers />} />
+                <Route index element={
+                    <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
+                        <ViewUsers />
+                    </ProtectedRoute>
+                } />
                 <Route path="new" element={
-                     <ProtectedRoute allowed={Priviledge.SuperUser}>
+                     <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
                         <NewUser />
                     </ProtectedRoute>
                 } />
             </Route>
 
             <Route path="/shifts">
-                <Route path="new" element={<NewShift />} />
+                <Route path="new" element={
+                    <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
+                        <NewShift />
+                    </ProtectedRoute> 
+                } />
             </Route>
 
             <Route path="/roles">
-                <Route path="new" element={<NewRole />} />
+                <Route path="new" element={
+                    <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
+                        <NewRole />
+                    </ProtectedRoute>
+                } />
             </Route>
 
             <Route path="/information" element={<Information />} />

@@ -4,6 +4,7 @@ import React from "react";
 import KronbarLogoLink from "../logo/kronbar-logo-link";
 import { useDisclosure } from "@mantine/hooks";
 import useAuth from "src/hooks/use-auth";
+import Priviledge from "src/types/priviledge";
 
 interface NavbarItemProps {
     label: React.ReactNode
@@ -12,7 +13,7 @@ interface NavbarItemProps {
 }
 
 const Navbar = React.memo(function Navbar() {
-    const { isAuthenticated, logout } = useAuth();
+    const { isAuthenticated, logout, getPriviledge } = useAuth();
     const navigate = useNavigate();
     const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
     const justifyHeader = useMatches({ base: 'space-between', sm: 'space-around'});
@@ -49,13 +50,23 @@ const Navbar = React.memo(function Navbar() {
 
     const mainItemsProps = [
         { label: "Hovedside", route: "/" },
-        { label: "Arrangement", route: "/events" },
-        { label: "Frivillige", route: "/users" },
-        { label: "Vakt", route: "/shifts/new" },
-        { label: "Rolle", route: "/roles/new" },
-        { label: "Informasjon", route: "/information" },
-        { label: "Systempanel", route: "/events"}
+        { label: "Arrangement", route: "/events" }, 
     ]
+
+    if(getPriviledge() >= Priviledge.ShiftLeader) {
+        mainItemsProps.push({ label: "Frivillige", route: "/users" });
+        mainItemsProps.push({ label: "Vakt", route: "/shifts/new" });
+    }
+
+    if(getPriviledge() >= Priviledge.SuperUser) {
+        mainItemsProps.push({ label: "Roller", route: "/roles/new" });
+    }
+
+    mainItemsProps.push({ label: "Informasjon", route: "/information" });
+
+    if(getPriviledge() >= Priviledge.SuperUser) {
+        mainItemsProps.push({ label: "Systempanel", route: "/events"});
+    }
 
     const rightItemsProps = [
         { label: (<Group><Avatar />Profil</Group>), route: "profile", children: [

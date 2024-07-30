@@ -58,6 +58,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     return (
         <AuthContext.Provider value={{ login, logout, isAuthenticated, getUserId, getPriviledge }}>
             {children}
-        </AuthContext.Provider>);
+        </AuthContext.Provider>
+    );
 }
 

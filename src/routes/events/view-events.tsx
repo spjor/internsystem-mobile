@@ -1,30 +1,57 @@
-import { Card } from "@mantine/core";
+import { Button, Card, Divider, Flex, Group, Text } from "@mantine/core";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import IconAddButton from "src/components/buttons/IconAddButton";
 import DefaultPageLayout from "src/components/layouts/default-page-layout";
-import EventDetails from "src/features/events/components/event-details";
+import EventInfo from "src/features/events/components/event-info";
 import EventsCalendar from "src/features/events/components/events-calendar"
+import ProtectedRoute from "../protected-route";
+import Priviledge from "src/types/priviledge";
+import { useNavigate } from "react-router-dom";
+import IconDeleteButton from "src/components/buttons/IconDeleteButton";
 
 export default function ViewEvents() {
+    const [eventId, setEventId] = useState<number>(); 
+ 
     const navigate = useNavigate();
-    const [eventId, setEventId] = useState(-1); 
-
-    const navigateToCreateEvent = () => navigate("new");
     
-    const onEventClick = (id: number) => {
-        setEventId(id);
-    }
+    const handleEventClick = (id: number) => setEventId(id);
+
+    const handleCreateClick = () => navigate("/events/new");
+
+    const handleEditClick = () => {}
+
+    const handleDeleteClick = () => {}
+
+    const hasSelectedEvent = eventId != undefined;
 
     return (    
         <DefaultPageLayout title="Arrangementer">
-            <EventsCalendar onEventClick={onEventClick} rightHeaderComponent={<IconAddButton onClick={navigateToCreateEvent} />} />
-            
-            {eventId != -1 ? 
-                <Card miw={400} ml="md" withBorder radius="md">
-                    <EventDetails eventId={eventId}/> 
+            <Flex justify="space-around">  
+                <EventsCalendar onEventClick={handleEventClick} />
+                <Card miw={400} ml="md" withBorder>
+                    {hasSelectedEvent 
+                        ? 
+                            <>
+                                <EventInfo eventId={eventId} />
+                                <Divider my="sm"></Divider> 
+                                <ProtectedRoute allowed={Priviledge.SuperUser}>
+                                    <>
+                                        <Flex align="center" gap="md">
+                                            <Button fullWidth onClick={handleEditClick}>Rediger arrangement</Button>
+                                            <IconDeleteButton onClick={handleDeleteClick} ></IconDeleteButton>
+                                        </Flex>
+                                        
+                                    </>
+                                </ProtectedRoute>
+                            </>
+                        : <Text c="dimmed">Velg et arrangement i kalenderen</Text>
+                    }
                 </Card>
-            : <></>}
+            </Flex>
+            <ProtectedRoute allowed={Priviledge.SuperUser}>
+                <Group justify="flex-end">
+                    <Button onClick={handleCreateClick}>Legg til nytt arrangement</Button> 
+                </Group>
+            </ProtectedRoute>  
         </DefaultPageLayout>
     );
 }

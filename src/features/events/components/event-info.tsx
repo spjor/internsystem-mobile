@@ -3,12 +3,12 @@ import useEvent from "../hooks/use-event";
 import { toDateString, toTimeString } from "src/util/date-format";
 import React from "react";
 
-interface EventDetailsProps {
+interface EventInfoProps {
     eventId: number
     rightHeaderComponent?: React.ReactElement
 }
  
-export default function EventDetails({ eventId, rightHeaderComponent }: EventDetailsProps) {
+export default function EventInfo({ eventId, rightHeaderComponent }: EventInfoProps) {
     const { data, isLoading, isError, error } = useEvent(eventId);
 
     if(isLoading) {

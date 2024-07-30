@@ -9,7 +9,7 @@ interface FormPageLayoutProps {
 export default function FormPageLayout({ title, children }: FormPageLayoutProps) {
     return (
         <Container size={460}>
-            <Paper p={30} radius="lg" > 
+            <Paper p={24} radius="lg" > 
                 <Stack>
                     <Title order={2} ta="center" >
                         {title}

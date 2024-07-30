@@ -4,9 +4,10 @@ import PostEditor from "./post-editor";
 
 interface PostsListProps {
     allowEdit?: boolean
+    allowDelete?: boolean
 }
 
-export default function PostsList({ allowEdit }: PostsListProps) {
+export default function PostsList({ allowEdit, allowDelete }: PostsListProps) {
     const { data, isLoading, isError, error } = usePosts();
 
     if(isLoading) {
@@ -17,7 +18,7 @@ export default function PostsList({ allowEdit }: PostsListProps) {
         return <p>{error.message}</p>;
     }
 
-    const items = data?.map((post) => <PostEditor key={post.id} post={post} allowEdit={allowEdit} />);
+    const items = data?.map((post) => <PostEditor key={post.id} post={post} allowEdit={allowEdit} allowDelete={allowDelete} />);
 
     return (
         <Stack>

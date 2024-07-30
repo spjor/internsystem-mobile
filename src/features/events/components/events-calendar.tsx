@@ -1,4 +1,4 @@
-import { ActionIcon, Card, Center, Flex, Grid, Title, Text, SimpleGrid, Stack, Button, AspectRatio, Paper, Loader } from "@mantine/core";
+import { ActionIcon, Card, Center, Flex, Grid, Title, Text, SimpleGrid, Button, Paper, Loader, Group, ScrollArea } from "@mantine/core";
 import useEvents from "../hooks/use-events";
 import Event from "src/types/event"
 import dayjs from "dayjs";
@@ -14,11 +14,11 @@ interface EventsCalendarEventProps {
     onClick: () => void
 }
 
-export function EventsCalendarEvent({ name, fromDate, toDate, onClick }: EventsCalendarEventProps) {
+function EventsCalendarEvent({ name, fromDate, toDate, onClick }: EventsCalendarEventProps) {
     const time = toTimeIntervalString(fromDate, toDate);
 
     return (
-        <Button justify="space-between" rightSection={time} variant="light" onClick={onClick}>
+        <Button justify="space-between" rightSection={time} variant="light" p={5} fullWidth onClick={onClick}>
             {name}
         </Button>
     )
@@ -35,15 +35,17 @@ function EventsCalendarDay({ date, events, onEventClick }: EventsCalendarDayProp
 
     return (
         <Card withBorder>
-            <Text fw={500} size="sm" >
+            <Card.Section>
+            <Text fw={500} m="5" size="sm" >
                 {date}
             </Text>
-            <Card.Section>
-                <Stack h="80">
-                    {items}
-                </Stack>
-                
             </Card.Section>
+            <Card.Section>
+                <ScrollArea h="90" type="hover" scrollbarSize={4}>
+                    {items}
+                    </ScrollArea>
+            </Card.Section>
+
         </Card>
 
     );
@@ -113,11 +115,11 @@ export default function EventsCalendar({ onEventClick, leftHeaderComponent, righ
     const calendarDays = createDaysProps();
     
     return (
-        <Paper withBorder radius="md">
-            <Flex direction="row" justify="space-between" align="center" my="sm" mx="lg">
-                <AspectRatio w="lg">
+        <Paper withBorder w="100%" miw={400}>
+            <Group grow>
+                <Group>
                     {leftHeaderComponent ? leftHeaderComponent : <div />}
-                </AspectRatio>
+                </Group>
 
                 <Flex direction="row" justify="center" align="center" >
                     <ActionIcon size="lg" h={60} variant="subtle" color="gray" onClick={(previousMonth)}>
@@ -134,10 +136,10 @@ export default function EventsCalendar({ onEventClick, leftHeaderComponent, righ
                     </ActionIcon>
                 </Flex>
 
-                <AspectRatio ratio={1} w="lg">
+                <Group>
                     {rightHeaderComponent ? rightHeaderComponent : <div />}
-                </AspectRatio>
-            </Flex>
+                </Group>
+            </Group>
 
             <Grid columns={7}>
                 {daysOfTheWeek.map((day) => (
