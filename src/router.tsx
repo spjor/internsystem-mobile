@@ -5,7 +5,6 @@ import RootLayout from 'src/components/layouts/root-layout';
 import ProtectedRoute from './routes/protected-route';
 import Priviledge from './types/priviledge';
 
-
 const Login = React.lazy(() => import('src/routes/login/login'));
 
 const Posts = React.lazy(() => import('src/routes/posts/posts'));
@@ -18,11 +17,17 @@ const NewUser = React.lazy(() => import('src/routes/users/new-user'));
 
 const NewShift = React.lazy(() => import('src/routes/shifts/new-shift'));
 
+/**
+ * Role routes
+ */
+
+const ViewRoles = React.lazy(() => import('src/routes/roles/roles'));
 const NewRole = React.lazy(() => import('src/routes/roles/new-role'));
 
 /**
  * Information routes
  */
+
 const Information = React.lazy(() => import('src/routes/information/information'));
 const Retningslinjer = React.lazy(() => import('src/routes/information/introduksjon'));
 const GenerellInfo = React.lazy(() => import('src/routes/information/generell-info'));
@@ -35,6 +40,7 @@ const OsvInfo = React.lazy(() => import('src/routes/information/osv'));
 /**
  * Profile routes
  */
+
 const Profile = React.lazy(() => import('src/routes/profile/profile'));
 const ChangePassword = React.lazy(() => import('src/routes/profile/change-password'));
 const EditProfile = React.lazy(() => import('src/routes/profile/edit-profile'));
@@ -73,7 +79,12 @@ const routes = createRoutesFromElements(
             </Route>
 
             <Route path="/roles">
-                <Route path="new" element={<NewRole />} />
+                <Route index element={<ViewRoles />} />
+                <Route path="new" element={
+                    <ProtectedRoute allowed={Priviledge.SuperUser}>
+                        <NewRole />
+                    </ProtectedRoute>
+                } />
             </Route>
 
             <Route path="/information">
@@ -95,7 +106,6 @@ const routes = createRoutesFromElements(
         </Route>
     </Route>
 );
-
 
 const router = createBrowserRouter(routes);
 

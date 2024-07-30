@@ -1,5 +1,5 @@
 import api from 'src/lib/api-client';
-import Role from 'src/types/role';
+import{Role}from 'src/types/role';
 
 const ENDPOINT = '/role';
 
@@ -21,18 +21,20 @@ export async function createRole(payload: NewRole): Promise<RoleCreated> {
 }
 
 type RoleResponse = {
-    roleId: number,
-    navn: string,
-    arbeidskrav: number,
-    vekting: number
-}
+    roleId: number;
+    description: string;
+    shiftRequirement: number;
+    extraPoints?: number;
+    shiftWeight: number;
+};
 
 function transformRole(data: RoleResponse) {
     return {
         roleId: data.roleId,
-        navn: data.navn,
-        arbeidskrav: data.arbeidskrav,
-        vekting: data.vekting
+        description: data.description,
+        shiftRequirement: data.shiftRequirement,
+        extraPoints: data.extraPoints,
+        shiftWeight: data.shiftWeight,
     }
 }
 
@@ -43,8 +45,7 @@ export async function getRole(id: number): Promise<Role> {
 }
 
 export async function getAllRole(): Promise<Role[]> {
-    const { data } = await api.get(ENDPOINT);
-
-    return data.map((role: RoleResponse) => transformRole(role));
+    const { data } = await api.get('/api/role');
+    console.log("Data:" + data);
+    return data.map(transformRole);
 }
-

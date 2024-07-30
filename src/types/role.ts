@@ -1,8 +1,7 @@
-type Role = {
-    roleId: number,
-    navn: string,
-    arbeidskrav: number,
-    vekting: number
+export interface Role {
+    roleId: number;
+    description: string;
+    shiftRequirement: number;
+    extraPoints?: number; 
+    shiftWeight: number;
 }
-
-export default Role;
