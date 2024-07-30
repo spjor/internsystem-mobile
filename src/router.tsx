@@ -17,9 +17,29 @@ const NewUser = React.lazy(() => import('src/routes/users/new-user'));
 
 const NewShift = React.lazy(() => import('src/routes/shifts/new-shift'));
 
+/**
+ * Role routes
+ */
+
+const ViewRoles = React.lazy(() => import('src/routes/roles/roles'));
 const NewRole = React.lazy(() => import('src/routes/roles/new-role'));
 
-const Information = React.lazy(() => import('src/routes/information/information'))
+/**
+ * Information routes
+ */
+
+const Information = React.lazy(() => import('src/routes/information/information'));
+const Retningslinjer = React.lazy(() => import('src/routes/information/introduksjon'));
+const GenerellInfo = React.lazy(() => import('src/routes/information/generell-info'));
+const RollerInfo = React.lazy(() => import('src/routes/information/roller'));
+const FAQInfo = React.lazy(() => import('src/routes/information/faq'));
+const StyreInfo = React.lazy(() => import('src/routes/information/styre-møter'));
+const ØkonomiInfo = React.lazy(() => import('src/routes/information/økonomi'));
+const OsvInfo = React.lazy(() => import('src/routes/information/osv'));
+
+/**
+ * Profile routes
+ */
 
 const Profile = React.lazy(() => import('src/routes/profile/profile'));
 const ChangePassword = React.lazy(() => import('src/routes/profile/change-password'));
@@ -69,19 +89,33 @@ const routes = createRoutesFromElements(
             <Route path="/roles">
                 <Route path="new" element={
                     <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
+                        <ViewRoles />
+                    </ProtectedRoute>
+                } />
+                <Route path="new" element={
+                    <ProtectedRoute allowed={Priviledge.SuperUser}>
                         <NewRole />
                     </ProtectedRoute>
                 } />
             </Route>
 
-            <Route path="/information" element={<Information />} />
+            <Route path="/information">
+               
+                <Route index element={<Information />}/>
+                <Route path="introduksjon" element={<Retningslinjer />} />
+                <Route path="generell-info" element={<GenerellInfo />} />
+                <Route path="roller" element={<RollerInfo />} />
+                <Route path="faq" element={<FAQInfo />} />
+                <Route path="styre-møter" element={<StyreInfo />} />
+                <Route path="økonomi" element={<ØkonomiInfo />} />
+                <Route path="*" element={<OsvInfo />} />
+            </Route>
 
             <Route path="/profile">
                 <Route index element={<Profile />} />
                 <Route path="change-password" element={<ChangePassword />} />
                 <Route path="edit" element={<EditProfile />} />
             </Route>
-
         </Route>
     </Route>
 );
@@ -89,4 +123,3 @@ const routes = createRoutesFromElements(
 const router = createBrowserRouter(routes);
 
 export default router;
-

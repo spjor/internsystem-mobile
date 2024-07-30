@@ -1,22 +1,41 @@
-import DefaultPageLayout from "src/components/layouts/default-page-layout";
-import PostEditor from "src/features/posts/components/post-editor";
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { getPostById } from "src/features/posts/services/post-service";
+import Post from "src/types/post";
+import PageLayout from "src/components/layouts/info-page-layout";
 
-export default function Information() {
+const Information = () => {
+    const { id } = useParams<{ id: string }>();
+    const [post, setPost] = useState<Post | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        const fetchPost = async () => {
+            try {
+                const fetchedPost = await getPostById(20);
+                setPost(fetchedPost);
+            } catch (err) {
+                setError("Failed to fetch post");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchPost();
+    }, [id]);
+
+    if (loading) return <div>Loading...</div>;
+    if (error) return <div>{error}</div>;
 
     return (
-        <DefaultPageLayout title="Informasjon">
-             <PostEditor post={{
-                id: 0,
-                title: "",
-                text: "Infomockdata",
-                date: new Date(),
-                visibility: 0,
-                poster: {
-                    phone: "",
-                    name: ""
-                }
-            }} />
-        </DefaultPageLayout>
-           
-    )
-}
+        <PageLayout title="Informasjon">
+            <div>
+                <h3>{post?.title}</h3>
+                <p>{post?.text}</p>
+            </div>
+        </PageLayout>
+    );
+};
+
+export default Information;

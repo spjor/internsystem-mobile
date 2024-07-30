@@ -44,6 +44,10 @@ export async function getAllPosts(): Promise<Post[]> {
     
     return data.map((post: PostResponse) => transformPost(post));
 }
+export async function getPostById(id: number): Promise<Post> {
+    const { data } = await api.get(`${ENDPOINT}/${id}`);
+    return transformPost(data);
+}
 
 export async function updatePost({ id, ...payload }: Post): Promise<Post> {
     const { data } = await api.put(`${ENDPOINT}/${id}`, payload);
