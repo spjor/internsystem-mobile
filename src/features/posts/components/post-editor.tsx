@@ -98,7 +98,7 @@ export default function PostEditor({ post, allowEdit, allowDelete, onSave, onDel
     editor?.setEditable(editable);
 
     return (
-        <Card withBorder padding="md" radius="md">
+        <Card withBorder padding="md" >
             <Card.Section>
                 <Group justify='space-between' p="xs">
                     <Group gap="xs">
@@ -114,7 +114,7 @@ export default function PostEditor({ post, allowEdit, allowDelete, onSave, onDel
                     </Group>
 
                     <Group gap="xs">
-                        {showEdit && <Button onClick={handleEdit}>Rediger</Button>}
+                        {showEdit && <Button size="xs" onClick={handleEdit}>Rediger</Button>}
                         {showSave && <Button onClick={handleSave}>Lagre</Button>}
                         {showDelete && <IconDeleteButton onClick={handleDelete} />}
                     </Group>
@@ -123,7 +123,7 @@ export default function PostEditor({ post, allowEdit, allowDelete, onSave, onDel
             </Card.Section>
 
             <Card.Section>
-                <RichTextEditor editor={editor}>
+                <RichTextEditor editor={editor} >
                     {editable ? <PostEditorToolbar /> : <></>}
                     <RichTextEditor.Content />
                 </RichTextEditor>

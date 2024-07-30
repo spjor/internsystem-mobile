@@ -1,4 +1,4 @@
-import { Button, Stack, TextInput, Select} from '@mantine/core';
+import { Button, Stack, TextInput, Select, Group} from '@mantine/core';
 import { RichTextEditor, Link } from '@mantine/tiptap';
 import { useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
@@ -107,9 +107,12 @@ export default function CreatePostForm({ onSuccess }: CreatePostFormProps) {
                 <RichTextEditor.Content />
             </RichTextEditor>
 
-            <Button fullWidth onClick={onCreate}>
-                Legg ut innlegg
-            </Button>
+            <Group justify="flex-end">
+                <Button px={100} onClick={onCreate}>
+                    Legg ut
+                </Button>
+            </Group>
+            
         </Stack> 
     );
 }

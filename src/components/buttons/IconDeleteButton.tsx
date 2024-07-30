@@ -7,7 +7,7 @@ interface IconDeleteButtonProps {
 
 export default function IconDeleteButton({ onClick }: IconDeleteButtonProps) {
     return (
-        <ActionIcon color="red" size="lg" onClick={onClick}>
+        <ActionIcon color="red" onClick={onClick}>
             <IconTrash />
         </ActionIcon>
     ) 

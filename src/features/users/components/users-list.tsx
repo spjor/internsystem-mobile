@@ -17,8 +17,6 @@ export default function UsersList() {
     if (!data || data.length === 0) {
         return <p>Ingen her om sommeren</p>;
     }
-
-   // const items = data ? data.map((user) => <UsersListItem key={user.phone} {...user} />) : <p>ingen her om sommeren</p>;
    
     const getPriviledgeString = (priviledge: Priviledge) => {
         switch(priviledge) {
