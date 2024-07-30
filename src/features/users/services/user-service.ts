@@ -71,17 +71,49 @@ export async function getCurrentUser(phone: string): Promise<User> {
 
 export async function updateUserPassword(phone: string, newPassword: string): Promise<void> {
     try {
-        await api.put(`${ENDPOINT}/${phone}`, { newPassword }); // To be continued
+        await api.put(`${ENDPOINT}/${phone}/update-password`, { password:newPassword }); 
     } catch (error) {
         console.error('Error updating password:', error);
         throw error;
     }
 }
 
-// To be continued
-/*export async function verifyPassword(storedHash: string, providedPassword: string): Promise<boolean> {
-    
-    return bcrypt.compareSync(providedPassword, storedHash);
-}
-*/
 
+export async function verifyPassword(phone: string, providedPassword: string): Promise<boolean> {
+    try {
+        const { data } = await api.post(`${ENDPOINT}/${phone}/verify-password`, { password:providedPassword });
+        console.log(data);
+        return data.verified;
+    } catch (error) {
+        console.error('Error verifying password:', error);
+        throw error;
+    }
+}
+
+export async function updateUserEmail(phone: string, email: string): Promise<void> {
+    try {
+        await api.put(`${ENDPOINT}/${phone}/update-email`, { email:email });
+    } catch (error) {
+        console.error('Error updating email:', error);
+        throw error;
+    }
+}
+
+
+export async function updateUserPhone(phone: string, newPhone: string): Promise<void> {
+    try {
+        await api.put(`${ENDPOINT}/${phone}/update-phone`, { phone: newPhone });
+    } catch (error) {
+        console.error('Error updating phone:', error);
+        throw error;
+    }
+}
+
+export async function updateUserBirthday(phone: string, newBirthday: string): Promise<void> {
+    try {
+        await api.put(`${ENDPOINT}/${phone}/update-birthday`, { ssn: newBirthday });
+    } catch (error) {
+        console.error('Error updating birthday:', error);
+        throw error;
+    }
+}
