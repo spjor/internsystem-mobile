@@ -48,7 +48,7 @@ const Navbar = React.memo(function Navbar() {
         );
     }
 
-    const mainItemsProps = [
+    const mainItemsProps: NavbarItemProps[] = [
         { label: "Hovedside", route: "/" },
         { label: "Arrangement", route: "/events" }, 
     ]
