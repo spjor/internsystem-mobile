@@ -12,7 +12,7 @@ interface NavbarItemProps {
     children?: NavbarItemProps[]
 }
 
-const Navbar = React.memo(function Navbar() {
+function Navbar() {
     const { isAuthenticated, logout, getPriviledge } = useAuth();
     const navigate = useNavigate();
     const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
@@ -47,11 +47,23 @@ const Navbar = React.memo(function Navbar() {
     
         );
     }
-
+    
     const mainItemsProps: NavbarItemProps[] = [
         { label: "Hovedside", route: "/" },
-        { label: "Arrangement", route: "/events" }, 
     ]
+
+    if(getPriviledge() >= Priviledge.ShiftLeader) {
+        mainItemsProps.push(
+            { 
+                label: "Arrangement", route: "/events", children: [
+                    {label: "Legg til arrangement", route: "/events/new"}
+                    
+                ] });
+        mainItemsProps.push({ label: "Vakt", route: "/shifts/new" });
+    } else {
+        mainItemsProps.push({ label: "Arrangement", route: "/events" });
+    }
+
 
     if(getPriviledge() >= Priviledge.ShiftLeader) {
         mainItemsProps.push(
@@ -71,10 +83,6 @@ const Navbar = React.memo(function Navbar() {
     }
 
     mainItemsProps.push({ label: "Informasjon", route: "/information" });
-
-    if(getPriviledge() >= Priviledge.SuperUser) {
-        mainItemsProps.push({ label: "Systempanel", route: "/events"});
-    }
 
     const rightItemsProps = [
         { label: (<Group><Avatar />Profil</Group>), route: "profile", children: [
@@ -127,6 +135,6 @@ const Navbar = React.memo(function Navbar() {
             </Drawer>
         </>
     );
-});
+}
 
 export default Navbar;

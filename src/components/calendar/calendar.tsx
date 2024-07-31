@@ -1,4 +1,4 @@
-import { ActionIcon, Flex, FlexProps, SegmentedControl, Select, SimpleGrid, Text, Title } from "@mantine/core";
+import { ActionIcon, Flex, Select, SimpleGrid, Text, Title } from "@mantine/core";
 import { IconArrowBadgeLeftFilled, IconArrowBadgeRightFilled } from "@tabler/icons-react";
 import dayjs, { Dayjs } from "dayjs";
 import { useState } from "react";
