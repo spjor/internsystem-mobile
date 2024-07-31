@@ -1,4 +1,4 @@
-import { Paper, Title, Text } from "@mantine/core";
+import { Paper, Title, Text, Divider } from "@mantine/core";
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -13,6 +13,7 @@ export default function PageLayout({ title, children }: PageLayoutProps) {
             <div style={{ width: '100%', maxWidth: '1200px' }}>
                 <div style={{ marginBottom: '20px', textAlign: 'center' }}>
                     <Title order={2}>{title}</Title>
+                    <Divider my="xs" mx="auto" style={{ width: '40%' }} />
                 </div>
                 <div style={{ display: 'flex', gap: '20px' }}>
                     <div style={{ flex: 3 }}>
@@ -26,7 +27,7 @@ export default function PageLayout({ title, children }: PageLayoutProps) {
                             <Text style={{ marginBottom: '8px' }}>Generelt</Text>
                             <hr style={{ borderTop: '1px solid #ddd', margin: '8px 0' }} />
                             <ul style={{ listStyleType: 'none', padding: 0 }}>
-                                <li><Link to="introduksjon">Introduksjon/Retningslinjer</Link></li>
+                                <li><Link to="/information/introduksjon">Introduksjon/Retningslinjer</Link></li>
                                 <li><Link to="/information/generell-info">Generell informasjon</Link></li>
                                 <li><Link to="/information/roller">Roller</Link></li>
                                 <li><Link to="/information/faq">FAQ</Link></li>

@@ -35,7 +35,7 @@ export default function UsersList() {
             <Table.Td>{user.phone}</Table.Td>
             <Table.Td>{user.email}</Table.Td>
             <Table.Td>{formatBirthday(user.ssn)}</Table.Td>
-            <Table.Td>{getPriviledgeString(user.priviledge)}</Table.Td>
+            <Table.Td>{getPriviledgeString(user.priveledge)}</Table.Td>
         </Table.Tr>
     ))
 

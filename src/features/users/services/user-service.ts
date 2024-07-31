@@ -10,7 +10,7 @@ type CreateUserInput = {
     email: string,
     ssn: string,
     roles: number[]
-    priviledge: number
+    priveledge: number
 }
 
 type UserCreated = {
@@ -31,29 +31,31 @@ type UserResponse = {
     ssn: string,
     roles?: { 
         roleId: number, 
-        description: string
+        description: string,
+        shiftRequirement:number,
+        extraPoints:number,
+        shiftWeight:number
     }[],
-    priviledge: number,
+    priveledge: number,
     lastLogin: string
 }
 
 function transformUser(data: UserResponse): User {
-    
     return {
         phone: data.phone,
         name: data.name,
         email: data.email,
         ssn: data.ssn,
-        roles: data.roles ? data.roles.map((role) => {
-           
-            return {
-            id: role.roleId, 
-            description: role.description
-            }; 
-        }) : [], 
-        priviledge: data.priviledge,
+        roles: data.roles ? data.roles.map((role) => ({
+            roleId: role.roleId, 
+            description: role.description,
+            shiftRequirement: role.shiftRequirement,  
+            extraPoints: role.extraPoints,            
+            shiftWeight: role.shiftWeight
+        })) : [], 
+        priveledge: data.priveledge,
         lastLogin: new Date(data.lastLogin)
-    }
+    };
 }
 
 export async function getAllUsers(): Promise<User[]> {

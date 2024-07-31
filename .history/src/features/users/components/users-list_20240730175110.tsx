@@ -1,0 +1,56 @@
+import { Center, Loader, Table } from "@mantine/core";
+import useUsers from "../hooks/use-users";
+import Priviledge from "src/types/priviledge";
+import { formatBirthday } from "src/util/date-format";
+
+export default function UsersList() {
+    const { data, isLoading, isError, error } = useUsers();
+
+    if (isLoading) {
+        return <Center w="100%" h="100%"><Loader /></Center>;
+    }
+
+    if (isError) {
+        return <p>Unexpected error: {error.message}</p>
+    }
+
+    if (!data || data.length === 0) {
+        return <p>Ingen her om sommeren</p>;
+    }
+   
+    const getPriviledgeString = (priviledge: Priviledge) => {
+        switch(priviledge) {
+            case Priviledge.SuperUser: 
+                return 'Superbruker';
+            case Priviledge.ShiftLeader:
+                return 'Ansvarsvakt';
+            case Priviledge.Ordinary:
+                return 'Ordinær';
+        }
+    }
+
+    const rows = data.map((user) => (
+        <Table.Tr key={user.phone}>
+            <Table.Td>{user.name}</Table.Td>
+            <Table.Td>{user.phone}</Table.Td>
+            <Table.Td>{user.email}</Table.Td>
+            <Table.Td>{formatBirthday(user.ssn)}</Table.Td>
+            <Table.Td>{getPriviledgeString(user.priviledge)}</Table.Td>
+        </Table.Tr>
+    ))
+
+    return (
+        <Table striped highlightOnHover withTableBorder>
+            <Table.Thead>
+                <Table.Tr>
+                    <Table.Th>Navn</Table.Th>
+                    <Table.Th>Telefon</Table.Th>
+                    <Table.Th>E-post</Table.Th>
+                    <Table.Th>Bursdag</Table.Th>
+                    <Table.Th>TIlgangsnivå</Table.Th>
+                </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>{rows}</Table.Tbody>
+        </Table>
+    )
+}

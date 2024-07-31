@@ -49,7 +49,7 @@ export default function Profile() {
         <Container size="sm" style={{ textAlign: 'center' }}>
             <Avatar src={user.profileImage || 'default-profile-image.png'} size="xl" mx="auto" />
             <Title order={2} mt="sm">{user.name}</Title>
-            <Text color="dimmed">Privilege: {user.priviledge}</Text>
+            <Text color="dimmed">Privilege: {user.priveledge}</Text>
 
             <Card withBorder radius="md" mt="xl" shadow="sm">
                 <Stack align="left" px="md" py="sm">

@@ -1,11 +1,11 @@
-import Role from "./role";
+import { Role } from "./role";
 
 type User = {
     name: string,
     phone: string,
     email: string
     ssn: string // first 6 digits in social security number / birthdate
-    priviledge: number,
+    priveledge: number,
     roles: Role[],
     lastLogin: Date
 }

@@ -54,12 +54,20 @@ const Navbar = React.memo(function Navbar() {
     ]
 
     if(getPriviledge() >= Priviledge.ShiftLeader) {
-        mainItemsProps.push({ label: "Frivillige", route: "/users" });
+        mainItemsProps.push(
+            { 
+                label: "Frivillige", route: "/users", children: [
+                    {label: "Legg til ny tøffing", route: "/users/new"}
+                    
+                ] });
         mainItemsProps.push({ label: "Vakt", route: "/shifts/new" });
     }
 
     if(getPriviledge() >= Priviledge.SuperUser) {
-        mainItemsProps.push({ label: "Roller", route: "/roles/new" });
+        mainItemsProps.push({ 
+            label: "Roller", route: "/roles", children: [
+                {label: "Legg til ny rolle", route: "/roles/new"}
+            ] });
     }
 
     mainItemsProps.push({ label: "Informasjon", route: "/information" });

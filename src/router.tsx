@@ -21,7 +21,7 @@ const NewShift = React.lazy(() => import('src/routes/shifts/new-shift'));
  * Role routes
  */
 
-const ViewRoles = React.lazy(() => import('src/routes/roles/roles'));
+const ViewRoles = React.lazy(() => import('src/routes/roles/view-roles'));
 const NewRole = React.lazy(() => import('src/routes/roles/new-role'));
 
 /**
@@ -87,11 +87,7 @@ const routes = createRoutesFromElements(
             </Route>
 
             <Route path="/roles">
-                <Route path="new" element={
-                    <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
-                        <ViewRoles />
-                    </ProtectedRoute>
-                } />
+                <Route index element={<ViewRoles/>}/>
                 <Route path="new" element={
                     <ProtectedRoute allowed={Priviledge.SuperUser}>
                         <NewRole />
@@ -108,7 +104,7 @@ const routes = createRoutesFromElements(
                 <Route path="faq" element={<FAQInfo />} />
                 <Route path="styre-møter" element={<StyreInfo />} />
                 <Route path="økonomi" element={<ØkonomiInfo />} />
-                <Route path="*" element={<OsvInfo />} />
+                <Route path="osv" element={<OsvInfo />} />
             </Route>
 
             <Route path="/profile">
