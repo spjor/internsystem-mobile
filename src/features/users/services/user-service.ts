@@ -119,3 +119,12 @@ export async function updateUserBirthday(phone: string, newBirthday: string): Pr
         throw error;
     }
 }
+
+export async function deleteUser(phone: string): Promise<void> {
+    try {
+        await api.delete(`${ENDPOINT}/${phone}`);
+    } catch (error) {
+        console.error('Error deleting user:', error);
+        throw error;
+    }
+}

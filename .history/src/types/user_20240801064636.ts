@@ -1,0 +1,14 @@
+import { Role } from "./role";
+
+type User = {
+    name: string,
+    phone: string,
+    email: string
+    ssn: string // first 6 digits in social security number / birthdate
+    priveledge: number,
+    roles: Role[],
+    lastLogin: Date,
+    points?:number
+}
+
+export default User;

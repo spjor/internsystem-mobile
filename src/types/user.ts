@@ -7,7 +7,8 @@ type User = {
     ssn: string // first 6 digits in social security number / birthdate
     priveledge: number,
     roles: Role[],
-    lastLogin: Date
+    lastLogin: Date,
+    points?:number
 }
 
 export default User;

@@ -1,10 +1,16 @@
+import { useState } from 'react';
 import { Center, Loader, Table } from "@mantine/core";
 import useUsers from "../hooks/use-users";
 import Priviledge from "src/types/priviledge";
 import { formatBirthday } from "src/util/date-format";
+import UserModal from '../modals/user-modal';
+import User from 'src/types/user';
+
 
 export default function UsersList() {
-    const { data, isLoading, isError, error } = useUsers();
+    const { data, isLoading, isError, error, refetch } = useUsers();
+    const [selectedUser, setSelectedUser] = useState<User | null>(null);
+    const [modalOpened, setModalOpened] = useState(false);
 
     if (isLoading) {
         return <Center w="100%" h="100%"><Loader /></Center>;
@@ -29,8 +35,18 @@ export default function UsersList() {
         }
     }
 
+    const openModal = (user: User) => {
+        setSelectedUser(user);
+        setModalOpened(true);
+    };
+
+    const handleSave = () => {
+        refetch(); // Refresh data after save
+        setModalOpened(false);
+    };
+
     const rows = data.map((user) => (
-        <Table.Tr key={user.phone}>
+        <Table.Tr key={user.phone} onClick={() => openModal(user)} style={{ cursor: 'pointer' }}>
             <Table.Td>{user.name}</Table.Td>
             <Table.Td>{user.phone}</Table.Td>
             <Table.Td>{user.email}</Table.Td>
@@ -40,17 +56,28 @@ export default function UsersList() {
     ))
 
     return (
-        <Table striped highlightOnHover withTableBorder>
-            <Table.Thead>
-                <Table.Tr>
-                    <Table.Th>Navn</Table.Th>
-                    <Table.Th>Telefon</Table.Th>
-                    <Table.Th>E-post</Table.Th>
-                    <Table.Th>Bursdag</Table.Th>
-                    <Table.Th>TIlgangsnivå</Table.Th>
-                </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>{rows}</Table.Tbody>
-        </Table>
+        <>
+            <Table striped highlightOnHover withTableBorder>
+                <Table.Thead>
+                    <Table.Tr>
+                        <Table.Th>Navn</Table.Th>
+                        <Table.Th>Telefon</Table.Th>
+                        <Table.Th>E-post</Table.Th>
+                        <Table.Th>Bursdag</Table.Th>
+                        <Table.Th>TIlgangsnivå</Table.Th>
+                    </Table.Tr>
+                </Table.Thead>
+                <Table.Tbody>{rows}</Table.Tbody>
+            </Table>
+
+            {selectedUser && (
+                <UserModal
+                    opened={modalOpened}
+                    onClose={() => setModalOpened(false)}
+                    user={selectedUser}
+                    onSave={handleSave}
+                />
+            )}
+        </>
     )
 }
