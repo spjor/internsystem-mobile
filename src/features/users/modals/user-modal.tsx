@@ -1,14 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Modal, Button, TextInput, Select, NumberInput, Group, Text } from '@mantine/core';
-import User from 'src/types/user';
-import { updateUserEmail, updateUserBirthday, updateUserPhone, deleteUser } from '../services/user-service';
-
-interface UserModalProps {
-  opened: boolean;
-  onClose: () => void;
-  user: User;
-  onSave: () => void; 
-}
+import { Modal, Button, TextInput, Select, NumberInput, Group, Text, Table, Loader, Center } from '@mantine/core';
+import { updateUserEmail, updateUserBirthday, updateUserPhone, deleteUser, getUserEventAttendances } from '../services/user-service'; 
+import { EventAttendance} from 'src/types/eventAttendance';
+import { UserModalProps } from 'src/types/userModalProps';
+import { toDateString, toTimeIntervalString } from 'src/util/date-format';
+import Event from 'src/types/event';
 
 function UserModal({ opened, onClose, user, onSave }: UserModalProps) {
   const [name, setName] = useState<string>(user.name);
@@ -17,6 +13,8 @@ function UserModal({ opened, onClose, user, onSave }: UserModalProps) {
   const [birthday, setBirthday] = useState<string>(user.ssn); 
   const [privilege, setPrivilege] = useState<string>(user.priveledge.toString());
   const [points, setPoints] = useState<number>(user.points || 0);
+  const [eventAttendances, setEventAttendances] = useState<EventAttendance[]>([]);
+  const [loadingEvents, setLoadingEvents] = useState(true);
 
   useEffect(() => {
     setName(user.name);
@@ -25,14 +23,36 @@ function UserModal({ opened, onClose, user, onSave }: UserModalProps) {
     setBirthday(user.ssn); 
     setPrivilege(user.priveledge.toString());
     setPoints(user.points || 0);
-  }, [user]);
+
+    if (opened) {
+      setEventAttendances([]); 
+      setLoadingEvents(true);
+      fetchEventAttendances();
+    }
+  }, [user, opened]);
+
+  const fetchEventAttendances = async () => {
+    try {
+      const data = await getUserEventAttendances(user.phone);
+      const formattedData = data.map((event: EventAttendance) => ({
+        ...event,
+        date: toDateString(new Date(event.fromDate)),
+        timeInterval: toTimeIntervalString(new Date(event.fromDate), new Date(event.toDate))
+      }));
+      setEventAttendances(formattedData);
+    } catch (error) {
+      console.error('Error fetching event attendances:', error);
+    } finally {
+      setLoadingEvents(false);
+    }
+  };
+  
 
   const handleSave = async () => {
     try {
       if (phone !== user.phone) await updateUserPhone(user.phone, phone);
       if (email !== user.email) await updateUserEmail(user.phone, email);
       if (birthday !== user.ssn) await updateUserBirthday(user.phone, birthday);
-      
       onSave();
     } catch (error) {
       console.error('Error updating user:', error);
@@ -78,9 +98,40 @@ function UserModal({ opened, onClose, user, onSave }: UserModalProps) {
         <Text>Points</Text>
         <NumberInput value={points} onChange={(value) => setPoints(value as number)} min={0} />
       </div>
+      
+      <div style={{ marginTop: '20px' }}>
+  <Text>Event Attendances</Text>
+  {loadingEvents ? (
+    <Center><Loader /></Center>
+  ) : (
+    <Table striped highlightOnHover>
+      <Table.Thead>
+        <Table.Tr>
+          <Table.Th>Event</Table.Th>
+          <Table.Th>Date</Table.Th>
+          <Table.Th>Time</Table.Th>
+          <Table.Th>Role</Table.Th>
+        </Table.Tr>
+      </Table.Thead>
+      <Table.Tbody>
+        {eventAttendances.map((attendance, index) => (
+          <Table.Tr key={index}>
+            <Table.Td>{attendance.name || 'N/A'}</Table.Td>
+            <Table.Td>{attendance.date || 'N/A'}</Table.Td>
+            <Table.Td>{attendance.timeInterval || 'N/A'}</Table.Td>
+            <Table.Td>{attendance.roleName || 'N/A'}</Table.Td>
+          </Table.Tr>
+        ))}
+      </Table.Tbody>
+    </Table>
+  )}
+</div>
+
+
+
       <Group align="right" mt="md">
-        <Button color = "red" onClick={handleSave}>Save</Button>
         <Button color="red" onClick={handleDelete}>Delete User</Button>
+        <Button onClick={handleSave}>Save</Button>
       </Group>
     </Modal>
   );

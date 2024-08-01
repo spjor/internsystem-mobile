@@ -41,7 +41,7 @@ export default function UsersList() {
     };
 
     const handleSave = () => {
-        refetch(); // Refresh data after save
+        refetch();
         setModalOpened(false);
     };
 

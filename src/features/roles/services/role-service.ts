@@ -51,12 +51,12 @@ export async function getAllRole(): Promise<Role[]> {
 }
 
 export async function updateRole(id: number, payload: Partial<Role>): Promise<Role> {
-    const { data } = await api.put(`${ENDPOINT}/${id}`, payload);
+    const { data } = await api.put(`/api/role/${id}`, payload);
     return transformRole(data);
 }
 
 export async function deleteRole(id: number): Promise<void> {
-    const deleteUrl = `${ENDPOINT}/${id}`;
+    const deleteUrl = `/api/role/${id}`;
     await api.delete(deleteUrl);
 }
 

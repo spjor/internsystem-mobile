@@ -1,5 +1,6 @@
 import api from "src/lib/api-client";
 import User from "src/types/user";
+import { toDateString, toTimeIntervalString } from "src/util/date-format";
 
 const ENDPOINT = '/user';
 
@@ -125,6 +126,22 @@ export async function deleteUser(phone: string): Promise<void> {
         await api.delete(`${ENDPOINT}/${phone}`);
     } catch (error) {
         console.error('Error deleting user:', error);
+        throw error;
+    }
+} 
+
+export async function getUserEventAttendances(phone: string) {
+    try {
+        
+        const { data } = await api.get(`/eventattendance/user/${phone}`);
+        
+        return data.map((event: { fromDate: string; toDate: string; name: string }) => ({
+            ...event,
+            date: toDateString(new Date(event.fromDate)),
+            timeInterval: toTimeIntervalString(new Date(event.fromDate), new Date(event.toDate))
+        }));
+    } catch (error) {
+        console.error('Error fetching event attendances:', error);
         throw error;
     }
 }
