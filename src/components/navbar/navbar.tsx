@@ -5,6 +5,7 @@ import KronbarLogoLink from "../logo/kronbar-logo-link";
 import { useDisclosure } from "@mantine/hooks";
 import useAuth from "src/hooks/use-auth";
 import Priviledge from "src/types/priviledge";
+import { IconChevronDown } from "@tabler/icons-react";
 
 interface NavbarItemProps {
     label: React.ReactNode
@@ -26,13 +27,14 @@ function Navbar() {
 
     const renderItem = ({ label, route, children }: NavbarItemProps) => {
         return (
-            <Menu trigger="hover" offset={-3} position="bottom-start" shadow="md" width={200}>
+            <Menu trigger="hover" offset={-3} position="bottom-start" shadow="md"  >
                 <MantineNavLink 
                     onClick={closeDrawer} 
                     renderRoot={(props) => (
                         <Menu.Target>
                             <ReactRouterNavLink to={route} {...props}>
                                 {label}
+                                {children && <IconChevronDown size="0.9rem" stroke={1.5} />}
                             </ReactRouterNavLink>
                         </Menu.Target>
                     )} 
@@ -59,7 +61,6 @@ function Navbar() {
                     {label: "Legg til arrangement", route: "/events/new"}
                     
                 ] });
-        mainItemsProps.push({ label: "Vakt", route: "/shifts/new" });
     } else {
         mainItemsProps.push({ label: "Arrangement", route: "/events" });
     }
@@ -97,7 +98,7 @@ function Navbar() {
 
     return (
         <>
-            <Group justify={justifyHeader} px="lg" h="100%">
+            <Group justify={justifyHeader} px="lg" h="100%" w="100vw">
                 <Group h="100%">
                     <KronbarLogoLink size="50" />
                     <Flex direction="row" h="100%" visibleFrom="sm">

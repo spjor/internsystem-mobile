@@ -1,4 +1,4 @@
-import { ActionIcon, Card, Center, Flex, Grid, Title, Text, SimpleGrid, Button, Paper, Loader, Group, ScrollArea } from "@mantine/core";
+import { ActionIcon, Card, Center, Grid, Title, Text, Button, Loader, Group, ScrollArea, Stack, Combobox, SegmentedControl, Select } from "@mantine/core";
 import useEvents from "../hooks/use-events";
 import Event from "src/types/event"
 import dayjs from "dayjs";
@@ -18,8 +18,17 @@ function EventsCalendarEvent({ name, fromDate, toDate, onClick }: EventsCalendar
     const time = toTimeIntervalString(fromDate, toDate);
 
     return (
-        <Button justify="space-between" rightSection={time} variant="light" p={5} fullWidth onClick={onClick}>
-            {name}
+        <Button 
+            variant="light" 
+            fullWidth
+            size="xs"
+            m="2"
+            justify="space-between"
+            leftSection={name}
+            rightSection={time}
+            onClick={onClick}
+        >
+           
         </Button>
     )
 }
@@ -34,30 +43,28 @@ function EventsCalendarDay({ date, events, onEventClick }: EventsCalendarDayProp
     const items = events.map((e) => <EventsCalendarEvent key={e.id} onClick={() => onEventClick(e.id)} {...e} />)
 
     return (
-        <Card withBorder>
-            <Card.Section>
-            <Text fw={500} m="5" size="sm" >
+        <Card withBorder p="xs" miw="100">
+             <Text fw={500} size="xs">
                 {date}
-            </Text>
+            </Text >
+            <Card.Section >
+                <ScrollArea h="80" type="auto" scrollbars="y" >
+                    <Button.Group orientation="vertical">
+                        {items}
+                    </Button.Group>
+                </ScrollArea>
             </Card.Section>
-            <Card.Section>
-                <ScrollArea h="90" type="hover" scrollbarSize={4}>
-                    {items}
-                    </ScrollArea>
-            </Card.Section>
-
         </Card>
-
     );
 }
 
 interface EventsCalendarProps {
-    leftHeaderComponent?: React.ReactElement,
-    rightHeaderComponent?: React.ReactElement,
+    headerComponent?: React.ReactElement,
     onEventClick: (id: number) => void
+    width?: string | number
 }
 
-export default function EventsCalendar({ onEventClick, leftHeaderComponent, rightHeaderComponent }: EventsCalendarProps) {
+export default function EventsCalendar({ onEventClick, headerComponent, width = "100%" }: EventsCalendarProps) {
     const [date, setDate] = useState(dayjs());
     const { data, isLoading, isError, error } = useEvents();
 
@@ -67,16 +74,6 @@ export default function EventsCalendar({ onEventClick, leftHeaderComponent, righ
 
     if(isError) {
         return <p>Unexpected error: {error.message}</p>
-    }
-
-    const createOffset = (columns: number) => {
-        const offset = [] as React.ReactElement[];
-
-        for(let i = 0; i < columns; i++) {
-            offset.push(<div />);
-        }
-
-        return offset;
     }
 
     const createDaysProps = () => {
@@ -111,54 +108,53 @@ export default function EventsCalendar({ onEventClick, leftHeaderComponent, righ
     const months = ['Januar', 'Februar', 'Mars', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Desember'];
     const calendarMonth = `${months[date.month()]} ${date.year()}`;
     const daysOfTheWeek = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag'];
-    const monthStartOffset = createOffset(date.startOf('month').day() - 1);
+    const monthStartOffset = date.startOf('month').day() - 1;
     const calendarDays = createDaysProps();
     
     return (
-        <Paper withBorder w="100%" miw={400}>
-            <Group grow>
-                <Group>
-                    {leftHeaderComponent ? leftHeaderComponent : <div />}
-                </Group>
-
-                <Flex direction="row" justify="center" align="center" >
-                    <ActionIcon size="lg" h={60} variant="subtle" color="gray" onClick={(previousMonth)}>
+        <Stack w={width}>
+            <Group align="center" justify="space-between">
+                <Group >  
+                    <ActionIcon size="lg" variant="subtle" color="gray" onClick={(previousMonth)}>
                         <IconArrowBadgeLeftFilled />
                     </ActionIcon>
-
-                    <Flex w={180} justify="center">
-                    <Title order={4} px="md">
+                    <Title order={4} w="169" ta="center" >
                         {calendarMonth}
                     </Title>
-                    </Flex>
-                    <ActionIcon size="lg" h={60} variant="subtle" color="gray" onClick={nextMonth}>
+                    <ActionIcon size="lg" variant="subtle" color="gray" onClick={nextMonth}>
                         <IconArrowBadgeRightFilled />
                     </ActionIcon>
-                </Flex>
-
-                <Group>
-                    {rightHeaderComponent ? rightHeaderComponent : <div />}
+                    {headerComponent}
                 </Group>
+               
+                <SegmentedControl
+                        value={"month"}
+                        onChange={() => {}}
+                        data={[
+                            { label: 'Måned', value: 'month' },
+                            { label: 'Uke', value: 'week' },
+                        ]}
+                        />
+                    
+                    
             </Group>
-
-            <Grid columns={7}>
+        
+            <Grid columns={7} gutter={0} align="stretch">
                 {daysOfTheWeek.map((day) => (
                     <Grid.Col key={day} span={1}>
-                        <Center>
-                            <Text >
-                                {day}
-                            </Text>
-                        </Center>
+                        <Text mx="xs" fw="500" ta="center" truncate="end">
+                            {day}
+                        </Text>
+                    </Grid.Col>
+                ))}
+
+                <Grid.Col span={monthStartOffset} />
+                {calendarDays.map((dayProps) => ( 
+                    <Grid.Col span={1} key={dayProps.date}>
+                         <EventsCalendarDay {...dayProps} />    
                     </Grid.Col>
                 ))}
             </Grid>
-
-            <SimpleGrid spacing="0" cols={7}>
-                {monthStartOffset}
-                {calendarDays.map((dayProps) => (
-                        <EventsCalendarDay key={dayProps.date} {...dayProps} />
-                ))}
-            </SimpleGrid>
-        </Paper>
+        </Stack>
     );
 }

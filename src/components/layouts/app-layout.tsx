@@ -7,21 +7,16 @@ export default function AppLayout() {
     return (
         <AppShell
             header={{ height: "60" }}
-            padding="lg"
+            padding="xs"
         >
             <AppShell.Header >
                 <Navbar />
             </AppShell.Header>
-
-            <AppShell.Navbar>
-                
-            </AppShell.Navbar>
             
             <AppShell.Main >
                 <React.Suspense fallback={<Center><Loader /></Center>}>
                     <Outlet />
                 </React.Suspense>
-                
             </AppShell.Main >
         </AppShell>
     );

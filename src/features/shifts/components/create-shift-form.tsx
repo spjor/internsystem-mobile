@@ -41,8 +41,6 @@ export default function CreateShiftForm({ onSuccess }: CreateShiftFormProps) {
             });
     }
 
-
-
     return(
         <form onSubmit={form.onSubmit(handleSubmit)}>
             <Fieldset variant="filled">
@@ -79,7 +77,7 @@ export default function CreateShiftForm({ onSuccess }: CreateShiftFormProps) {
                 />
             </Fieldset>
 
-            <Button type="submit" fullWidth mt="sm" radius="md" style={{ width: '370px' }}>
+            <Button type="submit" fullWidth mt="sm" radius="md">
                 Legg til
             </Button>
         </form>

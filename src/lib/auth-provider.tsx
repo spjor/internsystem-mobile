@@ -1,18 +1,9 @@
 import { clearAccessToken, getAccessToken, storeAccessToken } from 'src/util/token-storage';
-import { createContext, useState } from 'react';
+import { useState } from 'react';
 import api from 'src/lib/api-client';
 import router from 'src/router';
 import Priviledge from 'src/types/priviledge';
-
-export type Auth = {
-    login: (username: string, password: string) => Promise<void>
-    logout: () => Promise<void>
-    isAuthenticated: () => boolean
-    getUserId: () => string
-    getPriviledge: () => Priviledge
-}
-
-export const AuthContext = createContext({} as Auth);
+import { AuthContext } from 'src/hooks/use-auth';
 
 interface AuthProviderProps {
     children: React.ReactElement;

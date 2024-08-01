@@ -1,4 +1,4 @@
-import { Button, Card, Divider, Flex, Group, Text } from "@mantine/core";
+import { Button, Card, Container, Divider, Flex, Group, Space, Stack, Text } from "@mantine/core";
 import { useState } from "react";
 import DefaultPageLayout from "src/components/layouts/default-page-layout";
 import EventInfo from "src/features/events/components/event-info";
@@ -25,33 +25,40 @@ export default function ViewEvents() {
 
     return (    
         <DefaultPageLayout title="Arrangementer">
-            <Flex justify="space-around">  
-                <EventsCalendar onEventClick={handleEventClick} />
-                <Card miw={400} ml="md" withBorder>
+                
+            <Group grow preventGrowOverflow={false} justify="space-between" align="stretch" wrap="wrap"> 
+                <Card withBorder w="70vw">
+                    <EventsCalendar onEventClick={handleEventClick} headerComponent={
+                        <ProtectedRoute allowed={Priviledge.SuperUser}>
+                    <Group >
+                        <Button onClick={handleCreateClick}>Legg til arrangement</Button> 
+                    </Group>
+                </ProtectedRoute> 
+                    } />
+                </Card>
+                <Card w="300" withBorder >
                     {hasSelectedEvent 
                         ? 
                             <>
                                 <EventInfo eventId={eventId} />
                                 <Divider my="sm"></Divider> 
                                 <ProtectedRoute allowed={Priviledge.SuperUser}>
-                                    <>
+                                    <>    
                                         <Flex align="center" gap="md">
                                             <Button fullWidth onClick={handleEditClick}>Rediger arrangement</Button>
                                             <IconDeleteButton onClick={handleDeleteClick} ></IconDeleteButton>
                                         </Flex>
-                                        
                                     </>
                                 </ProtectedRoute>
+
+                                
                             </>
                         : <Text c="dimmed">Velg et arrangement i kalenderen</Text>
                     }
                 </Card>
-            </Flex>
-            <ProtectedRoute allowed={Priviledge.SuperUser}>
-                <Group justify="flex-end">
-                    <Button onClick={handleCreateClick}>Legg til nytt arrangement</Button> 
-                </Group>
-            </ProtectedRoute>  
+
+            </Group>
+            
         </DefaultPageLayout>
     );
 }

@@ -11,8 +11,8 @@ export default function ViewUsers() {
     const handleCreateClick = () => navigate("/users/new");
 
     return (
-        <DefaultPageLayout title={"Frivillige"} width={1000}>
-            <ScrollArea h="70vh" type="auto">
+        <DefaultPageLayout title={"Frivillige"} width="70%">
+            <ScrollArea mah="70vh" type="auto" offsetScrollbars>
                 <UsersList />
             </ScrollArea>
 

@@ -1,4 +1,4 @@
-import { Center, Divider, Flex, Paper, Stack, Title } from "@mantine/core";
+import { Center, Container, Divider, Flex, Stack, Title } from "@mantine/core";
 import { Outlet } from "react-router-dom";
 
 interface DefaultPageLayoutProps {
@@ -7,25 +7,33 @@ interface DefaultPageLayoutProps {
     children?: React.ReactElement | React.ReactElement[]
 }
 
-export default function DefaultPageLayout({ title, width = "100vw", children }: DefaultPageLayoutProps) {
+export default function DefaultPageLayout({ title, width = "95vw", children }: DefaultPageLayoutProps) {
     return (
-        <> 
-            <Stack>
-                <Title order={2} pt={24} ta="center" >
-                    {title}
-                </Title>
-                <Center>
-                    <Divider w="460" />
-                </Center>
-            
-                <Center>
-                    <Paper w={width} px={60}>
-                        <Flex direction="column" justify="space-around" gap="sm">
-                            {children ? <>{children}</> : <Outlet />}
-                        </Flex>
-                    </Paper>    
-                </Center>
-            </Stack>
-        </>
+        <Container fluid>
+            <Flex 
+                direction="column" 
+                w="100%" 
+                mih="80vh"  
+                align="center" 
+                gap="sm"
+            >
+                <Flex direction="column" gap="sm">
+                    <Title order={2} pt={16} ta="center" >
+                        {title}
+                    </Title>
+                    <Center>
+                        <Divider w="460" />
+                    </Center>
+                </Flex>
+                
+                <Stack
+                    gap="sm" 
+                    mih="60vh" 
+                    w={width}
+                >
+                    {children ? <>{children}</> : <Outlet />}
+                </Stack> 
+            </Flex>  
+        </Container>
     );
 }
