@@ -3,9 +3,10 @@ import { Center, Loader, Table } from "@mantine/core";
 import useRoles from "../hooks/use-roles"; 
 import { Role } from "src/types/role";
 import RoleModal from '../modals/role-modal';
+import { deleteRole } from '../services/role-service';
 
 export default function RolesList() {
-    const { data, isLoading, isError, error } = useRoles();
+    const { data, isLoading, isError, error, refetch } = useRoles();
     const [selectedRole, setSelectedRole] = useState<Role | null>(null);
     const [modalOpened, setModalOpened] = useState(false);
 
@@ -21,8 +22,15 @@ export default function RolesList() {
         return <p>No roles available</p>;
     }
 
-    const handleDelete = (roleId: number) => {
-        console.log(`Delete role with ID: ${roleId}`);
+    const handleDelete = async (roleId: number) => {
+    
+        try {
+            await deleteRole(roleId);
+            refetch(); 
+        } catch (error) {
+            console.error('Failed to delete role:', error);
+        }
+
     };
 
     const openModal = (role: Role) => {
@@ -31,8 +39,7 @@ export default function RolesList() {
     };
 
     const handleSave = (updatedRole: Role) => {
-        console.log('Saved role:', updatedRole);
-        // Update the role in your data source here
+        refetch(); 
         setModalOpened(false);
     };
 
