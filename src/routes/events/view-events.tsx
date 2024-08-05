@@ -44,22 +44,24 @@ export default function ViewEvents() {
                             <>
                                 <EventInfo eventId={eventId} />
                                 <Divider my="sm"></Divider> 
-                                <ProtectedRoute allowed={Priviledge.SuperUser}>
+                                <ProtectedRoute allowed={Priviledge.ShiftLeader}>
                                     <>    
                                         <Flex align="center" gap="md">
                                             <Button size="xs" fullWidth onClick={handleEditClick}>Rediger arrangement</Button>
                                             <IconDeleteButton onClick={handleDeleteClick} ></IconDeleteButton>
                                         </Flex>
+                                        <Modal  opened={editEventOpened} onClose={closeEditEvent} title="Rediger arrangement" miw={300} size="auto">
+                                            <EditEventForm eventId={eventId} onSuccess={closeEditEvent} />
+                                        </Modal>
                                     </>
                                 </ProtectedRoute>
+                                
                             </>
                         : <Text c="dimmed">Velg et arrangement i kalenderen</Text>
                     }
                 </Card>
             </Group>
-            <Modal  opened={editEventOpened} onClose={closeEditEvent} title="Rediger arrangement" miw={300} size="auto">
-                <EditEventForm eventId={eventId ? eventId : -1} onSuccess={closeEditEvent} />
-            </Modal>
+            
         </DefaultPageLayout>
     );
 }

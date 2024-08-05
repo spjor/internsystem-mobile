@@ -1,8 +1,8 @@
-import { ActionIcon, Button, Center, Fieldset, Group, NumberInput, Select, Textarea, TextInput } from "@mantine/core";
+import { Button, Center, Fieldset, Group, NumberInput, Select, Textarea, TextInput } from "@mantine/core";
 import { DateTimePicker, TimeInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
-import { IconX } from "@tabler/icons-react";
 import dayjs from "dayjs";
+import { useEffect } from "react";
 import IconDeleteButton from "src/components/buttons/IconDeleteButton";
 import useEvent from "src/features/events/hooks/use-event";
 
@@ -26,20 +26,23 @@ export default function EditEventForm({ eventId, onSuccess }: EditEventFormProps
     });
 
     const event = useEvent(eventId);
-    
-    if(event.data) {
-        console.log(event.data.fromDate);
-        console.log(event.data.toDate)
-        form.setInitialValues({
-            id: event.data.id,
-            name: event.data.name,
-            description: event.data.description,
-            type: event.data.type,
-            fromDate: event.data.fromDate,
-            toDate: event.data.toDate,
-            shifts: []
-        });
-    }
+
+    useEffect(() => {
+        if(event.data) {
+            const data = {
+                id: event.data.id,
+                name: event.data.name,
+                description: event.data.description,
+                type: event.data.type,
+                fromDate: event.data.fromDate,
+                toDate: event.data.toDate,
+                shifts: []
+            }
+            form.setInitialValues(data);
+            form.setValues(data);
+        }
+    }, []);
+   
 
     const handleSubmit = async (input: typeof form.values) => {
         console.log(input)
@@ -154,7 +157,7 @@ export default function EditEventForm({ eventId, onSuccess }: EditEventFormProps
                 </Center>
             </Fieldset>
             
-            <Button type="submit" fullWidth mt="md" radius="md" size="l">
+            <Button type="submit" fullWidth mt="md" radius="md" >
                 Lagre
             </Button>
         </form>
