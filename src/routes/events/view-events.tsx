@@ -1,4 +1,4 @@
-import { Button, Card, Divider, Flex, Group, Modal, Text } from "@mantine/core";
+import { Button, Card, Divider, Flex, Group, Modal, Stack, Text } from "@mantine/core";
 import { useState } from "react";
 import DefaultPageLayout from "src/components/layouts/default-page-layout";
 import EventInfo from "src/features/events/components/event-info";
@@ -41,22 +41,33 @@ export default function ViewEvents() {
                 <Card w="300" withBorder >
                     {hasSelectedEvent 
                         ? 
-                            <>
-                                <EventInfo eventId={eventId} />
-                                <Divider my="sm"></Divider> 
-                                <ProtectedRoute allowed={Priviledge.ShiftLeader}>
-                                    <>    
-                                        <Flex align="center" gap="md">
-                                            <Button size="xs" fullWidth onClick={handleEditClick}>Rediger arrangement</Button>
-                                            <IconDeleteButton onClick={handleDeleteClick} ></IconDeleteButton>
-                                        </Flex>
-                                        <Modal  opened={editEventOpened} onClose={closeEditEvent} title="Rediger arrangement" miw={300} size="auto">
-                                            <EditEventForm eventId={eventId} onSuccess={closeEditEvent} />
-                                        </Modal>
-                                    </>
-                                </ProtectedRoute>
+                            <Stack h="100%" justify="space-between">
+                                <Stack>
                                 
-                            </>
+                                    <ProtectedRoute allowed={Priviledge.ShiftLeader}>
+                                        <>    
+                                            <Flex align="center" justify="flex-end" gap="md">
+                                                <Button size="xs" variant="light" onClick={handleEditClick}>Rediger arrangement</Button>
+                                                <IconDeleteButton onClick={handleDeleteClick} ></IconDeleteButton>
+                                            </Flex>
+                                            <Modal  opened={editEventOpened} onClose={closeEditEvent} title="Rediger arrangement" miw={300} size="auto">
+                                                <EditEventForm eventId={eventId} onSuccess={closeEditEvent} />
+                                            </Modal>
+                                        </>
+                                    </ProtectedRoute>
+                                <Divider/>
+                                <EventInfo eventId={eventId} />
+                                
+                                </Stack>
+                                <Card.Section>
+                                    <Button fullWidth>
+                                        Bli med!
+                                    </Button>
+                                </Card.Section>   
+                               
+                               
+                                                            
+                            </Stack>
                         : <Text c="dimmed">Velg et arrangement i kalenderen</Text>
                     }
                 </Card>

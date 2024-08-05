@@ -7,7 +7,7 @@ interface IconDeleteButtonProps extends ActionIconProps {
 
 export default function IconDeleteButton({ ...other }: IconDeleteButtonProps) {
     return (
-        <ActionIcon color="red" variant="subtle" {...other}>
+        <ActionIcon color="red" variant="light" {...other}>
             <IconTrash />
         </ActionIcon>
     ) 

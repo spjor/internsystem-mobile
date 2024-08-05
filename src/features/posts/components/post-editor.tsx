@@ -114,7 +114,7 @@ export default function PostEditor({ post, allowEdit, allowDelete, onSave, onDel
                     </Group>
 
                     <Group gap="xs">
-                        {showEdit && <Button size="xs" onClick={handleEdit}>Rediger</Button>}
+                        {showEdit && <Button size="xs" variant="light" onClick={handleEdit}>Rediger</Button>}
                         {showSave && <Button onClick={handleSave}>Lagre</Button>}
                         {showDelete && <IconDeleteButton onClick={handleDelete} />}
                     </Group>
