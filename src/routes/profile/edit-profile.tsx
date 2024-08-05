@@ -1,13 +1,13 @@
-import React, { useState, useContext } from 'react';
+import React, { useState } from 'react';
 import { Stack, TextInput, Button, Text, Fieldset } from '@mantine/core';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import { AuthContext } from 'src/lib/auth-provider';
 import { updateUserEmail, updateUserPhone, updateUserBirthday } from 'src/features/users/services/user-service';
 import { formatToSSNDate } from 'src/util/date-format';
+import useAuth from 'src/hooks/use-auth';
 
 const EditProfile: React.FC = () => {
-    const { getUserId } = useContext(AuthContext);
+    const { getUserId } = useAuth();
     const [email, setEmail] = useState('');
     const [phone, setPhone] = useState('');
     const [birthday, setBirthday] = useState<Date | null>(null);

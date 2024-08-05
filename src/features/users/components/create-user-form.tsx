@@ -42,7 +42,7 @@ export default function CreateUserForm({ onSuccess }: CreateUserFormProps) {
     const handleSubmit = async ({ roles, priviledge, ...other }: typeof form.values) => {
         createUser.mutate({
             roles: roles.map((role) => parseInt(role)),
-            priviledge: parseInt(priviledge),
+            priveledge: parseInt(priviledge),
             ...other
 
         }, {

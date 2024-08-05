@@ -1,4 +1,4 @@
-import { ActionIcon, Card, Center, Grid, Title, Text, Button, Loader, Group, ScrollArea, Stack, Combobox, SegmentedControl, Select } from "@mantine/core";
+import { ActionIcon, Card, Center, Grid, Title, Text, Button, Loader, Group, ScrollArea, Stack, SegmentedControl } from "@mantine/core";
 import useEvents from "../hooks/use-events";
 import Event from "src/types/event"
 import dayjs from "dayjs";

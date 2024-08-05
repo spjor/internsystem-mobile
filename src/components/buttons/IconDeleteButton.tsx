@@ -1,13 +1,13 @@
-import { ActionIcon } from "@mantine/core"
+import { ActionIcon, ActionIconProps } from "@mantine/core"
 import { IconTrash } from "@tabler/icons-react"
 
-interface IconDeleteButtonProps {
+interface IconDeleteButtonProps extends ActionIconProps {
     onClick?: () => void
 }
 
-export default function IconDeleteButton({ onClick }: IconDeleteButtonProps) {
+export default function IconDeleteButton({ ...other }: IconDeleteButtonProps) {
     return (
-        <ActionIcon color="red" onClick={onClick}>
+        <ActionIcon color="red" {...other}>
             <IconTrash />
         </ActionIcon>
     ) 

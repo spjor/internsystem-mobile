@@ -1,12 +1,12 @@
-import { useEffect, useState, useContext } from 'react';
+import { useEffect, useState } from 'react';
 import { Avatar, Container, Stack, Text, Title, Card } from "@mantine/core";
-import { AuthContext } from 'src/lib/auth-provider';
 import { getCurrentUser } from 'src/features/users/services/user-service';
 import User from 'src/types/user';
 import { formatPhoneNumber, formatBirthday } from 'src/util/date-format';
+import useAuth from 'src/hooks/use-auth';
 
 export default function Profile() {
-    const { getUserId, isAuthenticated } = useContext(AuthContext);
+    const { getUserId, isAuthenticated } = useAuth();
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);

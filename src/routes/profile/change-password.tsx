@@ -1,10 +1,10 @@
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import { Stack, PasswordInput, Button, Text, Fieldset } from '@mantine/core';
-import { AuthContext } from 'src/lib/auth-provider';
 import { verifyPassword, updateUserPassword } from 'src/features/users/services/user-service';
+import useAuth from 'src/hooks/use-auth';
 
 const ChangePassword: React.FC = () => {
-    const { getUserId } = useContext(AuthContext);
+    const { getUserId } = useAuth();
     const [currentPassword, setCurrentPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');

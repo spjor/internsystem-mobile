@@ -31,9 +31,11 @@ export default function EventInfo({ eventId, rightHeaderComponent }: EventInfoPr
             </Flex>
             <Text fw="400">{data.description}</Text>
             <Space />
-            <Text fw="400">Dato: {toDateString(data.fromDate)}</Text>
-            <Text fw="400">Fra:  {toTimeString(data.fromDate)}</Text>
-            <Text fw="400">Til:  {toTimeString(data.fromDate)}</Text>
+
+            <Text fw="400">Fra: {toDateString(data.fromDate)} kl {toTimeString(data.fromDate)}</Text>
+            <Text fw="400">Til:  {toDateString(data.toDate)} kl {toTimeString(data.toDate)}</Text>
+            <Text fw="400">Type: {data.type}</Text>
+            <Space />
         </Stack>
     );
 }
