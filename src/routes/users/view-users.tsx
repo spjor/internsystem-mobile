@@ -12,7 +12,7 @@ export default function ViewUsers() {
 
     return (
         <DefaultPageLayout title={"Frivillige"} width="70%">
-            <ScrollArea mah="70vh" type="auto" offsetScrollbars>
+            <ScrollArea type="auto" offsetScrollbars>
                 <UsersList />
             </ScrollArea>
 
