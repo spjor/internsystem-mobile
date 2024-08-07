@@ -7,7 +7,8 @@ import Priviledge from './types/priviledge';
 
 const Login = React.lazy(() => import('src/routes/login/login'));
 
-const Posts = React.lazy(() => import('src/routes/posts/posts'));
+const ViewPosts = React.lazy(() => import('src/routes/posts/view-posts'));
+const NewPost = React.lazy(() => import('src/routes/posts/new-post'));
 
 const ViewEvents = React.lazy(() => import('src/routes/events/view-events'));
 const NewEvent = React.lazy(() => import('src/routes/events/new-event'));
@@ -60,7 +61,12 @@ const routes = createRoutesFromElements(
                 <AppLayout />
             </ProtectedRoute>
         }>
-            <Route index element={<Posts />} />
+            <Route index element={<ViewPosts />} />
+
+            <Route path="/posts">
+                <Route index element={<ViewPosts />} />
+                <Route path="new" element={<NewPost />} />
+            </Route>
             
             <Route path="/events">
                 <Route index element={<ViewEvents />} />

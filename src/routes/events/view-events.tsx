@@ -1,7 +1,7 @@
 import { Button, Card, Divider, Flex, Group, Modal, Stack, Text } from "@mantine/core";
 import { useState } from "react";
 import DefaultPageLayout from "src/components/layouts/default-page-layout";
-import EventInfo from "src/features/events/components/event-info";
+import EventInfoComponent from "src/features/events/components/event-info-component";
 import EventsCalendar from "src/features/events/components/events-calendar"
 import ProtectedRoute from "../protected-route";
 import Priviledge from "src/types/priviledge";
@@ -9,11 +9,15 @@ import { useNavigate } from "react-router-dom";
 import IconDeleteButton from "src/components/buttons/IconDeleteButton";
 import { useDisclosure } from "@mantine/hooks";
 import EditEventForm from "src/features/events/components/edit-event-form";
+import useDeleteEvent from "src/features/events/hooks/use-delete-event";
 
 export default function ViewEvents() {
     const [eventId, setEventId] = useState<number>(); 
+    
     const [editEventOpened, { open: openEditEvent, close: closeEditEvent }] = useDisclosure(false);
- 
+
+    const deleteEvent = useDeleteEvent();
+
     const navigate = useNavigate();
     
     const handleEventClick = (id: number) => setEventId(id);
@@ -22,7 +26,7 @@ export default function ViewEvents() {
 
     const handleEditClick = () => openEditEvent();
 
-    const handleDeleteClick = () => {}
+    const handleDeleteClick = () => eventId && deleteEvent.mutate(eventId);
 
     const hasSelectedEvent = eventId != undefined;
 
@@ -56,7 +60,7 @@ export default function ViewEvents() {
                                         </>
                                     </ProtectedRoute>
                                 <Divider/>
-                                <EventInfo eventId={eventId} />
+                                <EventInfoComponent eventId={eventId} />
                                 
                                 </Stack>
                                 <Card.Section>

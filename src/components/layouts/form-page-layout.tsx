@@ -4,11 +4,12 @@ import { Outlet } from "react-router-dom";
 interface FormPageLayoutProps {
     title: string
     children: React.ReactElement
+    width?: string | number
 }
 
-export default function FormPageLayout({ title, children }: FormPageLayoutProps) {
+export default function FormPageLayout({ title, children, width = 460 }: FormPageLayoutProps) {
     return (
-        <Container size={460}>
+        <Container size={width}>
             <Paper p={24} radius="lg" > 
                 <Stack>
                     <Title order={2} ta="center" >

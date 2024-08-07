@@ -1,4 +1,4 @@
-import { Button, Stack, TextInput, Select, Group} from '@mantine/core';
+import { Button, TextInput, Select, Fieldset} from '@mantine/core';
 import { RichTextEditor, Link } from '@mantine/tiptap';
 import { useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
@@ -61,20 +61,22 @@ export default function CreatePostForm({ onSuccess }: CreatePostFormProps) {
     ]
 
     return (
-        <Stack gap="xs">
-            <TextInput 
+        <Fieldset>
+            
+        <TextInput 
                 label="Tittel"  
                 value={title}
                 onChange={(event) => setTitle(event.currentTarget.value)}
             />
+
             <Select
                 label="Synlighet"
                 data={priviledges}
                 value={visibility}
                 onChange={(value) => value && setVisibility(value)}
             />
-            
-            <RichTextEditor editor={editor}>
+
+            <RichTextEditor editor={editor} mt="sm" mih="250">
                 <RichTextEditor.Toolbar>
                     <RichTextEditor.ControlsGroup>
                         <RichTextEditor.Bold />
@@ -107,12 +109,13 @@ export default function CreatePostForm({ onSuccess }: CreatePostFormProps) {
                 <RichTextEditor.Content />
             </RichTextEditor>
 
-            <Group justify="flex-end">
-                <Button px={100} onClick={onCreate}>
-                    Legg ut
-                </Button>
-            </Group>
+
             
-        </Stack> 
+            <Button fullWidth mt="md" px={100} onClick={onCreate}>
+                Legg ut
+            </Button>
+           
+            
+            </Fieldset>
     );
 }
