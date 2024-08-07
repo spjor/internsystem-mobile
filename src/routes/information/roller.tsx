@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { getPostById } from "src/features/posts/services/post-service";
 import Post from "src/types/post";
 import PageLayout from "src/components/layouts/info-page-layout";
+import PostEditor from "src/features/posts/components/post-editor";
 
 const RollerInfo = () => {
     const { id } = useParams<{ id: string }>();
@@ -28,12 +29,21 @@ const RollerInfo = () => {
     if (loading) return <div>Loading...</div>;
     if (error) return <div>{error}</div>;
 
+    const handleSave = () => {
+   
+    };
+
     return (
         <PageLayout title="Informasjon om roller">
-            <div>
-                <h3>{post?.title}</h3>
-                <p>{post?.text}</p>
-            </div>
+            {post && (
+                <PostEditor
+                    post={post}
+                    allowEdit={true}
+                    allowDelete={false}
+                    onSave={handleSave}
+                    onDelete={() => {}} 
+                />
+            )}
         </PageLayout>
     );
 };
