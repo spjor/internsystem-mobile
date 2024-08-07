@@ -23,23 +23,40 @@ export async function createEvent(payload: NewEvent): Promise<EventCreated> {
     return data;
 }   
 
-type EventResponse = {
+type RawEventShiftData = {
+    id: number,
+    roleId: number,
+    from: string,
+    to: string,
+    amount: number 
+    users: { name: string, phone: string }
+}
+
+function transformEventShift({ from, to, ...other }: RawEventShiftData) {
+    return {
+        from: new Date(from),
+        to: new Date(to),
+        ...other
+    }
+}
+
+type RawEventData = {
     id: number,
     name: string,
     description: string,
     type: string,
-    fromDate: string,
-    toDate: string
+    hidden?: number,
+    fromDate: string, 
+    toDate: string,
+    shifts?: RawEventShiftData[]
 }
 
-function transformEvent(data: EventResponse) {
+function transformEvent({ fromDate, toDate, shifts, ...other }: RawEventData) {
     return {
-        id: data.id,
-        name: data.name,
-        description: data.description,
-        type: data.type,
-        fromDate: new Date(data.fromDate),
-        toDate: new Date(data.toDate)
+        fromDate: new Date(fromDate),
+        toDate: new Date(toDate),
+        shifts: shifts ? shifts.map((shift) => transformEventShift(shift)) : [],
+        ...other
     }
 }
 
@@ -52,7 +69,13 @@ export async function getEvent(id: number): Promise<Event> {
 export async function getAllEvents(): Promise<Event[]> {
     const { data } = await api.get(ENDPOINT);
 
-    return data.map((event: EventResponse) => transformEvent(event));
+    return data.map((event: RawEventData) => transformEvent(event));
+}
+
+export async function updateEvent({ id, ...payload }: Event): Promise<Event> {
+    const { data } = await api.put(`${ENDPOINT}/${id}`, payload);
+
+    return transformEvent(data);
 }
 
 type EventSignUp = {

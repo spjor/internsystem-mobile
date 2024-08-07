@@ -1,8 +1,9 @@
 import { useForm } from "@mantine/form";
 import useCreateEvent from "../hooks/use-create-event"
-import { Button, Fieldset, NumberInput, Select, Textarea, TextInput } from "@mantine/core";
+import { Button, Fieldset, NumberInput, Textarea, TextInput } from "@mantine/core";
 import { DateTimePicker } from "@mantine/dates";
 import useAuth from "src/hooks/use-auth";
+import PriviledgeSelect from "src/features/priviledge/components/priviledge-select";
 
 interface CreateEventFormProps {
     onSuccess: (id: number) => void
@@ -39,19 +40,6 @@ export default function CreateEventForm({ onSuccess }: CreateEventFormProps) {
                 onSuccess: (created) => onSuccess(created.eventId)
         });
     }
-
-    const priviledges = [
-        {
-            label: 'Ordinær',
-            value: '1'
-        }, {
-            label: 'Ansvarsvakt',
-            value: '2'
-        }, {
-            label: 'Superbruker',
-            value: '3'
-        }
-    ]
 
     return(
         <form onSubmit={form.onSubmit(handleSubmit)}>
@@ -91,9 +79,8 @@ export default function CreateEventForm({ onSuccess }: CreateEventFormProps) {
                     key={form.key('toDate')}
                     {...form.getInputProps('toDate')}
                 />
-                <Select
+                <PriviledgeSelect
                     label="Synlighet"
-                    data={priviledges}
                     key={form.key('hidden')}
                     {...form.getInputProps('hidden')}
                 />

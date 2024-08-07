@@ -1,14 +1,18 @@
-import { Button, Center, Fieldset, Group, NumberInput, Select, Textarea, TextInput } from "@mantine/core";
-import { DateTimePicker, TimeInput } from "@mantine/dates";
+import { Button, Center, Fieldset, Group, NumberInput, Textarea, TextInput } from "@mantine/core";
+import { DateTimePicker } from "@mantine/dates";
 import { useForm } from "@mantine/form";
-import dayjs from "dayjs";
 import { useEffect } from "react";
 import IconDeleteButton from "src/components/buttons/IconDeleteButton";
 import useEvent from "src/features/events/hooks/use-event";
+import useUpdateEvent from "src/features/events/hooks/use-update-event";
+import PriviledgeSelect from "src/features/priviledge/components/priviledge-select";
+import RoleSelect from "src/features/roles/components/role-select";
+import Event from "src/types/event"
+import EventShift from "src/types/event-shift";
 
 interface EditEventFormProps {
     eventId: number,
-    onSuccess?: () => void
+    onSuccess: (event: Event) => void
 } 
 
 export default function EditEventForm({ eventId, onSuccess }: EditEventFormProps) {
@@ -21,11 +25,13 @@ export default function EditEventForm({ eventId, onSuccess }: EditEventFormProps
             type: '',
             fromDate: new Date(),
             toDate: new Date(),
-            shifts: [] as { role: string, from: Date, to: Date, amount: Date, id?: string  }[],
-        }
+            hidden: 1,
+            shifts: [] as EventShift[],
+        },
     });
-
+    
     const event = useEvent(eventId);
+    const updateEvent = useUpdateEvent();
 
     useEffect(() => {
         if(event.data) {
@@ -36,63 +42,33 @@ export default function EditEventForm({ eventId, onSuccess }: EditEventFormProps
                 type: event.data.type,
                 fromDate: event.data.fromDate,
                 toDate: event.data.toDate,
-                shifts: []
+                hidden: 1,
+                shifts: event.data.shifts
             }
             form.setInitialValues(data);
             form.setValues(data);
         }
     }, []);
-   
-
-    const handleSubmit = async (input: typeof form.values) => {
-        console.log(input)
-
-        onSuccess && onSuccess();
-    }
-
-    const roles = [
-        { value: "1", label: "idk (frontend test data)" },
-        { value: "2", label: "evi (mer test data)" }
-    ]
-
-    const priviledges = [
-        {
-            label: 'Ordinær',
-            value: '1'
-        }, {
-            label: 'Ansvarsvakt',
-            value: '2'
-        }, {
-            label: 'Superbruker',
-            value: '3'
-        }
-    ]
-
-    const insertShiftListItem = () => {
-        form.insertListItem("shifts", { 
-            from: dayjs(event.data?.fromDate).format("HH:mm"),
-            to: dayjs(event.data?.toDate).format("HH:mm"),
-            amount: 1
-        })
-    }
 
     const shiftsFields = form.getValues().shifts.map((item, index) => (
         <Group>
-            <Select
+            <RoleSelect
                 label="Rolle"
-                data={roles}
-                withScrollArea={false}
                 searchable
                 key={form.key(`shifts.${index}.role`)}
                 {...form.getInputProps(`shifts.${index}.role`)}
             />
-            <TimeInput                    
+            <DateTimePicker                   
                 label="Fra"
+                w={70}
+                valueFormat="HH:mm"
                 key={form.key(`shifts.${index}.from`)}
                 {...form.getInputProps(`shifts.${index}.from`)}
             />
-            <TimeInput                 
+            <DateTimePicker              
                 label="Til"
+                w={70}
+                valueFormat="HH:mm"
                 key={form.key(`shifts.${index}.to`)}
                 {...form.getInputProps(`shifts.${index}.to`)}
             />
@@ -106,6 +82,22 @@ export default function EditEventForm({ eventId, onSuccess }: EditEventFormProps
             <IconDeleteButton onClick={() => form.removeListItem("shifts", index)} mt="lg" />
         </Group>
     ));
+
+    const insertShiftListItem = () => {
+        form.insertListItem("shifts", { 
+            from: event.data?.fromDate,
+            to: event.data?.toDate,
+            amount: 1
+        })
+    }
+
+    const handleSubmit = async (input: typeof form.values) => {
+        console.log(input)
+
+        updateEvent.mutate(input, { 
+                onSuccess: (event) => onSuccess(event)
+        });
+    }
 
     return (
         <form onSubmit={form.onSubmit(handleSubmit)}>
@@ -122,11 +114,11 @@ export default function EditEventForm({ eventId, onSuccess }: EditEventFormProps
                     key={form.key('description')}
                     {...form.getInputProps('description')}
                 />
-                <NumberInput                        
-                    label="Type"
+                <TextInput                        
+                    label="Navn"
                     autoFocus
-                    key={form.key('type')}
-                    {...form.getInputProps('type')}
+                    key={form.key('name')}
+                    {...form.getInputProps('name')}
                 />
                 <DateTimePicker                       
                     label="Fra"
@@ -140,9 +132,8 @@ export default function EditEventForm({ eventId, onSuccess }: EditEventFormProps
                     key={form.key('toDate')}
                     {...form.getInputProps('toDate')}
                 />
-                <Select
+                <PriviledgeSelect
                     label="Synlighet"
-                    data={priviledges}
                     key={form.key('hidden')}
                     {...form.getInputProps('hidden')}
                 />
