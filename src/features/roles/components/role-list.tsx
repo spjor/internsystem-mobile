@@ -4,6 +4,7 @@ import useRoles from "../hooks/use-roles";
 import { Role } from "src/types/role";
 import RoleModal from '../modals/role-modal';
 import { deleteRole } from '../services/role-service';
+import IconDeleteButton from 'src/components/buttons/IconDeleteButton';
 
 export default function RolesList() {
     const { data, isLoading, isError, error, refetch } = useRoles();
@@ -38,7 +39,7 @@ export default function RolesList() {
         setModalOpened(true);
     };
 
-    const handleSave = (updatedRole: Role) => {
+    const handleSave = () => {
         refetch(); 
         setModalOpened(false);
     };
@@ -50,21 +51,12 @@ export default function RolesList() {
             <Table.Td>{role.extraPoints ?? 'N/A'}</Table.Td>
             <Table.Td>{role.shiftWeight}</Table.Td>
             <Table.Td>
-                <button 
-                    style={{
-                        border: 'none',
-                        background: 'none',
-                        color: 'red',
-                        cursor: 'pointer',
-                        fontSize: '1.2em'
-                    }}
+                <IconDeleteButton
                     onClick={(e) => {
                         e.stopPropagation(); 
                         handleDelete(role.roleId);
                     }}
-                >
-                    X
-                </button>
+               />
             </Table.Td>
         </Table.Tr>
     ));

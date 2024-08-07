@@ -4,14 +4,14 @@ import{Role}from 'src/types/role';
 const ENDPOINT = '/role';
 
 type NewRole = {
-    roleId: number,
-    navn: string,
-    arbeidskrav: number,
-    vekting: number
+    description: string,
+    shiftRequirement:number,
+    extraPoints?: number,
+    shiftWeight: number
 }
 
 type RoleCreated = {
-    RoleId: number
+    roleId: number
 }
 
 export async function createRole(payload: NewRole): Promise<RoleCreated> {
@@ -39,24 +39,24 @@ function transformRole(data: RoleResponse) {
 }
 
 export async function getRole(id: number): Promise<Role> {
-    const { data } = await api.get(ENDPOINT + "/" + id);
+    const { data } = await api.get('/role' + "/" + id);
 
     return transformRole(data);
 }
 
 export async function getAllRole(): Promise<Role[]> {
-    const { data } = await api.get('/api/role');
-    console.log("Data:" + data);
+    const { data } = await api.get('/role');
+    
     return data.map(transformRole);
 }
 
 export async function updateRole(id: number, payload: Partial<Role>): Promise<Role> {
-    const { data } = await api.put(`/api/role/${id}`, payload);
+    const { data } = await api.put(`/role/${id}`, payload);
     return transformRole(data);
 }
 
 export async function deleteRole(id: number): Promise<void> {
-    const deleteUrl = `/api/role/${id}`;
+    const deleteUrl = `/role/${id}`;
     await api.delete(deleteUrl);
 }
 

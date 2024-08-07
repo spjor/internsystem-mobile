@@ -15,6 +15,12 @@ const NewEvent = React.lazy(() => import('src/routes/events/new-event'));
 const ViewUsers = React.lazy(() => import('src/routes/users/view-users'));
 const NewUser = React.lazy(() => import('src/routes/users/new-user'));
 
+
+/**
+ * Shift routes
+ */
+
+const ViewShifts = React.lazy(() => import('src/routes/shifts/view-shift'));
 const NewShift = React.lazy(() => import('src/routes/shifts/new-shift'));
 
 /**
@@ -79,13 +85,13 @@ const routes = createRoutesFromElements(
             </Route>
 
             <Route path="/shifts">
+                <Route index element={<ViewShifts />} /> 
                 <Route path="new" element={
                     <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
                         <NewShift />
-                    </ProtectedRoute> 
+                    </ProtectedRoute>
                 } />
             </Route>
-
             <Route path="/roles">
                 <Route index element={<ViewRoles/>}/>
                 <Route path="new" element={

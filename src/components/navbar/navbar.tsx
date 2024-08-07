@@ -73,7 +73,13 @@ function Navbar() {
                     {label: "Legg til ny tøffing", route: "/users/new"}
                     
                 ] });
-        mainItemsProps.push({ label: "Vakt", route: "/shifts/new" });
+        mainItemsProps.push(
+            { 
+                label: "Vakter", route: "/shifts", children: [
+                    {label: "Legg til ny vakt", route: "/shifts/new"}
+                ] 
+            });
+        
     }
 
     if(getPriviledge() >= Priviledge.SuperUser) {

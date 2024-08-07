@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Modal, Button, TextInput, NumberInput, Grid, Group, Text } from '@mantine/core';
 import { updateRole } from '../services/role-service';
-import { Role, RoleModalProps } from 'src/types/role';
+import { RoleModalProps } from 'src/types/role';
 
 function RoleModal({ opened, onClose, role, onSave }: RoleModalProps) {
   const [description, setDescription] = useState(role.description);

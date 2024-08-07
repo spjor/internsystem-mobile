@@ -52,6 +52,9 @@ export default function UsersList() {
             <Table.Td>{user.email}</Table.Td>
             <Table.Td>{formatBirthday(user.ssn)}</Table.Td>
             <Table.Td>{getPriviledgeString(user.priveledge)}</Table.Td>
+            <Table.Td>
+                {user.roles.map(role => role.description).join(', ')}
+            </Table.Td>
         </Table.Tr>
     ))
 
@@ -60,11 +63,12 @@ export default function UsersList() {
             <Table striped highlightOnHover withTableBorder>
                 <Table.Thead>
                     <Table.Tr>
-                        <Table.Th>Navn</Table.Th>
+                        <Table.Th>Navn</Table.Th> 
                         <Table.Th>Telefon</Table.Th>
                         <Table.Th>E-post</Table.Th>
                         <Table.Th>Bursdag</Table.Th>
-                        <Table.Th>TIlgangsnivå</Table.Th>
+                        <Table.Th>Tilgangsnivå</Table.Th>
+                        <Table.Th>Roller</Table.Th>
                     </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>{rows}</Table.Tbody>

@@ -1,58 +1,89 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Modal, Button, TextInput, Select, NumberInput, Group, Text, Table, Loader, Center } from '@mantine/core';
-import { updateUserEmail, updateUserBirthday, updateUserPhone, deleteUser, getUserEventAttendances } from '../services/user-service'; 
-import { EventAttendance} from 'src/types/eventAttendance';
+import { updateUserEmail, updateUserBirthday, updateUserPhone, deleteUser, getUserEventAttendances, updateUserRole } from '../services/user-service';
+import { EventAttendance } from 'src/types/eventAttendance';
 import { UserModalProps } from 'src/types/userModalProps';
 import { toDateString, toTimeIntervalString } from 'src/util/date-format';
-import Event from 'src/types/event';
+import { getRole, getAllRole } from 'src/features/roles/services/role-service';
 
 function UserModal({ opened, onClose, user, onSave }: UserModalProps) {
   const [name, setName] = useState<string>(user.name);
   const [phone, setPhone] = useState<string>(user.phone);
   const [email, setEmail] = useState<string>(user.email);
-  const [birthday, setBirthday] = useState<string>(user.ssn); 
+  const [birthday, setBirthday] = useState<string>(user.ssn);
   const [privilege, setPrivilege] = useState<string>(user.priveledge.toString());
   const [points, setPoints] = useState<number>(user.points || 0);
   const [eventAttendances, setEventAttendances] = useState<EventAttendance[]>([]);
   const [loadingEvents, setLoadingEvents] = useState(true);
+  const [role, setRole] = useState<number>(user.roles.length > 0 ? user.roles[0].roleId : 0);
+  const [availableRoles, setAvailableRoles] = useState<{ value: string, label: string }[]>([]);
 
   useEffect(() => {
     setName(user.name);
     setPhone(user.phone);
     setEmail(user.email);
-    setBirthday(user.ssn); 
+    setBirthday(user.ssn);
     setPrivilege(user.priveledge.toString());
     setPoints(user.points || 0);
+    setRole(user.roles.length > 0 ? user.roles[0].roleId : 0);
 
     if (opened) {
-      setEventAttendances([]); 
+      setEventAttendances([]);
       setLoadingEvents(true);
-      fetchEventAttendances();
+      fetchEventAttendancesAndRoles();
+      fetchAvailableRoles();
     }
   }, [user, opened]);
 
-  const fetchEventAttendances = async () => {
+  const fetchEventAttendancesAndRoles = async () => {
     try {
-      const data = await getUserEventAttendances(user.phone);
-      const formattedData = data.map((event: EventAttendance) => ({
-        ...event,
-        date: toDateString(new Date(event.fromDate)),
-        timeInterval: toTimeIntervalString(new Date(event.fromDate), new Date(event.toDate))
+      const attendancesData = await getUserEventAttendances(user.phone);
+      const formattedData = await Promise.all(attendancesData.map(async (attendance: EventAttendance) => {
+        const roleName = await fetchRoleName(attendance.roleId);
+        return {
+          ...attendance,
+          date: toDateString(new Date(attendance.fromDate)),
+          timeInterval: toTimeIntervalString(new Date(attendance.fromDate), new Date(attendance.toDate)),
+          roleName: roleName || 'N/A'
+        };
       }));
+
       setEventAttendances(formattedData);
     } catch (error) {
-      console.error('Error fetching event attendances:', error);
+      console.error('Error fetching event attendances and roles:', error);
     } finally {
       setLoadingEvents(false);
     }
   };
-  
+
+  const fetchRoleName = async (roleId: number): Promise<string> => {
+    try {
+      const role = await getRole(roleId)
+      return role.description;
+    } catch (error) {
+      console.error('Error fetching role:', error);
+      return 'N/A';
+    }
+  };
+
+  const fetchAvailableRoles = async () => {
+    try {
+      const roles = await getAllRole();
+      setAvailableRoles(roles.map(role => ({ value: role.roleId.toString(), label: role.description })));
+    } catch (error) {
+      console.error('Error fetching available roles:', error);
+    }
+  };
 
   const handleSave = async () => {
     try {
       if (phone !== user.phone) await updateUserPhone(user.phone, phone);
       if (email !== user.email) await updateUserEmail(user.phone, email);
       if (birthday !== user.ssn) await updateUserBirthday(user.phone, birthday);
+      if (role !== user.roles[0]?.roleId){
+       console.log("Selected role ID: ", role);
+        await updateUserRole(user.phone, role);
+      }
       onSave();
     } catch (error) {
       console.error('Error updating user:', error);
@@ -98,36 +129,45 @@ function UserModal({ opened, onClose, user, onSave }: UserModalProps) {
         <Text>Points</Text>
         <NumberInput value={points} onChange={(value) => setPoints(value as number)} min={0} />
       </div>
-      
+      <div>
+        <Text>Roles</Text>
+        <Select
+          value={role.toString()}
+          onChange={(value) => setRole(parseInt(value as string, 10))}
+          data={availableRoles}
+          searchable
+          nothingFoundMessage="No options"
+          clearable
+          placeholder="Select role"
+        />
+      </div>
       <div style={{ marginTop: '20px' }}>
-  <Text>Event Attendances</Text>
-  {loadingEvents ? (
-    <Center><Loader /></Center>
-  ) : (
-    <Table striped highlightOnHover>
-      <Table.Thead>
-        <Table.Tr>
-          <Table.Th>Event</Table.Th>
-          <Table.Th>Date</Table.Th>
-          <Table.Th>Time</Table.Th>
-          <Table.Th>Role</Table.Th>
-        </Table.Tr>
-      </Table.Thead>
-      <Table.Tbody>
-        {eventAttendances.map((attendance, index) => (
-          <Table.Tr key={index}>
-            <Table.Td>{attendance.name || 'N/A'}</Table.Td>
-            <Table.Td>{attendance.date || 'N/A'}</Table.Td>
-            <Table.Td>{attendance.timeInterval || 'N/A'}</Table.Td>
-            <Table.Td>{attendance.roleName || 'N/A'}</Table.Td>
-          </Table.Tr>
-        ))}
-      </Table.Tbody>
-    </Table>
-  )}
-</div>
-
-
+        <Text>Event Attendances</Text>
+        {loadingEvents ? (
+          <Center><Loader /></Center>
+        ) : (
+          <Table striped highlightOnHover>
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th>Event</Table.Th>
+                <Table.Th>Date</Table.Th>
+                <Table.Th>Time</Table.Th>
+                <Table.Th>Role</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {eventAttendances.map((attendance, index) => (
+                <Table.Tr key={index}>
+                  <Table.Td>{attendance.name || 'N/A'}</Table.Td>
+                  <Table.Td>{attendance.date || 'N/A'}</Table.Td>
+                  <Table.Td>{attendance.timeInterval || 'N/A'}</Table.Td>
+                  <Table.Td>{attendance.roleName || 'N/A'}</Table.Td> 
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        )}
+      </div>
 
       <Group align="right" mt="md">
         <Button color="red" onClick={handleDelete}>Delete User</Button>

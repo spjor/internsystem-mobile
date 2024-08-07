@@ -145,3 +145,7 @@ export async function getUserEventAttendances(phone: string) {
         throw error;
     }
 }
+
+export async function updateUserRole(phone: string, roleId: number): Promise<void> {
+    await api.post(`/user/${phone}/assign-role`, { roleId });
+}

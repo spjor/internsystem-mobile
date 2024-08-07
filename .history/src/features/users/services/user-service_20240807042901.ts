@@ -1,0 +1,151 @@
+import api from "src/lib/api-client";
+import User from "src/types/user";
+import { toDateString, toTimeIntervalString } from "src/util/date-format";
+
+const ENDPOINT = '/user';
+
+type CreateUserInput = {
+    phone: string,
+    name: string,
+    password: string
+    email: string,
+    ssn: string,
+    roles: number[]
+    priveledge: number
+}
+
+type UserCreated = {
+    phone: string
+}
+
+export async function createUser(payload: CreateUserInput): Promise<UserCreated>  {
+    const { data } = await api.post(ENDPOINT, payload);
+
+    return data;
+}
+
+type UserResponse = {
+    phone: string,
+    name: string,
+    password: string
+    email: string,
+    ssn: string,
+    roles?: { 
+        roleId: number, 
+        description: string,
+        shiftRequirement:number,
+        extraPoints:number,
+        shiftWeight:number
+    }[],
+    priveledge: number,
+    lastLogin: string
+}
+
+function transformUser(data: UserResponse): User {
+    return {
+        phone: data.phone,
+        name: data.name,
+        email: data.email,
+        ssn: data.ssn,
+        roles: data.roles ? data.roles.map((role) => ({
+            roleId: role.roleId, 
+            description: role.description,
+            shiftRequirement: role.shiftRequirement,  
+            extraPoints: role.extraPoints,            
+            shiftWeight: role.shiftWeight
+        })) : [], 
+        priveledge: data.priveledge,
+        lastLogin: new Date(data.lastLogin)
+    };
+}
+
+export async function getAllUsers(): Promise<User[]> {
+    const { data } = await api.get(ENDPOINT);
+
+    return data.map((user: UserResponse) => transformUser(user));
+}
+
+// Vlad
+export async function getCurrentUser(phone: string): Promise<User> {
+    const { data } = await api.get(`${ENDPOINT}/${phone}`);
+    return transformUser(data);
+}
+
+
+export async function updateUserPassword(phone: string, newPassword: string): Promise<void> {
+    try {
+        await api.put(`${ENDPOINT}/${phone}/update-password`, { password:newPassword }); 
+    } catch (error) {
+        console.error('Error updating password:', error);
+        throw error;
+    }
+}
+
+
+export async function verifyPassword(phone: string, providedPassword: string): Promise<boolean> {
+    try {
+        const { data } = await api.post(`${ENDPOINT}/${phone}/verify-password`, { password:providedPassword });
+        console.log(data);
+        return data.verified;
+    } catch (error) {
+        console.error('Error verifying password:', error);
+        throw error;
+    }
+}
+
+export async function updateUserEmail(phone: string, email: string): Promise<void> {
+    try {
+        await api.put(`${ENDPOINT}/${phone}/update-email`, { email:email });
+    } catch (error) {
+        console.error('Error updating email:', error);
+        throw error;
+    }
+}
+
+
+export async function updateUserPhone(phone: string, newPhone: string): Promise<void> {
+    try {
+        await api.put(`${ENDPOINT}/${phone}/update-phone`, { phone: newPhone });
+    } catch (error) {
+        console.error('Error updating phone:', error);
+        throw error;
+    }
+}
+
+export async function updateUserBirthday(phone: string, newBirthday: string): Promise<void> {
+    try {
+        await api.put(`${ENDPOINT}/${phone}/update-birthday`, { ssn: newBirthday });
+    } catch (error) {
+        console.error('Error updating birthday:', error);
+        throw error;
+    }
+}
+
+export async function deleteUser(phone: string): Promise<void> {
+    try {
+        await api.delete(`${ENDPOINT}/${phone}`);
+    } catch (error) {
+        console.error('Error deleting user:', error);
+        throw error;
+    }
+} 
+
+export async function getUserEventAttendances(phone: string) {
+    try {
+        
+        const { data } = await api.get(`/eventattendance/user/${phone}`);
+        
+        return data.map((event: { fromDate: string; toDate: string; name: string }) => ({
+            ...event,
+            date: toDateString(new Date(event.fromDate)),
+            timeInterval: toTimeIntervalString(new Date(event.fromDate), new Date(event.toDate))
+        }));
+    } catch (error) {
+        console.error('Error fetching event attendances:', error);
+        throw error;
+    }
+}
+
+export async function updateUserRole(phone: string, role: number): Promise<void> {
+    await api.put(`/user/${phone}/assign-role`, { role });
+}

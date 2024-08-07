@@ -1,8 +1,13 @@
 type Shift = {
-    user_phone: string,
-    event: string,
-    role: string,
-    shiftId: number
+    id:number,
+    eventId:number,
+    eventName:string,
+    role:number,
+    roleName:string,
+    userPhone:string | null,
+    userName: string | null,
+    fromDate:Date,
+    toDate:Date
 }
 
 export default Shift;

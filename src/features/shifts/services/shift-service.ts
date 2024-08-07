@@ -1,55 +1,64 @@
 import api from 'src/lib/api-client';
-import Shift from 'src/types/shift'
-import Event from 'src/types/event'
+import Shift from 'src/types/shift';
 
-const ENDPOINT = '/shift';
+const ENDPOINT = '/eventattendance';
 
 type NewShift = {
-    amount: string,
-    event: string,
+    eventId: number,
+    role: number,
     fromDate: Date,
-    role: string,
-    shiftId: number,
     toDate: Date,
-    user_phone: string
+    amount: number
 }
 
-type ShiftCreated = {
-    shiftId: number
-}
-
-export async function createShift(payload: NewShift): Promise<ShiftCreated> {
-    const { data } = await api.post(ENDPOINT, payload);
-
+export async function createShift(payload: NewShift): Promise<void> {
+    const { data } = await api.post(`${ENDPOINT}/create`, payload);
     return data;
 }
 
 type ShiftResponse = {
-    user_phone: string,
-    event: string,
-    role: string,
-    shiftId: number
+    id: number,
+    eventId: number,
+    eventName: string,
+    role: number,
+    roleName: string,
+    userPhone: string | null,
+    userName: string | null,
+    fromDate: string,
+    toDate: string
 }
 
-function transformShift(data: ShiftResponse) {
+function transformShift(data: ShiftResponse): Shift {
     return {
-        user_phone: data.user_phone,
-        event: data.event,
+        id: data.id,
+        eventId: data.eventId,
+        eventName: data.eventName,
         role: data.role,
-        shiftId: data.shiftId
-    }
+        roleName: data.roleName,
+        userPhone: data.userPhone,
+        userName: data.userName,
+        fromDate: new Date(data.fromDate),
+        toDate: new Date(data.toDate)
+    };
 }
 
 export async function getShift(id: number): Promise<Shift> {
-    const { data } = await api.get(ENDPOINT + "/" + id);
-
+    const { data } = await api.get(`${ENDPOINT}/${id}`);
     return transformShift(data);
 }
 
-export async function getAllShift(): Promise<Shift[]> {
+export async function getAllShifts(): Promise<Shift[]> {
     const { data } = await api.get(ENDPOINT);
-
     return data.map((shift: ShiftResponse) => transformShift(shift));
+}
+
+export async function deleteShift(id: number): Promise<void> {
+    await api.delete(`${ENDPOINT}/delete/${id}`);
+}
+
+export async function updateShift(id: number, payload: Partial<Shift>): Promise<Shift> {
+    const { data } = await api.put(`${ENDPOINT}/update/${id}`, payload);
+    return transformShift(data);
 }
 
 type ShiftSignUp = {

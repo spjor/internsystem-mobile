@@ -5,6 +5,7 @@ export interface EventAttendance {
     name: string;
     fromDate: string;
     toDate: string;
-    roleName: string;
+    roleId: number;
+    roleName?: string;
   }
   

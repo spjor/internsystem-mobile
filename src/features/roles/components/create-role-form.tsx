@@ -1,10 +1,9 @@
 import { useForm } from "@mantine/form";
-import useCreateRole from "../hooks/use-create-role"
+import useCreateRole from "../hooks/use-create-role";
 import { Button, Fieldset, TextInput } from "@mantine/core";
 
-
 interface CreateRoleFormProps {
-    onSuccess: (id: number) => void
+    onSuccess: (id: number) => void;
 }
 
 export default function CreateRoleForm({ onSuccess }: CreateRoleFormProps) {
@@ -12,56 +11,52 @@ export default function CreateRoleForm({ onSuccess }: CreateRoleFormProps) {
     const form = useForm({
         mode: 'uncontrolled',
         initialValues: {
-            roleId: '',
-            navn: '',
-            arbeidskrav: '',
-            vekting: '',
+            description: '',
+            shiftRequirement: '',
+            extraPoints: '',
+            shiftWeight: '',
         }
     });
 
-    //const { getUserId } = useAuth();
-
     const handleSubmit = async (input: typeof form.values) => {
-        console.log(input)
+        console.log(input);
 
         createRole.mutate({
-                roleId: parseInt(input.roleId),
-                navn: String(input.navn),
-                arbeidskrav: parseInt(input.arbeidskrav),
-                vekting: parseInt(input.vekting)
+                description: String(input.description),
+                shiftRequirement: parseInt(input.shiftRequirement),
+                extraPoints: input.extraPoints ? parseInt(input.extraPoints) : 0,
+                shiftWeight: parseInt(input.shiftWeight)
             },
             {
-                onSuccess: (created) => onSuccess(created.RoleId)
+                onSuccess: (created) => onSuccess(created.roleId)
             });
-    }
+    };
 
-
-
-    return(
+    return (
         <form onSubmit={form.onSubmit(handleSubmit)}>
             <Fieldset variant="filled">
                 <TextInput
-                    label="Velg navn til rolle"
+                    label="Beskrivelse"
                     required
-                    key={form.key('navn')}
-                    {...form.getInputProps('navn')}
+                    key={form.key('description')}
+                    {...form.getInputProps('description')}
                 />
                 <TextInput
-                    label="Sett et ikon"
-                    key={form.key('ikon')}
-                    {...form.getInputProps('ikon')}
-                />
-                <TextInput
-                    label="Arbeidskrav"
-                    key={form.key('arbeidskrav')}
-                    {...form.getInputProps('arbeidskrav')}
-                />
-                <TextInput
-                    label="Vekting"
+                    label="Skiftkrav"
                     required
-                    autoFocus
-                    key={form.key('vekting')}
-                    {...form.getInputProps('vekting')}
+                    key={form.key('shiftRequirement')}
+                    {...form.getInputProps('shiftRequirement')}
+                />
+                <TextInput
+                    label="Ekstrapoeng"
+                    key={form.key('extraPoints')}
+                    {...form.getInputProps('extraPoints')}
+                />
+                <TextInput
+                    label="Skiftvekt"
+                    required
+                    key={form.key('shiftWeight')}
+                    {...form.getInputProps('shiftWeight')}
                 />
             </Fieldset>
 
@@ -69,5 +64,5 @@ export default function CreateRoleForm({ onSuccess }: CreateRoleFormProps) {
                 Legg til
             </Button>
         </form>
-    )
+    );
 }
