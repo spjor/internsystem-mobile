@@ -125,7 +125,7 @@ export default function PostEditor({ post, allowEdit, allowDelete, onSave, onDel
             <Card.Section>
                 <RichTextEditor editor={editor} >
                     {editable ? <PostEditorToolbar /> : <></>}
-                    <RichTextEditor.Content />
+                    <RichTextEditor.Content mih="70"/>
                 </RichTextEditor>
             </Card.Section>
         </Card>

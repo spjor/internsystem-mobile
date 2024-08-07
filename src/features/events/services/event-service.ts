@@ -78,6 +78,10 @@ export async function updateEvent({ id, ...payload }: Event): Promise<Event> {
     return transformEvent(data);
 }
 
+export async function deleteEvent(id: number): Promise<void> {
+    await api.delete(`${ENDPOINT}/${id}`);
+}
+
 type EventSignUp = {
     userPhone: string,
     eventId: number

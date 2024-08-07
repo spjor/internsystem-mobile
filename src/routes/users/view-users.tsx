@@ -12,15 +12,16 @@ export default function ViewUsers() {
 
     return (
         <DefaultPageLayout title={"Frivillige"} width="70%">
+            <ProtectedRoute allowed={Priviledge.SuperUser}>
+                <Group>
+                    <Button onClick={handleCreateClick}>Legg til ny tøffing</Button> 
+                </Group>
+            </ProtectedRoute>
             <ScrollArea type="auto" offsetScrollbars>
                 <UsersList />
             </ScrollArea>
 
-            <ProtectedRoute allowed={Priviledge.SuperUser}>
-                <Group justify="flex-end">
-                    <Button onClick={handleCreateClick}>Legg til ny tøffing</Button> 
-                </Group>
-            </ProtectedRoute>
+            
         </DefaultPageLayout>
     );
 }

@@ -1,7 +1,7 @@
 import { Button, Stack, Text, Title } from "@mantine/core";
 import useEvent from "../hooks/use-event";
 import { toTimeIntervalString } from "src/util/date-format";
-import useEventSignUp from "../hooks/use-event-signup";
+import useEventSignUp from "../hooks/use-signup-event";
 import useAuth from "src/hooks/use-auth";
 
 interface EventSignUpFormProps {
