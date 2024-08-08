@@ -17,7 +17,7 @@ export default function RequestPasswordReset() {
     const handleSubmit = async (data: typeof form.values) => {
         try {
             await requestPasswordReset(data.email);
-            setMessage('Password reset link sent to your email');
+            setMessage('Password reset link sent to your email, please check SPAM');
         } catch (error) {
             setMessage('Failed to send password reset link');
         }

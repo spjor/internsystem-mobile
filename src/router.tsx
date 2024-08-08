@@ -113,7 +113,7 @@ const routes = createRoutesFromElements(
                 } />
             </Route>
 
-            <Route path="/information">
+            <Route path="/information" >
                
                 <Route index element={<Information />}/>
                 <Route path="introduksjon" element={<Retningslinjer />} />

@@ -1,0 +1,107 @@
+import { useState } from 'react';
+import { Center, Loader, Table } from "@mantine/core";
+import useUsers from "../hooks/use-users";
+import Priviledge from "src/types/priviledge";
+import { formatBirthday } from "src/util/date-format";
+import UserModal from '../modals/user-modal';
+import User from 'src/types/user';
+
+export default function UsersList() {
+    const { data, isLoading, isError, error, refetch } = useUsers();
+    const [selectedUser, setSelectedUser] = useState<User | null>(null);
+    const [modalOpened, setModalOpened] = useState(false);
+    const [sortConfig, setSortConfig] = useState<{ key: keyof User, direction: 'ascending' | 'descending' }>({ key: 'name', direction: 'ascending' });
+
+    if (isLoading) {
+        return <Center w="100%" h="100%"><Loader /></Center>;
+    }
+
+    if (isError) {
+        return <p>Unexpected error: {error.message}</p>
+    }
+
+    if (!data || data.length === 0) {
+        return <p>Ingen her om sommeren</p>;
+    }
+
+    const getPriviledgeString = (priviledge: Priviledge) => {
+        switch (priviledge) {
+            case Priviledge.SuperUser:
+                return 'Superbruker';
+            case Priviledge.ShiftLeader:
+                return 'Ansvarsvakt';
+            case Priviledge.Ordinary:
+                return 'Ordinær';
+        }
+    }
+
+    const openModal = (user: User) => {
+        setSelectedUser(user);
+        setModalOpened(true);
+    };
+
+    const handleSave = () => {
+        refetch();
+        setModalOpened(false);
+    };
+
+    const requestSort = (key: keyof User) => {
+        let direction: 'ascending' | 'descending' = 'ascending';
+        if (sortConfig.key === key && sortConfig.direction === 'ascending') {
+            direction = 'descending';
+        }
+        setSortConfig({ key, direction });
+    };
+
+    const sortedData = [...data].sort((a, b) => {
+        if (a[sortConfig.key] === undefined) return 1;
+        if (b[sortConfig.key] === undefined) return -1;
+        if (a[sortConfig.key] < b[sortConfig.key]) {
+            return sortConfig.direction === 'ascending' ? -1 : 1;
+        }
+        if (a[sortConfig.key] > b[sortConfig.key]) {
+            return sortConfig.direction === 'ascending' ? 1 : -1;
+        }
+        return 0;
+    });
+
+    const rows = sortedData.map((user) => (
+        <Table.Tr key={user.phone} onClick={() => openModal(user)} style={{ cursor: 'pointer' }}>
+            <Table.Td>{user.name}</Table.Td>
+            <Table.Td>{user.phone}</Table.Td>
+            <Table.Td>{user.email}</Table.Td>
+            <Table.Td>{formatBirthday(user.ssn)}</Table.Td>
+            <Table.Td>{getPriviledgeString(user.priveledge)}</Table.Td>
+            <Table.Td>
+                {user.roles.map(role => role.description).join(', ')}
+            </Table.Td>
+        </Table.Tr>
+    ));
+
+    return (
+        <>
+            <Table striped highlightOnHover withTableBorder>
+                <Table.Thead>
+                    <Table.Tr>
+                        <Table.Th onClick={() => requestSort('name')}>Navn</Table.Th>
+                        <Table.Th onClick={() => requestSort('phone')}>Telefon</Table.Th>
+                        <Table.Th onClick={() => requestSort('email')}>E-post</Table.Th>
+                        <Table.Th onClick={() => requestSort('ssn')}>Bursdag</Table.Th>
+                        <Table.Th onClick={() => requestSort('priveledge')}>Tilgangsnivå</Table.Th>
+                        <Table.Th onClick={() => requestSort('roles')}>Roller</Table.Th>
+                    </Table.Tr>
+                </Table.Thead>
+                <Table.Tbody>{rows}</Table.Tbody>
+            </Table>
+
+            {selectedUser && (
+                <UserModal
+                    opened={modalOpened}
+                    onClose={() => setModalOpened(false)}
+                    user={selectedUser}
+                    onSave={handleSave}
+                />
+            )}
+        </>
+    )
+}

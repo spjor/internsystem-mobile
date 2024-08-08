@@ -1,13 +1,15 @@
 import api from "src/lib/api-client";
 import Post from "src/types/post";
+import { PostCategory } from "src/types/postCategory";
 
 const ENDPOINT = '/post';
 
 type CreatePostInput = {
     title: string,
     text: string,
-    visibility: number
-    posterPhone: string
+    visibility: number,
+    posterPhone: string,
+    category:PostCategory
 }
 
 type PostCreated = {
@@ -25,7 +27,8 @@ type PostResponse = {
     text: string,
     title: string,
     date: string,
-    visibility: number
+    visibility: number,
+    category: PostCategory,
     poster: {
         phone: string,
         name: string
@@ -57,4 +60,9 @@ export async function updatePost({ id, ...payload }: Post): Promise<Post> {
 
 export async function deletePost(id: number): Promise<void> {
     await api.delete(`${ENDPOINT}/${id}`);
+}
+export async function getPostsByCategory(category: PostCategory): Promise<Post[]> {
+    const { data } = await api.get(`${ENDPOINT}/category/${category}`);
+    
+    return data.map((post: PostResponse) => transformPost(post));
 }

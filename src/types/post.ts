@@ -1,9 +1,12 @@
+import { PostCategory } from "./postCategory";
+
 type Post = {
     id: number,
     title: string,
     text: string,
     date: Date,
-    visibility: number
+    visibility: number,
+    category: PostCategory,
     poster: {
         phone: string,
         name: string,

@@ -1,0 +1,49 @@
+import { Paper, Title, Text, Divider } from "@mantine/core";
+import React from "react";
+import { Link, Outlet } from "react-router-dom";
+
+interface PageLayoutProps {
+    title: string;
+}
+
+export default function PageLayout({ title }: PageLayoutProps) {
+    return (
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '20px' }}>
+            <div style={{ width: '100%', maxWidth: '1200px' }}>
+                <div style={{ marginBottom: '20px', textAlign: 'center' }}>
+                    <Title order={2}>{title}</Title>
+                    <Divider my="xs" mx="auto" style={{ width: '40%' }} />
+                </div>
+                <div style={{ display: 'flex', gap: '20px' }}>
+                    <div style={{ flex: 3 }}>
+                        <Paper style={{ padding: '20px', borderRadius: '8px', boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)' }}>
+                            <Outlet />
+                        </Paper>
+                    </div>
+                    <div style={{ flex: 1, padding: '20px', borderRadius: '8px', border: '1px solid #ddd', backgroundColor: '#fff', boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)' }}>
+                        <Text size="xl" style={{ marginBottom: '12px', fontWeight: 'bold' }}>INTERN HÅNDBOK</Text>
+                        <div>
+                            <Text style={{ marginBottom: '8px' }}>Generelt</Text>
+                            <hr style={{ borderTop: '1px solid #ddd', margin: '8px 0' }} />
+                            <ul style={{ listStyleType: 'none', padding: 0 }}>
+                                <li><Link to="introduksjon">Introduksjon/Retningslinjer</Link></li>
+                                <li><Link to="generell-info">Generell informasjon</Link></li>
+                                <li><Link to="roller">Roller</Link></li>
+                                <li><Link to="faq">FAQ</Link></li>
+                            </ul>
+                        </div>
+                        <div style={{ marginTop: '20px' }}>
+                            <Text style={{ marginBottom: '8px' }}>Styret</Text>
+                            <hr style={{ borderTop: '1px solid #ddd', margin: '8px 0' }} />
+                            <ul style={{ listStyleType: 'none', padding: 0 }}>
+                                <li><Link to="styre-møter">Styremøter</Link></li>
+                                <li><Link to="økonomi">Økonomi</Link></li>
+                                <li><Link to="osv">Osv..</Link></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}

@@ -6,11 +6,11 @@ import { formatBirthday } from "src/util/date-format";
 import UserModal from '../modals/user-modal';
 import User from 'src/types/user';
 
-
 export default function UsersList() {
     const { data, isLoading, isError, error, refetch } = useUsers();
     const [selectedUser, setSelectedUser] = useState<User | null>(null);
     const [modalOpened, setModalOpened] = useState(false);
+    const [sortConfig, setSortConfig] = useState<{ key: keyof User, direction: 'ascending' | 'descending' }>({ key: 'name', direction: 'ascending' });
 
     if (isLoading) {
         return <Center w="100%" h="100%"><Loader /></Center>;
@@ -23,10 +23,10 @@ export default function UsersList() {
     if (!data || data.length === 0) {
         return <p>Ingen her om sommeren</p>;
     }
-   
+
     const getPriviledgeString = (priviledge: Priviledge) => {
-        switch(priviledge) {
-            case Priviledge.SuperUser: 
+        switch (priviledge) {
+            case Priviledge.SuperUser:
                 return 'Superbruker';
             case Priviledge.ShiftLeader:
                 return 'Ansvarsvakt';
@@ -45,7 +45,43 @@ export default function UsersList() {
         setModalOpened(false);
     };
 
-    const rows = data.map((user) => (
+    const requestSort = (key: keyof User) => {
+        let direction: 'ascending' | 'descending' = 'ascending';
+        if (sortConfig.key === key && sortConfig.direction === 'ascending') {
+            direction = 'descending';
+        }
+        setSortConfig({ key, direction });
+    };
+
+    const getSortableValue = (user: User, key: keyof User) => {
+        const value = user[key];
+        if (value === undefined || value === null) {
+            return '';
+        }
+        return value;
+    };
+
+    const sortedData = [...data].sort((a, b) => {
+        const aValue = getSortableValue(a, sortConfig.key);
+        const bValue = getSortableValue(b, sortConfig.key);
+
+        if (aValue < bValue) {
+            return sortConfig.direction === 'ascending' ? -1 : 1;
+        }
+        if (aValue > bValue) {
+            return sortConfig.direction === 'ascending' ? 1 : -1;
+        }
+        return 0;
+    });
+
+    const getSortIndicator = (key: keyof User) => {
+        if (sortConfig.key === key) {
+            return sortConfig.direction === 'ascending' ? ' ↑' : ' ↓';
+        }
+        return '';
+    };
+
+    const rows = sortedData.map((user) => (
         <Table.Tr key={user.phone} onClick={() => openModal(user)} style={{ cursor: 'pointer' }}>
             <Table.Td>{user.name}</Table.Td>
             <Table.Td>{user.phone}</Table.Td>
@@ -56,19 +92,19 @@ export default function UsersList() {
                 {user.roles.map(role => role.description).join(', ')}
             </Table.Td>
         </Table.Tr>
-    ))
+    ));
 
     return (
         <>
             <Table striped highlightOnHover withTableBorder>
                 <Table.Thead>
                     <Table.Tr>
-                        <Table.Th>Navn</Table.Th> 
-                        <Table.Th>Telefon</Table.Th>
-                        <Table.Th>E-post</Table.Th>
-                        <Table.Th>Bursdag</Table.Th>
-                        <Table.Th>Tilgangsnivå</Table.Th>
-                        <Table.Th>Roller</Table.Th>
+                        <Table.Th onClick={() => requestSort('name')}>Navn {getSortIndicator('name')}</Table.Th>
+                        <Table.Th onClick={() => requestSort('phone')}>Telefon {getSortIndicator('phone')}</Table.Th>
+                        <Table.Th onClick={() => requestSort('email')}>E-post {getSortIndicator('email')}</Table.Th>
+                        <Table.Th onClick={() => requestSort('ssn')}>Bursdag {getSortIndicator('ssn')}</Table.Th>
+                        <Table.Th onClick={() => requestSort('priveledge')}>Tilgangsnivå {getSortIndicator('priveledge')}</Table.Th>
+                        <Table.Th onClick={() => requestSort('roles')}>Roller {getSortIndicator('roles')}</Table.Th>
                     </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>{rows}</Table.Tbody>

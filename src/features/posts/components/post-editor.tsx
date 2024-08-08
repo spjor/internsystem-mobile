@@ -1,4 +1,4 @@
-import { Button, Card, Group, Text, Title } from '@mantine/core';
+import { Button, Card, Group, Text, Title, Select } from '@mantine/core';
 import { RichTextEditor, Link } from '@mantine/tiptap';
 import { useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
@@ -8,6 +8,7 @@ import Post from 'src/types/post';
 import useDeletePost from '../hooks/use-delete-post';
 import useUpdatePost from '../hooks/use-update-post';
 import IconDeleteButton from 'src/components/buttons/IconDeleteButton';
+import { PostCategory } from 'src/types/postCategory';
 
 function PostEditorToolbar() {
     return (
@@ -50,6 +51,20 @@ interface PostEditorProps {
     onDelete?: () => void
 }
 
+const categories = [
+        { label: 'General Info', value: PostCategory.GeneralInfo.toString() },
+        { label: "Info" , value: PostCategory.Info.toString()},
+        { label: 'FAQ', value: PostCategory.FAQ.toString() },
+        { label: 'Introduction', value: PostCategory.Introduction.toString() },
+        { label: 'Economy', value: PostCategory.Economy.toString() },
+        { label: 'Roles', value: PostCategory.Roles.toString() },
+        { label: 'Meetings', value: PostCategory.Meetings.toString() },
+        { label: 'Kaffee', value: PostCategory.Kaffee.toString() },
+        { label: 'Avakt', value: PostCategory.Avakt.toString() },
+        { label: 'Bar', value: PostCategory.Bar.toString() },
+        // blablabla
+];
+
 export default function PostEditor({ post, allowEdit, allowDelete, onSave, onDelete }: PostEditorProps) {
     const updatePost = useUpdatePost();
     const deletePost = useDeletePost();
@@ -60,6 +75,7 @@ export default function PostEditor({ post, allowEdit, allowDelete, onSave, onDel
     });
 
     const [editable, setEditable] = useState(post ? false : true);
+    const [category, setCategory] = useState<PostCategory>(post.category); 
 
     const showEdit = !editable && allowEdit;
     const showSave = editable;
@@ -77,7 +93,8 @@ export default function PostEditor({ post, allowEdit, allowDelete, onSave, onDel
 
         updatePost.mutate({
             ...post,
-            text: editor.getHTML()
+            text: editor.getHTML(),
+            category: category 
         }, {
             onSuccess: () => {
                 setEditable(false);
@@ -128,6 +145,15 @@ export default function PostEditor({ post, allowEdit, allowDelete, onSave, onDel
                     <RichTextEditor.Content mih="70"/>
                 </RichTextEditor>
             </Card.Section>
+
+            {editable && (
+                <Select
+                    label="Kategori"
+                    data={categories}
+                    value={category.toString()}
+                    onChange={(value) => value && setCategory(parseInt(value) as PostCategory)}
+                />
+            )}
         </Card>
     );
 }

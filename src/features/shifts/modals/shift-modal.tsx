@@ -4,6 +4,7 @@ import Shift from 'src/types/shift';
 import { toDateString, toTimeString } from 'src/util/date-format';
 import useEvents from 'src/features/events/hooks/use-events';
 import useRoles from 'src/features/roles/hooks/use-roles';
+import useUsers from 'src/features/users/hooks/use-users'; 
 
 interface ShiftModalProps {
     opened: boolean;
@@ -15,6 +16,7 @@ interface ShiftModalProps {
 export default function ShiftModal({ opened, onClose, shift, onSave }: ShiftModalProps) {
     const { data: eventsData, isLoading: isLoadingEvents } = useEvents();
     const { data: rolesData, isLoading: isLoadingRoles } = useRoles();
+    const { data: usersData, isLoading: isLoadingUsers } = useUsers(); 
 
     const [eventId, setEventId] = useState(shift.eventId.toString());
     const [role, setRole] = useState(shift.role.toString());
@@ -44,6 +46,11 @@ export default function ShiftModal({ opened, onClose, shift, onSave }: ShiftModa
         });
     };
 
+    const userOptions = usersData?.map(user => ({
+        value: user.phone, 
+        label: user.name 
+    })) || [];
+
     return (
         <Modal opened={opened} onClose={onClose} title="Edit Shift">
             <Select
@@ -60,10 +67,12 @@ export default function ShiftModal({ opened, onClose, shift, onSave }: ShiftModa
                 data={rolesData?.map(role => ({ value: role.roleId.toString(), label: role.description })) || []}
                 disabled={isLoadingRoles}
             />
-            <TextInput
-                label="User Phone"
+            <Select
+                label="User"
                 value={userPhone}
-                onChange={(e) => setUserPhone(e.currentTarget.value)}
+                onChange={(value) => setUserPhone(value || '')}
+                data={userOptions}
+                disabled={isLoadingUsers}
             />
             <TextInput
                 label="From Date"
@@ -75,8 +84,8 @@ export default function ShiftModal({ opened, onClose, shift, onSave }: ShiftModa
                 value={toDate}
                 onChange={(e) => setToDate(e.currentTarget.value)}
             />
-             <Group align="center" style={{ marginTop: '20px' }}>
-            <Button onClick={handleSave}>Save</Button>
+            <Group align="center" style={{ marginTop: '20px' }}>
+                <Button onClick={handleSave}>Save</Button>
             </Group>
         </Modal>
     );

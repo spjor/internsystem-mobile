@@ -5,6 +5,7 @@ import StarterKit from '@tiptap/starter-kit';
 import { useState } from "react";
 import useCreatePost from "../hooks/use-create-post";
 import useAuth from 'src/hooks/use-auth';
+import { PostCategory } from 'src/types/postCategory';
 
 interface CreatePostFormProps {
     onSuccess: (id: number) => void
@@ -13,6 +14,7 @@ interface CreatePostFormProps {
 export default function CreatePostForm({ onSuccess }: CreatePostFormProps) {
     const [title, setTitle] = useState('');
     const [visibility, setVisibility] = useState('1');
+    const [category, setCategory] = useState<PostCategory>(PostCategory.GeneralInfo); 
 
     const createPost = useCreatePost();
 
@@ -26,6 +28,7 @@ export default function CreatePostForm({ onSuccess }: CreatePostFormProps) {
     const clearFields = () => {
         setTitle('');
         setVisibility('');
+        setCategory(PostCategory.GeneralInfo);
         editor?.chain().clearContent();
     }
 
@@ -38,7 +41,8 @@ export default function CreatePostForm({ onSuccess }: CreatePostFormProps) {
             title: title,
             visibility: (typeof visibility == 'string') ? parseInt(visibility) : visibility,
             text: editor.getHTML(),
-            posterPhone: getUserId()
+            posterPhone: getUserId(),
+            category: category 
         }, {
             onSuccess: (data) =>  {
                 clearFields();
@@ -60,6 +64,21 @@ export default function CreatePostForm({ onSuccess }: CreatePostFormProps) {
         }
     ]
 
+    const categories = [
+        { label: 'General Info', value: PostCategory.GeneralInfo.toString() },
+        { label: "Info" , value: PostCategory.Info.toString()},
+        { label: 'FAQ', value: PostCategory.FAQ.toString() },
+        { label: 'Introduction', value: PostCategory.Introduction.toString() },
+        { label: 'Economy', value: PostCategory.Economy.toString() },
+        { label: 'Roles', value: PostCategory.Roles.toString() },
+        { label: 'Meetings', value: PostCategory.Meetings.toString() },
+        { label: 'Kaffee', value: PostCategory.Kaffee.toString() },
+        { label: 'Avakt', value: PostCategory.Avakt.toString() },
+        { label: 'Bar', value: PostCategory.Bar.toString() },
+        // blablabla
+    ];
+    
+
     return (
         <Fieldset>
             
@@ -75,6 +94,14 @@ export default function CreatePostForm({ onSuccess }: CreatePostFormProps) {
                 value={visibility}
                 onChange={(value) => value && setVisibility(value)}
             />
+
+              <Select
+                label="Kategori"
+                data={categories}
+                value={category ? category.toString() : ''}
+                onChange={(value) => value && setCategory(parseInt(value) as PostCategory)}
+            />
+
 
             <RichTextEditor editor={editor} mt="sm" mih="250">
                 <RichTextEditor.Toolbar>
