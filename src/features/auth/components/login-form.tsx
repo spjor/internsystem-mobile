@@ -1,5 +1,6 @@
 import { Button, PasswordInput, Stack, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form"
+import { Link } from "react-router-dom";
 import useAuth from "src/hooks/use-auth";
 
 interface LoginFormProps {
@@ -45,6 +46,16 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
             <Button type="submit" fullWidth mt="md" radius="md">
                 Logg inn
             </Button>
+
+
+            <Button
+          onClick={() => window.location.href = "/request-reset-password"}
+          fullWidth
+          mt="md"
+          radius="md"
+        >
+         Glemt Passord?
+        </Button>
         </form>
     );
 }

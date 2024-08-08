@@ -149,3 +149,46 @@ export async function getUserEventAttendances(phone: string) {
 export async function updateUserRole(phone: string, roleId: number): Promise<void> {
     await api.post(`/user/${phone}/assign-role`, { roleId });
 }
+
+
+// Password Reset
+export async function requestPasswordReset(email: string): Promise<void> {
+    try {
+        await api.post(`${ENDPOINT}/request-password-reset`, { email });
+    } catch (error) {
+        console.error('Error requesting password reset:', error);
+        throw error;
+    }
+}
+
+export async function resetPassword(token: string, newPassword: string): Promise<void> {
+    try {
+        await api.post(`${ENDPOINT}/reset-password`, { token, newPassword });
+    } catch (error) {
+        console.error('Error resetting password:', error);
+        throw error;
+    }
+}
+
+
+// Phone Recovery
+/*
+export async function requestPhoneRecovery(email:string) {
+    try {
+        await api.post(`${ENDPOINT}/request-phone-recovery`, { email });
+    } catch (error) {
+        console.error('Error requesting phone recovery:', error);
+        throw error;
+    }
+}
+
+export async function recoverPhone(token: string): Promise<{ data: { phone: string, message: string } }> {
+    try {
+      const response = await api.post(`${ENDPOINT}/api/recover-phone`, { token });
+      return response; 
+    } catch (error) {
+      console.error('Error recovering phone:', error);
+      throw error;
+    }
+}  
+*/

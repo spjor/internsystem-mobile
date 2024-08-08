@@ -52,6 +52,12 @@ const Profile = React.lazy(() => import('src/routes/profile/profile'));
 const ChangePassword = React.lazy(() => import('src/routes/profile/change-password'));
 const EditProfile = React.lazy(() => import('src/routes/profile/edit-profile'));
 
+/**
+ * Phone Recovery routes
+ */
+const RequestPasswordReset = React.lazy(() => import('src/routes/recovery/request-password'));
+const ResetPassword = React.lazy(() => import('src/routes/recovery/password-reset'));
+
 const routes = createRoutesFromElements(
     <Route element={<RootLayout />}>
         <Route path={"/login"} element={<Login />} />
@@ -125,6 +131,9 @@ const routes = createRoutesFromElements(
                 <Route path="edit" element={<EditProfile />} />
             </Route>
         </Route>
+
+        <Route path="/request-reset-password" element={<RequestPasswordReset />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
     </Route>
 );
 
