@@ -38,7 +38,8 @@ type UserResponse = {
         shiftWeight:number
     }[],
     priveledge: number,
-    lastLogin: string
+    lastLogin: string,
+    suspended:boolean
 }
 
 function transformUser(data: UserResponse): User {
@@ -55,7 +56,8 @@ function transformUser(data: UserResponse): User {
             shiftWeight: role.shiftWeight
         })) : [], 
         priveledge: data.priveledge,
-        lastLogin: new Date(data.lastLogin)
+        lastLogin: new Date(data.lastLogin),
+        suspended: data.suspended
     };
 }
 

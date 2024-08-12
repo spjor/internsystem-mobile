@@ -48,7 +48,12 @@ export default function ShiftsList() {
         }
     };
 
-    const rows = data.map((shift: Shift) => (
+    
+    const sortedData = [...data].sort((a, b) => {
+        return new Date(b.fromDate).getTime() - new Date(a.fromDate).getTime();
+    });
+
+    const rows = sortedData.map((shift: Shift) => (
         <Table.Tr key={shift.id} onClick={() => openModal(shift)} style={{ cursor: 'pointer' }}>
             <Table.Td>{shift.eventName}</Table.Td>
             <Table.Td>{shift.roleName}</Table.Td>
@@ -56,7 +61,7 @@ export default function ShiftsList() {
             <Table.Td>{shift.fromDate ? toDateString(new Date(shift.fromDate)) : 'N/A'}</Table.Td>
             <Table.Td>{shift.toDate ? toDateString(new Date(shift.toDate)) : 'N/A'}</Table.Td>
             <Table.Td>
-            <IconDeleteButton
+                <IconDeleteButton
                     onClick={(e) => {
                         e.stopPropagation();
                         handleDelete(shift.id);
