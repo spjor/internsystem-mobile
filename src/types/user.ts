@@ -8,6 +8,7 @@ type User = {
     priveledge: number,
     roles: Role[],
     lastLogin: Date,
+    suspended:boolean,
     points?:number
 }
 

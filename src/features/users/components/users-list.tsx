@@ -10,7 +10,7 @@ export default function UsersList() {
     const { data, isLoading, isError, error, refetch } = useUsers();
     const [selectedUser, setSelectedUser] = useState<User | null>(null);
     const [modalOpened, setModalOpened] = useState(false);
-    const [sortConfig, setSortConfig] = useState<{ key: keyof User, direction: 'ascending' | 'descending' }>({ key: 'name', direction: 'ascending' });
+    const [sortConfig, setSortConfig] = useState<{ key: keyof User, direction: 'ascending' | 'descending' } | null>(null);
 
     if (isLoading) {
         return <Center w="100%" h="100%"><Loader /></Center>;
@@ -47,7 +47,7 @@ export default function UsersList() {
 
     const requestSort = (key: keyof User) => {
         let direction: 'ascending' | 'descending' = 'ascending';
-        if (sortConfig.key === key && sortConfig.direction === 'ascending') {
+        if (sortConfig && sortConfig.key === key && sortConfig.direction === 'ascending') {
             direction = 'descending';
         }
         setSortConfig({ key, direction });
@@ -61,21 +61,47 @@ export default function UsersList() {
         return value;
     };
 
-    const sortedData = [...data].sort((a, b) => {
-        const aValue = getSortableValue(a, sortConfig.key);
-        const bValue = getSortableValue(b, sortConfig.key);
+    const getPriviledgeValue = (priviledge: Priviledge) => {
+        switch (priviledge) {
+            case Priviledge.SuperUser:
+                return 3;
+            case Priviledge.ShiftLeader:
+                return 2;
+            case Priviledge.Ordinary:
+                return 1;
+            default:
+                return 0;
+        }
+    }
 
-        if (aValue < bValue) {
-            return sortConfig.direction === 'ascending' ? -1 : 1;
-        }
-        if (aValue > bValue) {
-            return sortConfig.direction === 'ascending' ? 1 : -1;
-        }
-        return 0;
+    const preSortedData = [...data].sort((a, b) => {
+        const aValue = getPriviledgeValue(a.priveledge);
+        const bValue = getPriviledgeValue(b.priveledge);
+        return bValue - aValue; 
     });
 
+    const sortedData = sortConfig
+        ? [...preSortedData].sort((a, b) => {
+            let aValue = getSortableValue(a, sortConfig.key);
+            let bValue = getSortableValue(b, sortConfig.key);
+
+            if (sortConfig.key === 'priveledge') {
+                aValue = getPriviledgeValue(a.priveledge);
+                bValue = getPriviledgeValue(b.priveledge);
+            }
+
+            if (aValue < bValue) {
+                return sortConfig.direction === 'ascending' ? -1 : 1;
+            }
+            if (aValue > bValue) {
+                return sortConfig.direction === 'ascending' ? 1 : -1;
+            }
+            return 0;
+        })
+        : preSortedData;
+
     const getSortIndicator = (key: keyof User) => {
-        if (sortConfig.key === key) {
+        if (sortConfig && sortConfig.key === key) {
             return sortConfig.direction === 'ascending' ? ' ↑' : ' ↓';
         }
         return '';
@@ -91,6 +117,7 @@ export default function UsersList() {
             <Table.Td>
                 {user.roles.map(role => role.description).join(', ')}
             </Table.Td>
+            <Table.Td>{user.suspended ? 'Inactive' : 'Active'}</Table.Td>
         </Table.Tr>
     ));
 
@@ -105,7 +132,8 @@ export default function UsersList() {
                         <Table.Th onClick={() => requestSort('ssn')}>Bursdag {getSortIndicator('ssn')}</Table.Th>
                         <Table.Th onClick={() => requestSort('priveledge')}>Tilgangsnivå {getSortIndicator('priveledge')}</Table.Th>
                         <Table.Th onClick={() => requestSort('roles')}>Roller {getSortIndicator('roles')}</Table.Th>
-                    </Table.Tr>
+                        <Table.Th onClick={() => requestSort('suspended')}>Status {getSortIndicator('suspended')}</Table.Th>
+                </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>{rows}</Table.Tbody>
             </Table>
