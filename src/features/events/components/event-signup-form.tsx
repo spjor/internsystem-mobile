@@ -29,7 +29,7 @@ export default function EventSignUpForm({ eventId, onSuccess }: EventSignUpFormP
                 {data ? data.name : "?"}
             </Title>
             <Text>Beskrivelse: {data?.description}</Text>
-            <Text>Type: {data?.type}</Text>
+            <Text>Type: {data?.eventType}</Text>
             <Text>Dato: {`${data?.fromDate.getDate()}/${data?.fromDate.getMonth()}/${data?.fromDate.getFullYear()}`}</Text>
             <Text>Tidspunkt: {data ? toTimeIntervalString(data.fromDate, data.toDate) : "?"}</Text>
 

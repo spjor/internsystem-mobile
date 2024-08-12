@@ -32,9 +32,9 @@ export default function EventInfoComponent({ eventId, rightHeaderComponent }: Ev
             <Text fw="400">{data.description}</Text>
             <Space />
 
-            <Text fw="400">Fra: {toDateString(data.fromDate)} kl {toTimeString(data.fromDate)}</Text>
-            <Text fw="400">Til:  {toDateString(data.toDate)} kl {toTimeString(data.toDate)}</Text>
-            <Text fw="400">Type: {data.type}</Text>
+            <Text fw="400">Fra: {toDateString(new Date(data.fromDate))} kl {toTimeString(new Date(data.fromDate))}</Text>
+            <Text fw="400">Til:  {toDateString(new Date(data.toDate))} kl {toTimeString(new Date(data.toDate))}</Text>
+            <Text fw="400">Type: {data.eventTypeDetails.name}</Text>
             <Space />
         </Stack>
     );

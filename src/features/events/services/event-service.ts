@@ -3,7 +3,7 @@ import Event from 'src/types/event'
 
 const ENDPOINT = 'event';
 
-type NewEvent = {
+type CreateEventInput = {
     name: string,
     description: string,
     fromDate: Date,
@@ -17,45 +17,43 @@ type EventCreated = {
     eventId: number
 }
 
-export async function createEvent(payload: NewEvent): Promise<EventCreated> {
+export async function createEvent(payload: CreateEventInput): Promise<EventCreated> {
     const { data } = await api.post(ENDPOINT, payload);
 
     return data;
 }   
 
-type RawEventShiftData = {
-    id: number,
-    roleId: number,
-    from: string,
-    to: string,
-    amount: number 
-    users: { name: string, phone: string }
-}
-
-function transformEventShift({ from, to, ...other }: RawEventShiftData) {
-    return {
-        from: new Date(from),
-        to: new Date(to),
-        ...other
-    }
-}
-
 type RawEventData = {
     id: number,
     name: string,
     description: string,
-    type: string,
-    hidden?: number,
-    fromDate: string, 
+    createdDate: string,
+    creator: string,
+    eventType: number,
+    eventTypeDetails: {
+        id: number,
+        approveFirst: boolean,
+        hiddenPublick: number,
+        hiddenShift: number,
+        intern: number,
+        name: string,
+    }
+    fromDate: string,
     toDate: string,
-    shifts?: RawEventShiftData[]
+    hidden: number,
+    eventAttendances: {
+        eventId: number,
+        userPhone: string,
+        userName: string,
+        roleDescription: string,
+    }[]
 }
 
-function transformEvent({ fromDate, toDate, shifts, ...other }: RawEventData) {
+function transformEvent({ createdDate, fromDate, toDate, ...other }: RawEventData) {
     return {
+        createdDate: new Date(createdDate),
         fromDate: new Date(fromDate),
         toDate: new Date(toDate),
-        shifts: shifts ? shifts.map((shift) => transformEventShift(shift)) : [],
         ...other
     }
 }
@@ -72,7 +70,17 @@ export async function getAllEvents(): Promise<Event[]> {
     return data.map((event: RawEventData) => transformEvent(event));
 }
 
-export async function updateEvent({ id, ...payload }: Event): Promise<Event> {
+type UpdateEventInput = {
+    id: number,
+    name: string,
+    description: string,
+    fromDate: Date,
+    toDate: Date,
+    hidden: number,
+    eventTypeId: number,
+}
+
+export async function updateEvent({ id, ...payload }: UpdateEventInput): Promise<Event> {
     const { data } = await api.put(`${ENDPOINT}/${id}`, payload);
 
     return transformEvent(data);

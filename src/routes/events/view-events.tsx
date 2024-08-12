@@ -10,6 +10,7 @@ import IconDeleteButton from "src/components/buttons/IconDeleteButton";
 import { useDisclosure } from "@mantine/hooks";
 import EditEventForm from "src/features/events/components/edit-event-form";
 import useDeleteEvent from "src/features/events/hooks/use-delete-event";
+import queryClient from "src/lib/react-query";
 
 export default function ViewEvents() {
     const [eventId, setEventId] = useState<number>(); 
@@ -26,7 +27,16 @@ export default function ViewEvents() {
 
     const handleEditClick = () => openEditEvent();
 
-    const handleDeleteClick = () => eventId && deleteEvent.mutate(eventId);
+    const handleDeleteClick = () => eventId && deleteEvent.mutate(eventId, {
+    onSuccess: () => {
+        queryClient.invalidateQueries({
+            queryKey: ["events"]
+        })
+        queryClient.invalidateQueries({
+            queryKey: ["event", eventId]
+        })
+    }
+    });
 
     const hasSelectedEvent = eventId != undefined;
 
@@ -54,7 +64,7 @@ export default function ViewEvents() {
                                                 <Button size="xs" variant="light" onClick={handleEditClick}>Rediger arrangement</Button>
                                                 <IconDeleteButton onClick={handleDeleteClick} ></IconDeleteButton>
                                             </Flex>
-                                            <Modal  opened={editEventOpened} onClose={closeEditEvent} title="Rediger arrangement" miw={300} size="auto">
+                                            <Modal miw="300" opened={editEventOpened} onClose={closeEditEvent} title="Rediger arrangement" size="auto">
                                                 <EditEventForm eventId={eventId} onSuccess={closeEditEvent} />
                                             </Modal>
                                         </>
