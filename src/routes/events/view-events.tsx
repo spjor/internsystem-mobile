@@ -110,7 +110,7 @@ export default function ViewEvents() {
                                 
                                 </Stack>
                                 <Card.Section>
-                                    <Modal miw="300" opened={signUpOpened} onClose={closeSignUp} title="Legg til skift" size="auto">
+                                    <Modal miw="300" opened={signUpOpened} onClose={closeSignUp} title="Meld på vakt" size="auto">
                                         <EventSignUpForm
                                             eventId={eventId} 
                                             onSuccess={handleSignUpSuccess} 
