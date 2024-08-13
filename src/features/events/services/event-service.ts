@@ -96,8 +96,8 @@ type EventSignUp = {
     role: number,
 }
 
-export async function signUpForEvent(payload: EventSignUp): Promise<void> {
-    await api.post(ENDPOINT, payload);
+export async function signUpForEvent({ eventId, ...payload }: EventSignUp): Promise<void> {
+    await api.post(`eventattendance/${eventId}/register`, payload);
 }
 
 type CreateEventShiftsInput = {
