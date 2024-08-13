@@ -11,24 +11,25 @@ import { useDisclosure } from "@mantine/hooks";
 import EditEventForm from "src/features/events/components/edit-event-form";
 import useDeleteEvent from "src/features/events/hooks/use-delete-event";
 import queryClient from "src/lib/react-query";
+import CreateEventShiftsForm from "src/features/events/components/create-event-shifts-form";
+import useEvent from "src/features/events/hooks/use-event";
+import EventSignUpForm from "src/features/events/components/event-signup-form";
 
 export default function ViewEvents() {
     const [eventId, setEventId] = useState<number>(); 
     
     const [editEventOpened, { open: openEditEvent, close: closeEditEvent }] = useDisclosure(false);
+    const [createShiftsOpened, { open: openCreateShifts, close: closeCreateShifts }] = useDisclosure(false);
+    const [signUpOpened, { open: openSignUp, close: closeSignUp }] = useDisclosure(false);
 
+    const event = useEvent(eventId ? eventId : -1);
     const deleteEvent = useDeleteEvent();
 
     const navigate = useNavigate();
     
     const handleEventClick = (id: number) => setEventId(id);
 
-    const handleCreateClick = () => navigate("/events/new");
-
-    const handleEditClick = () => openEditEvent();
-
-    const handleDeleteClick = () => eventId && deleteEvent.mutate(eventId, {
-    onSuccess: () => {
+    const invalidateGetEventQueries = () => {
         queryClient.invalidateQueries({
             queryKey: ["events"]
         })
@@ -36,7 +37,33 @@ export default function ViewEvents() {
             queryKey: ["event", eventId]
         })
     }
+
+    const handleCreateClick = () => navigate("/events/new");
+
+    const handleEditClick = () => openEditEvent();
+
+    const handleCreateShiftsClick = () => openCreateShifts();
+
+    const handleDeleteClick = () => eventId && deleteEvent.mutate(eventId, {
+        onSuccess: () => invalidateGetEventQueries
     });
+
+    const handleSignUpClick = () => openSignUp();
+
+    const handleEditEventSuccess = () => {
+        closeEditEvent();
+        invalidateGetEventQueries();
+    }
+
+    const handleCreateShiftsSuccess = () => {
+        closeCreateShifts();
+        invalidateGetEventQueries();
+    }
+
+    const handleSignUpSuccess = () => {
+        closeSignUp();
+        invalidateGetEventQueries();
+    }
 
     const hasSelectedEvent = eventId != undefined;
 
@@ -61,11 +88,20 @@ export default function ViewEvents() {
                                     <ProtectedRoute allowed={Priviledge.ShiftLeader}>
                                         <>    
                                             <Flex align="center" justify="flex-end" gap="md">
+                                                <Button size="xs" variant="light" onClick={handleCreateShiftsClick}>Legg til skift</Button>
                                                 <Button size="xs" variant="light" onClick={handleEditClick}>Rediger arrangement</Button>
                                                 <IconDeleteButton onClick={handleDeleteClick} ></IconDeleteButton>
                                             </Flex>
                                             <Modal miw="300" opened={editEventOpened} onClose={closeEditEvent} title="Rediger arrangement" size="auto">
-                                                <EditEventForm eventId={eventId} onSuccess={closeEditEvent} />
+                                                <EditEventForm eventId={eventId} onSuccess={handleEditEventSuccess} />
+                                            </Modal>
+                                            <Modal miw="300" opened={createShiftsOpened} onClose={closeCreateShifts} title="Legg til skift" size="auto">
+                                                <CreateEventShiftsForm 
+                                                    eventId={eventId} 
+                                                    initialFromDate={event.data ? event.data.fromDate : new Date()} 
+                                                    initialToDate={event.data ? event.data.toDate : new Date()} 
+                                                    onSuccess={handleCreateShiftsSuccess} 
+                                                />
                                             </Modal>
                                         </>
                                     </ProtectedRoute>
@@ -74,7 +110,13 @@ export default function ViewEvents() {
                                 
                                 </Stack>
                                 <Card.Section>
-                                    <Button fullWidth>
+                                    <Modal miw="300" opened={signUpOpened} onClose={closeSignUp} title="Legg til skift" size="auto">
+                                        <EventSignUpForm
+                                            eventId={eventId} 
+                                            onSuccess={handleSignUpSuccess} 
+                                        />
+                                    </Modal>
+                                    <Button fullWidth onClick={handleSignUpClick}>
                                         Bli med!
                                     </Button>
                                 </Card.Section>   

@@ -91,10 +91,23 @@ export async function deleteEvent(id: number): Promise<void> {
 }
 
 type EventSignUp = {
-    userPhone: string,
     eventId: number
+    userPhone: string,
+    role: number,
 }
 
 export async function signUpForEvent(payload: EventSignUp): Promise<void> {
     await api.post(ENDPOINT, payload);
+}
+
+type CreateEventShiftsInput = {
+    eventId: number,
+    role: number,
+    fromDate: Date,
+    toDate: Date,
+    amount: number
+}
+
+export async function createEventShifts(payload: CreateEventShiftsInput): Promise<void> {
+    await api.post("/eventattendance/create", payload);
 }
