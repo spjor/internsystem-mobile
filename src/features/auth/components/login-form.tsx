@@ -1,6 +1,5 @@
 import { Button, PasswordInput, Stack, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form"
-import { Link } from "react-router-dom";
 import useAuth from "src/hooks/use-auth";
 
 interface LoginFormProps {
