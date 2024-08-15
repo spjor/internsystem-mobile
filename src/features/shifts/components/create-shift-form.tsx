@@ -2,7 +2,6 @@ import { useForm } from "@mantine/form";
 import useCreateShift from "../hooks/use-create-shift";
 import { Button, Fieldset, NumberInput, Select } from "@mantine/core";
 import { DateTimePicker } from "@mantine/dates";
-import useAuth from "src/hooks/use-auth";
 import useEvents from "src/features/events/hooks/use-events";
 import useRoles from "src/features/roles/hooks/use-roles";
 
@@ -25,8 +24,6 @@ export default function CreateShiftForm({ onSuccess }: CreateShiftFormProps) {
             amount: 1,
         }
     });
-
-    const { getUserId } = useAuth();
 
     const handleSubmit = async (input: typeof form.values) => {
         console.log(input);

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Button, Stack, TextInput, Alert, Container, Center, Title, Paper } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { requestPasswordReset } from 'src/features/users/services/user-service';

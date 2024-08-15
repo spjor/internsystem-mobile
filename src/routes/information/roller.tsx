@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { getPostsByCategory } from "src/features/posts/services/post-service";
 import Post from "src/types/post";
 import PageLayout from "src/components/layouts/info-page-layout";

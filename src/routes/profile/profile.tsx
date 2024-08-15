@@ -47,7 +47,7 @@ export default function Profile() {
 
     return (
         <Container size="sm" style={{ textAlign: 'center' }}>
-            <Avatar src={user.profileImage || 'default-profile-image.png'} size="xl" mx="auto" />
+            <Avatar src={'default-profile-image.png'} size="xl" mx="auto" />
             <Title order={2} mt="sm">{user.name}</Title>
             <Text color="dimmed">Privilege: {user.priveledge}</Text>
 

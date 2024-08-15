@@ -10,7 +10,7 @@ import ExcelButton from 'src/components/buttons/ExcelButton';
 
 export default function ViewUsers() {
     const navigate = useNavigate();
-    const { data: users, isLoading, isError, error } = useUsers(); 
+    const { data: users} = useUsers();
 
     const handleCreateClick = () => navigate("/users/new");
     const handleDownloadClick = () => {
