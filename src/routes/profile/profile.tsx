@@ -1,26 +1,35 @@
 import { useEffect, useState } from 'react';
-import { Avatar, Container, Stack, Text, Title, Card } from "@mantine/core";
-import { getCurrentUser } from 'src/features/users/services/user-service';
+import { Avatar, Container, Stack, Text, Title, Card, Table, Tabs } from "@mantine/core";
+import { getCurrentUser, getUserEventAttendances } from 'src/features/users/services/user-service';
 import User from 'src/types/user';
 import { formatPhoneNumber, formatBirthday } from 'src/util/date-format';
 import useAuth from 'src/hooks/use-auth';
+import { EventAttendance } from 'src/types/eventAttendance';
+import Vaktkrav from './vaktkrav';
 
 export default function Profile() {
     const { getUserId, isAuthenticated } = useAuth();
     const [user, setUser] = useState<User | null>(null);
+    const [eventAttendances, setEventAttendances] = useState<EventAttendance[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [activeTab, setActiveTab] = useState<string | null>('vaktkrav');
 
     useEffect(() => {
         if (isAuthenticated()) {
             const userId = getUserId();
             getCurrentUser(userId)
                 .then((userData) => {
+                    console.log('Fetched User:', userData);
                     setUser(userData);
+                    return getUserEventAttendances(userId);
+                })
+                .then((attendanceData) => {
+                    setEventAttendances(attendanceData);
                     setLoading(false);
                 })
                 .catch((err) => {
-                    console.error("Error fetching user data:", err);
+                    console.error("Error fetching user data or event attendances:", err);
                     setError(err.message || "An unexpected error occurred");
                     setLoading(false);
                 });
@@ -28,8 +37,6 @@ export default function Profile() {
             setLoading(false);
         }
     }, [isAuthenticated, getUserId]);
-    
-    
 
     if (loading) {
         return <p>Loading...</p>;
@@ -42,8 +49,6 @@ export default function Profile() {
     if (!user) {
         return <p>No user data found.</p>;
     }
-
-    
 
     return (
         <Container size="sm" style={{ textAlign: 'center' }}>
@@ -58,14 +63,57 @@ export default function Profile() {
                     <Text size="sm"><strong>Email:</strong> {user.email}</Text>
                     <Text size="sm"><strong>Birthday:</strong> {formatBirthday(user.ssn) || 'N/A'}</Text>
                     <Text size="sm" mt="sm"><strong>Roles: </strong></Text>
-                    {user.roles.length > 0 ? (
-                        user.roles.map((role, index) => (
-                            <Text size="sm" key={index}>{role.description || 'No description available'}</Text>
-                        ))
-                    ) : (
-                        <Text size="sm">No roles assigned</Text>
-                    )}
+                    <Text size="sm">{user.roles.map(role => role.description).join(', ') || 'No roles assigned'}</Text>
                 </Stack>
+            </Card>
+
+            <Card withBorder radius="md" mt="xl" shadow="sm">
+                <Tabs value={activeTab} onChange={setActiveTab}>
+                    <Tabs.List>
+                        <Tabs.Tab value="vaktkrav">Vaktkrav</Tabs.Tab>
+                        <Tabs.Tab value="historikk">Historikk</Tabs.Tab>
+                    </Tabs.List>
+
+                    <Tabs.Panel value="vaktkrav" pt="xs">
+                        <Vaktkrav 
+                            totalShifts={user.totalShifts}
+                            shiftsThisSemester={user.shiftsThisSemester}
+                            maxShiftRequirement={user.maxShiftRequirement}
+                        />
+                    </Tabs.Panel>
+
+                    <Tabs.Panel value="historikk" pt="xs">
+                        <Stack align="left" px="md" py="sm">
+                            <Text size="sm"><strong>Event Attendances:</strong></Text>
+                            <Table>
+                                <thead>
+                                    <tr>
+                                        <th>Event</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Role</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {eventAttendances.length > 0 ? (
+                                        eventAttendances.map((attendance, index) => (
+                                            <tr key={index}>
+                                                <td>{attendance.name}</td>
+                                                <td>{attendance.date}</td>
+                                                <td>{attendance.timeInterval}</td>
+                                                <td>{attendance.roleName}</td>
+                                            </tr>
+                                        ))
+                                    ) : (
+                                        <tr>
+                                            <td colSpan={4}>No event attendances found</td>
+                                        </tr>
+                                    )}
+                                </tbody>
+                            </Table>
+                        </Stack>
+                    </Tabs.Panel>
+                </Tabs>
             </Card>
         </Container>
     );

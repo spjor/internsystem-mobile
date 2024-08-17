@@ -75,18 +75,14 @@ function Navbar() {
                 ] });
         mainItemsProps.push(
             { 
-                label: "Vakter", route: "/shifts", children: [
-                    {label: "Legg til ny vakt", route: "/shifts/new"}
-                ] 
+                label: "Vakter", route: "/shifts"
             });
         
     }
 
     if(getPriviledge() >= Priviledge.SuperUser) {
         mainItemsProps.push({ 
-            label: "Roller", route: "/roles", children: [
-                {label: "Legg til ny rolle", route: "/roles/new"}
-            ] });
+            label: "Roller", route: "/roles"});
     }
 
     mainItemsProps.push({ label: "Informasjon", route: "/information" });

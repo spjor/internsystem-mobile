@@ -6,6 +6,6 @@ export interface EventAttendance {
     fromDate: string;
     toDate: string;
     roleId: number;
-    roleName?: string;
+    roleName: string;
   }
   
