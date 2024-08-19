@@ -1,5 +1,6 @@
 import api from 'src/lib/api-client';
 import Event from 'src/types/event'
+import Shift from 'src/types/shift';
 
 const ENDPOINT = 'event';
 
@@ -98,3 +99,42 @@ type EventSignUp = {
 export async function signUpForEvent(payload: EventSignUp): Promise<void> {
     await api.post(ENDPOINT, payload);
 }
+
+type RawEventShiftData = {
+    id: number,
+    eventId: number,
+    eventName: string,
+    role: number,
+    roleName: string,
+    userPhone?: string,
+    userName?: string,
+    from: string,
+    to: string
+}
+
+function transformEventShift(data: RawEventShiftData): Shift {
+    return {
+        ...data,
+        fromDate: new Date(data.from),
+        toDate: new Date(data.to),
+    }
+}
+
+export async function getEventShifts(eventId: number): Promise<Shift[]> {
+    const { data } = await api.get(`${ENDPOINT}/${eventId}/shifts`);
+
+    return data.map((shift: RawEventShiftData) => transformEventShift(shift));
+} 
+
+type UpdateEventShiftsInput = {
+    eventId: number,
+    payload: Shift[]
+}
+
+export async function updateEventShifts({ eventId, payload }: UpdateEventShiftsInput): Promise<Shift[]> {
+    const { data } = await api.put(`${ENDPOINT}/${eventId}/shifts`, payload);
+
+    return data.map((shift: RawEventShiftData) => transformEventShift(shift));
+}
+
+
