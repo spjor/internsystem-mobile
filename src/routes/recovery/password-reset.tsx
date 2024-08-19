@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Button, Stack, PasswordInput, Alert, Container, Center, Title, Paper } from "@mantine/core";
 import { useForm } from "@mantine/form";

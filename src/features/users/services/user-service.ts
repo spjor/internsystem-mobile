@@ -39,31 +39,45 @@ type UserResponse = {
     }[],
     priveledge: number,
     lastLogin: string,
-    suspended:boolean
+    suspended: boolean,
+    points: number,
+    shiftsThisSemester: number,
+    totalShifts: number
 }
 
 function transformUser(data: UserResponse): User {
+    const roles = data.roles ? data.roles.map((role) => ({
+        roleId: role.roleId, 
+        description: role.description,
+        shiftRequirement: role.shiftRequirement,  
+        extraPoints: role.extraPoints,            
+        shiftWeight: role.shiftWeight
+    })) : [];
+
+
+    const maxShiftRequirement = roles.reduce((max, role) => Math.max(max, role.shiftRequirement), 0);
+    
+    
+
     return {
         phone: data.phone,
         name: data.name,
         email: data.email,
         ssn: data.ssn,
-        roles: data.roles ? data.roles.map((role) => ({
-            roleId: role.roleId, 
-            description: role.description,
-            shiftRequirement: role.shiftRequirement,  
-            extraPoints: role.extraPoints,            
-            shiftWeight: role.shiftWeight
-        })) : [], 
+        roles: roles, 
         priveledge: data.priveledge,
         lastLogin: new Date(data.lastLogin),
-        suspended: data.suspended
+        suspended: data.suspended,
+        points: data.points,
+        shiftsThisSemester: data.shiftsThisSemester,
+        totalShifts: data.totalShifts,
+        maxShiftRequirement: maxShiftRequirement,
     };
 }
 
+
 export async function getAllUsers(): Promise<User[]> {
     const { data } = await api.get(ENDPOINT);
-
     return data.map((user: UserResponse) => transformUser(user));
 }
 

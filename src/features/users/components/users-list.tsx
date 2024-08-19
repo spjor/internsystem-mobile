@@ -17,7 +17,7 @@ export default function UsersList() {
     }
 
     if (isError) {
-        return <p>Unexpected error: {error.message}</p>
+        return <p>Unexpected error: {error.message}</p>;
     }
 
     if (!data || data.length === 0) {
@@ -113,11 +113,14 @@ export default function UsersList() {
             <Table.Td>{user.phone}</Table.Td>
             <Table.Td>{user.email}</Table.Td>
             <Table.Td>{formatBirthday(user.ssn)}</Table.Td>
+            <Table.Td>{user.totalShifts ?? 0}</Table.Td> 
+            <Table.Td>{`${user.shiftsThisSemester ?? 0}/${user.maxShiftRequirement ?? 0}`}</Table.Td>
+            <Table.Td>{user.points ?? 0}</Table.Td> 
             <Table.Td>{getPriviledgeString(user.priveledge)}</Table.Td>
             <Table.Td>
                 {user.roles.map(role => role.description).join(', ')}
             </Table.Td>
-            <Table.Td>{user.suspended ? 'Inactive' : 'Active'}</Table.Td>
+            <Table.Td>{user.suspended ? 'Inactive' : 'Active'}</Table.Td> 
         </Table.Tr>
     ));
 
@@ -130,10 +133,13 @@ export default function UsersList() {
                         <Table.Th onClick={() => requestSort('phone')}>Telefon {getSortIndicator('phone')}</Table.Th>
                         <Table.Th onClick={() => requestSort('email')}>E-post {getSortIndicator('email')}</Table.Th>
                         <Table.Th onClick={() => requestSort('ssn')}>Bursdag {getSortIndicator('ssn')}</Table.Th>
+                        <Table.Th onClick={() => requestSort('totalShifts')}>Antall Vakter {getSortIndicator('totalShifts')}</Table.Th>
+                        <Table.Th onClick={() => requestSort('maxShiftRequirement')}>Dette semester {getSortIndicator('maxShiftRequirement')}</Table.Th>
+                        <Table.Th onClick={() => requestSort('points')}>Poeng {getSortIndicator('points')}</Table.Th>
                         <Table.Th onClick={() => requestSort('priveledge')}>Tilgangsnivå {getSortIndicator('priveledge')}</Table.Th>
                         <Table.Th onClick={() => requestSort('roles')}>Roller {getSortIndicator('roles')}</Table.Th>
                         <Table.Th onClick={() => requestSort('suspended')}>Status {getSortIndicator('suspended')}</Table.Th>
-                </Table.Tr>
+                    </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>{rows}</Table.Tbody>
             </Table>

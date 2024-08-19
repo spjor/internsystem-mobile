@@ -9,7 +9,11 @@ type User = {
     roles: Role[],
     lastLogin: Date,
     suspended:boolean,
-    points?:number
+    points:number,
+    shiftsThisSemester: number,
+    totalShifts: number,
+    maxShiftRequirement: number,
+    
 }
 
 export default User;
