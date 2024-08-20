@@ -1,5 +1,6 @@
 import api from 'src/lib/api-client';
 import Event from 'src/types/event'
+import Shift from 'src/types/shift';
 
 const ENDPOINT = 'event';
 
@@ -110,4 +111,57 @@ type CreateEventShiftsInput = {
 
 export async function createEventShifts(payload: CreateEventShiftsInput): Promise<void> {
     await api.post("/eventattendance/create", payload);
+}
+
+type RawEventShiftData = {
+    id: number,
+    eventId: number,
+    eventName: string,
+    role: number,
+    roleName: string,
+    userPhone?: string,
+    userName?: string,
+    fromDate: string,
+    toDate: string,
+}
+
+function transformEventShift(shift: RawEventShiftData) {
+    return {
+        ...shift,
+        fromDate: new Date(shift.fromDate),
+        toDate: new Date(shift.toDate)
+    }
+}
+
+export async function getEventShifts(eventId: number): Promise<Shift[]> {
+    const { data } = await api.get(`${ENDPOINT}/${eventId}/shifts`);
+    
+    const shifts = data.map((shift: RawEventShiftData) => (transformEventShift(shift)));
+
+    return shifts;
+}
+
+type UpdateEventShiftInput = {
+    id: number,
+    eventId: number,
+    role: number,
+    userPhone?: string,
+    fromDate: Date,
+    toDate: Date
+}
+
+export async function updateEventShift({ id, ...payload }: UpdateEventShiftInput): Promise<Shift> {
+    const { data } = await api.put(`shift/${id}`, payload);
+
+    const shift = transformEventShift(data);
+    
+    return shift;
+}
+
+export async function deleteEventShift(id: number): Promise<Shift> {
+    const { data } = await api.delete(`shift/${id}`);
+
+    const shift = transformEventShift(data);
+    
+    return shift;
 }

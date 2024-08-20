@@ -29,7 +29,7 @@ export default function CreateShiftForm({ onSuccess }: CreateShiftFormProps) {
         console.log(input);
 
         createShift.mutate({
-            eventId:Number(input.event),
+            eventId: Number(input.event),
             role:Number(input.role),
             fromDate:input.fromDate,
             toDate:input.toDate,
@@ -37,7 +37,9 @@ export default function CreateShiftForm({ onSuccess }: CreateShiftFormProps) {
             
         },
         {
-            onSuccess: () => onSuccess()
+            onSuccess: () => {
+                onSuccess()
+            }
         });
     };
 
