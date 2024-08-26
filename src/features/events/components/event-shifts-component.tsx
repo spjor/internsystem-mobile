@@ -1,4 +1,4 @@
-import { Button, Loader, Table } from "@mantine/core";
+import { Button, Group, Loader, Modal, Table } from "@mantine/core";
 import useEventShifts from "../hooks/use-event-shifts";
 import { toTimeIntervalString } from "src/util/date-format";
 import IconDeleteButton from "src/components/buttons/IconDeleteButton";
@@ -7,6 +7,11 @@ import useUpdateEventShift from "../hooks/use-update-event-shift";
 import useDeleteEventShift from "../hooks/use-delete-event-shift";
 import useAuth from "src/hooks/use-auth";
 import queryClient from "src/lib/react-query";
+import { useState } from "react";
+import UserSelect from "src/features/users/components/user-select";
+import IconEditButton from "src/components/buttons/IconEditButton";
+import { useDisclosure } from "@mantine/hooks";
+import EditShiftForm from "./edit-shift-form";
 
 interface EventShiftsComponentProps {
     eventId: number
@@ -16,8 +21,11 @@ export default function EventShiftsComponent({ eventId }: EventShiftsComponentPr
     const { data, isLoading, isError, error } = useEventShifts(eventId);
     const updateShift = useUpdateEventShift();
     const deleteShift = useDeleteEventShift();
-    
+
     const { getUserId } = useAuth();
+
+    const [selectedShift, setSelectedShift] = useState<Shift>();
+    const [editShiftOpened, { open: openEditShift, close: closeEditShift }] = useDisclosure(false);
 
     if(isLoading) {
         return <Loader />
@@ -49,33 +57,54 @@ export default function EventShiftsComponent({ eventId }: EventShiftsComponentPr
         )
     }
 
+    const handleEditClick = (shift: Shift) => {
+        setSelectedShift(shift);
+        openEditShift();
+    }
+
+    const handleEditSuccess = () => {
+        closeEditShift();
+        invalidateShiftQuery();
+    }
+
     const handleDeleteClick = (shift: Shift) => {
-        deleteShift.mutate(shift.id,
+        deleteShift.mutate(shift.id, 
             {
                 onSuccess: () => {
                     invalidateShiftQuery();
                 }
-            }
-        )
+        })
     } 
 
-    const items = data.map((shift) => (
-        <Table.Tr key={"shift-list-item " + shift.id}>
-            <Table.Td>{toTimeIntervalString(shift.fromDate, shift.toDate)}</Table.Td>
-            <Table.Td>{shift.roleName}</Table.Td>
-            <Table.Td>
-                {shift.userName
-                    ? shift.userName
-                    : <Button onClick={() => handleSignUpClick(shift)} variant="light" size="compact-xs">Meld på</Button>}
-            </Table.Td>
-            <Table.Td>
-                <IconDeleteButton onClick={() => handleDeleteClick(shift)} size="xs" />
-            </Table.Td>
-        </Table.Tr>
-    ))
+    const items = data.map((shift) => {
+
+        return (
+            <Table.Tr key={"shift-list-item " + shift.id}>
+                <Table.Td>{toTimeIntervalString(shift.fromDate, shift.toDate)}</Table.Td>
+                <Table.Td>{shift.roleName}</Table.Td>
+                <Table.Td>
+                    {shift.userName
+                        ? shift.userName
+                        : <Button onClick={() => handleSignUpClick(shift)} variant="light" size="compact-xs">Meld på</Button>}
+                </Table.Td>
+                <Table.Td>
+                    <Group align="center" justify="flex-end">
+                    <IconEditButton onClick={() => handleEditClick(shift)} variant="subtle" size="xs" />
+                    <IconDeleteButton onClick={() => handleDeleteClick(shift)} size="xs" />
+                    </Group>
+                </Table.Td>
+            </Table.Tr>
+        )
+    });
 
     return (
         <Table>
+             <Modal miw="300" opened={editShiftOpened} onClose={closeEditShift} title="Meld på vakt" size="auto">
+                    <EditShiftForm
+                        shift={selectedShift}
+                        onSuccess={handleEditSuccess} 
+                    />
+                </Modal>
             {items}
         </Table>
     );
