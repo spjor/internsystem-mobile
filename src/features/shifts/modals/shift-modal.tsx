@@ -40,7 +40,7 @@ export default function ShiftModal({ opened, onClose, shift, onSave }: ShiftModa
             ...shift,
             eventId: parseInt(eventId, 10),
             role: parseInt(role, 10),
-            userPhone: userPhone || null,
+            userPhone: userPhone || undefined,
             fromDate: new Date(`${fromDatePart.split('/').reverse().join('-')}T${fromTimePart}:00`),
             toDate: new Date(`${toDatePart.split('/').reverse().join('-')}T${toTimePart}:00`),
         });
