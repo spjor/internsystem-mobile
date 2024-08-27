@@ -2,6 +2,7 @@ import { Flex, Loader, Space, Stack, Text, Title } from "@mantine/core";
 import useEvent from "../hooks/use-event";
 import { toDateString, toTimeString } from "src/util/date-format";
 import React from "react";
+import EventShiftsComponent from "./event-shifts-component";
 
 interface EventInfoComponentProps {
     eventId: number
@@ -36,6 +37,7 @@ export default function EventInfoComponent({ eventId, rightHeaderComponent }: Ev
             <Text fw="400">Til:  {toDateString(new Date(data.toDate))} kl {toTimeString(new Date(data.toDate))}</Text>
             <Text fw="400">Type: {data.eventTypeDetails.name}</Text>
             <Space />
+            <EventShiftsComponent eventId={eventId} />
         </Stack>
     );
 }

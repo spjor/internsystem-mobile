@@ -1,0 +1,111 @@
+import { Button, Group, Loader, Modal, Table } from "@mantine/core";
+import useEventShifts from "../hooks/use-event-shifts";
+import { toTimeIntervalString } from "src/util/date-format";
+import IconDeleteButton from "src/components/buttons/IconDeleteButton";
+import Shift from "src/types/shift";
+import useUpdateEventShift from "../hooks/use-update-event-shift";
+import useDeleteEventShift from "../hooks/use-delete-event-shift";
+import useAuth from "src/hooks/use-auth";
+import queryClient from "src/lib/react-query";
+import { useState } from "react";
+import UserSelect from "src/features/users/components/user-select";
+import IconEditButton from "src/components/buttons/IconEditButton";
+import { useDisclosure } from "@mantine/hooks";
+import EditShiftForm from "./edit-shift-form";
+
+interface EventShiftsComponentProps {
+    eventId: number
+}
+
+export default function EventShiftsComponent({ eventId }: EventShiftsComponentProps) {
+    const { data, isLoading, isError, error } = useEventShifts(eventId);
+    const updateShift = useUpdateEventShift();
+    const deleteShift = useDeleteEventShift();
+
+    const { getUserId } = useAuth();
+
+    const [selectedShift, setSelectedShift] = useState<Shift>();
+    const [editShiftOpened, { open: openEditShift, close: closeEditShift }] = useDisclosure(false);
+
+    if(isLoading) {
+        return <Loader />
+    }
+
+    if(isError) {
+        <p>{error.message}</p>
+    }
+
+    if(!data) {
+        return <p>?</p>;
+    }
+
+    const invalidateShiftQuery = () => {
+        queryClient.invalidateQueries({
+            queryKey: ["event", "shifts", eventId]
+        })
+    }
+
+    const handleSignUpClick = (shift: Shift) => {
+        shift.userPhone = getUserId();
+
+        updateShift.mutate(shift,
+            {
+                onSuccess: () => {
+                    invalidateShiftQuery();
+                }
+            }
+        )
+    }
+
+    const handleEditClick = (shift: Shift) => {
+        setSelectedShift(shift);
+        openEditShift();
+    }
+
+    const handleEditSuccess = () => {
+        closeEditShift();
+        invalidateShiftQuery();
+    }
+
+    const handleDeleteClick = (shift: Shift) => {
+        deleteShift.mutate(shift.id, 
+            {
+                onSuccess: () => {
+                    invalidateShiftQuery();
+                }
+        })
+    } 
+
+    const items = data.map((shift) => {
+
+        return (
+            <Table.Tr key={"shift-list-item " + shift.id}>
+                <Table.Td>{toTimeIntervalString(shift.fromDate, shift.toDate)}</Table.Td>
+                <Table.Td>{shift.roleName}</Table.Td>
+                <Table.Td>
+                    {shift.userName
+                        ? shift.userName
+                        : <Button onClick={() => handleSignUpClick(shift)} variant="light" size="compact-xs">Meld på</Button>}
+                </Table.Td>
+                <Table.Td>
+                    <Group align="center" justify="flex-end">
+                    <IconEditButton onClick={() => handleEditClick(shift)} variant="subtle" size="xs" />
+                    <IconDeleteButton onClick={() => handleDeleteClick(shift)} size="xs" />
+                    </Group>
+                </Table.Td>
+            </Table.Tr>
+        )
+    });
+
+    return (
+        <Table>
+             <Modal miw="300" opened={editShiftOpened} onClose={closeEditShift} title="Meld på vakt" size="auto">
+                    <EditShiftForm
+                        shift={selectedShift}
+                        onSuccess={handleEditSuccess} 
+                    />
+                </Modal>
+            {items}
+        </Table>
+    );
+}

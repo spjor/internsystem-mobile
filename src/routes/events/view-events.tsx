@@ -34,7 +34,10 @@ export default function ViewEvents() {
             queryKey: ["events"]
         })
         queryClient.invalidateQueries({
-            queryKey: ["event", eventId]
+            queryKey: [event, eventId]
+        })
+        queryClient.invalidateQueries({
+            queryKey: ["event", "shifts", eventId]
         })
     }
 
@@ -58,6 +61,7 @@ export default function ViewEvents() {
     const handleCreateShiftsSuccess = () => {
         closeCreateShifts();
         invalidateGetEventQueries();
+
     }
 
     const handleSignUpSuccess = () => {

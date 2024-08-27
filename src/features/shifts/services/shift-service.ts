@@ -22,8 +22,8 @@ type ShiftResponse = {
     eventName: string,
     role: number,
     roleName: string,
-    userPhone: string | null,
-    userName: string | null,
+    userPhone: string | undefined,
+    userName: string | undefined,
     fromDate: string,
     toDate: string
 }
