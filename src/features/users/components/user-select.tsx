@@ -4,19 +4,20 @@ import { Select } from "@mantine/core";
 import User from "src/types/user";
 
 interface UserSelectProps {
-    label: string,
-    searchable?: boolean,
     value?: string;
     defaultValue?: string;
-    onChange?: (value: string) => void;
+    onChange?: (value: string | null) => void;
     filter?: (value: User) => boolean;
+    label?: string,
+    searchable?: boolean,
+    clearable?: boolean
 }
 
-export default function UserSelect({ label, searchable, value, defaultValue, onChange, filter = () => true }: UserSelectProps) {
-    const [_value, handleChange] = useUncontrolled({
+export default function UserSelect({ value, defaultValue, onChange, filter = () => true, ...other }: UserSelectProps) {
+    const [_value, handleChange] = useUncontrolled<string | null>({
       value,
       defaultValue,
-      finalValue: "",
+      finalValue: undefined,
       onChange,
     });
 
@@ -29,11 +30,10 @@ export default function UserSelect({ label, searchable, value, defaultValue, onC
 
     return (
         <Select
-            label={label}
             data={users}
-            searchable={searchable}
             value={_value}
-            onChange={(val) => val && handleChange(val)}
+            onChange={(val) => handleChange(val)}
+            {...other}
         />
     );
   }

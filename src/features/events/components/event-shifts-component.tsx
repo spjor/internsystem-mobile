@@ -8,7 +8,6 @@ import useDeleteEventShift from "../hooks/use-delete-event-shift";
 import useAuth from "src/hooks/use-auth";
 import queryClient from "src/lib/react-query";
 import { useState } from "react";
-import UserSelect from "src/features/users/components/user-select";
 import IconEditButton from "src/components/buttons/IconEditButton";
 import { useDisclosure } from "@mantine/hooks";
 import EditShiftForm from "./edit-shift-form";
@@ -99,12 +98,14 @@ export default function EventShiftsComponent({ eventId }: EventShiftsComponentPr
 
     return (
         <Table>
-             <Modal miw="300" opened={editShiftOpened} onClose={closeEditShift} title="Meld på vakt" size="auto">
+            <Modal miw="300" opened={editShiftOpened} onClose={closeEditShift} title="Meld på vakt" size="auto">
+                {selectedShift && 
                     <EditShiftForm
                         shift={selectedShift}
                         onSuccess={handleEditSuccess} 
                     />
-                </Modal>
+                }
+            </Modal>
             {items}
         </Table>
     );
