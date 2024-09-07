@@ -4,7 +4,6 @@ import React from "react";
 import KronbarLogoLink from "../logo/kronbar-logo-link";
 import { useDisclosure } from "@mantine/hooks";
 import useAuth from "src/hooks/use-auth";
-import Priviledge from "src/types/priviledge";
 import { IconChevronDown } from "@tabler/icons-react";
 
 interface NavbarItemProps {
@@ -14,7 +13,7 @@ interface NavbarItemProps {
 }
 
 function Navbar() {
-    const { isAuthenticated, logout, getPriviledge } = useAuth();
+    const { isAuthenticated, logout} = useAuth();
     const navigate = useNavigate();
     const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
     const justifyHeader = useMatches({ base: 'space-between', sm: 'space-around'});
@@ -53,38 +52,10 @@ function Navbar() {
     const mainItemsProps: NavbarItemProps[] = [
         { label: "Hovedside", route: "/" },
     ]
-
-    if(getPriviledge() >= Priviledge.ShiftLeader) {
-        mainItemsProps.push(
-            { 
-                label: "Arrangement", route: "/events", children: [
-                    {label: "Legg til arrangement", route: "/events/new"}
-                    
-                ] });
-    } else {
-        mainItemsProps.push({ label: "Arrangement", route: "/events" });
-    }
-
-
-    if(getPriviledge() >= Priviledge.ShiftLeader) {
-        mainItemsProps.push(
-            { 
-                label: "Frivillige", route: "/users", children: [
-                    {label: "Legg til ny tøffing", route: "/users/new"}
-                    
-                ] });
-        mainItemsProps.push(
-            { 
-                label: "Vakter", route: "/shifts"
-            });
-        
-    }
-
-    if(getPriviledge() >= Priviledge.SuperUser) {
-        mainItemsProps.push({ 
-            label: "Roller", route: "/roles"});
-    }
-
+    mainItemsProps.push({ label: "Arrangement", route: "/events" });
+    mainItemsProps.push({label: "Frivillige", route: "/users"});
+    mainItemsProps.push({label: "Vakter", route: "/shifts"});
+    mainItemsProps.push({label: "Roller", route: "/roles"});
     mainItemsProps.push({ label: "Informasjon", route: "/information" });
 
     const rightItemsProps = [

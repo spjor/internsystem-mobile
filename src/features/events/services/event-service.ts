@@ -1,6 +1,7 @@
 import api from 'src/lib/api-client';
 import Event from 'src/types/event'
 import Shift from 'src/types/shift';
+import Shift from 'src/types/shift';
 
 const ENDPOINT = 'event';
 
