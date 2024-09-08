@@ -186,6 +186,24 @@ export async function resetPassword(token: string, newPassword: string): Promise
     }
 }
 
+type UpdateUserInfoInput = {
+    name: string;
+    email: string;
+    ssn: string;
+    priviledge: number;
+    points: number;
+};
+
+export async function updateUserInfo(phone: string, payload: UpdateUserInfoInput): Promise<void> {
+    console.log("Payload:", payload);
+    try {
+        await api.put(`${ENDPOINT}/${phone}/update-info`, payload);
+    } catch (error) {
+        console.error('Error updating user info:', error);
+        throw error;
+    }
+}
+
 
 // Phone Recovery
 /*

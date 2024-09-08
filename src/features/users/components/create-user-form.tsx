@@ -1,12 +1,14 @@
 import { Button, Checkbox, Fieldset, MultiSelect, PasswordInput, Select, Stack, Text, TextInput, Tooltip } from "@mantine/core";
 import { hasLength, isEmail, isNotEmpty, matches, useForm } from "@mantine/form";
 import useCreateUser from "../hooks/use-create-user";
+import useRoles from "src/features/roles/hooks/use-roles"; 
 
 interface CreateUserFormProps {
     onSuccess: (phone: string) => void
 }
 
 export default function CreateUserForm({ onSuccess }: CreateUserFormProps) {
+    const { data: rolesData, isLoading: isLoadingRoles } = useRoles();
     const form = useForm({
         mode: 'uncontrolled',
         initialValues: {
@@ -14,7 +16,7 @@ export default function CreateUserForm({ onSuccess }: CreateUserFormProps) {
             phone: '',
             email: '',
             ssn: '',
-            roles: [] as string[],
+            roles: [] as number[],  
             password: '',
             priviledge: '1'
         },
@@ -24,9 +26,9 @@ export default function CreateUserForm({ onSuccess }: CreateUserFormProps) {
             phone: hasLength({ min: 8 }, 'Telefon må være minst 8 siffer'),
             email: isEmail('Ugyldig e-post'),
             ssn: matches(/^[0-9]{1,6}$/, 'Fødselsdato må være nøyaktig 6 siffer'),
-            roles: (value) => (value ? null : 'Dette e rart hvis du ser. Vet isje hvorfor dette skjer tbh'),
-            password: isNotEmpty('Utrygt å ikke ha passord vettu!'),
-            priviledge: isNotEmpty('Du må da velge ett tilgangsnivå! Skal ikke personen få tilgang til noe?')
+            roles: (value) => (value.length > 0 ? null : 'Vennligst velg minst en rolle'),
+            password: isNotEmpty('Passord er påkrevd'),
+            priviledge: isNotEmpty('Du må velge et tilgangsnivå')
         },        
 
         validateInputOnBlur: true,
@@ -40,8 +42,16 @@ export default function CreateUserForm({ onSuccess }: CreateUserFormProps) {
     const createUser = useCreateUser();
 
     const handleSubmit = async ({ roles, priviledge, ...other }: typeof form.values) => {
+        console.log({
+            roles: roles, 
+            priviledge: parseInt(priviledge),
+            ...other
+        });
+    
+        
+        
         createUser.mutate({
-            roles: roles.map((role) => parseInt(role)),
+            roles: roles,  
             priveledge: parseInt(priviledge),
             ...other
 
@@ -53,11 +63,6 @@ export default function CreateUserForm({ onSuccess }: CreateUserFormProps) {
     const fieldsetProps = {
         radius: "md",
     }
-
-    const roles = [
-        { value: "1", label: "idk (frontend test data)" },
-        { value: "2", label: "evi (mer test data)" }
-    ]
 
     const priviledges = [
         {
@@ -107,14 +112,16 @@ export default function CreateUserForm({ onSuccess }: CreateUserFormProps) {
                 </Fieldset>
 
                 <Fieldset legend="Roller" {...fieldsetProps}>
-                    <MultiSelect
+                <MultiSelect
                         label="Brukergrupper"
-                        data={roles}
+                        data={rolesData?.map(role => ({ value: role.roleId.toString(), label: role.description })) || []}  // Convert roleId to string
                         withScrollArea={false}
                         searchable
+                        disabled={isLoadingRoles} 
                         key={form.key('roles')}
                         {...form.getInputProps('roles')}
-                    />
+/>
+
                     <Select
                         label="Tilgangsnivå"
                         data={priviledges}
