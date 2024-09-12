@@ -1,4 +1,4 @@
-import { Button, Group, Loader, Modal, Table } from "@mantine/core";
+import { Button, Dialog, Group, Loader, Modal, Table, Text } from "@mantine/core";
 import useEventShifts from "../hooks/use-event-shifts";
 import { toTimeIntervalString } from "src/util/date-format";
 import IconDeleteButton from "src/components/buttons/IconDeleteButton";
@@ -20,13 +20,15 @@ interface EventShiftsComponentProps {
 export default function EventShiftsComponent({ eventId }: EventShiftsComponentProps) {
     const { data, isLoading, isError, error } = useEventShifts(eventId);
     const joinShift = useJoinShift();
-    const updateShift = useUpdateEventShift();
     const deleteShift = useDeleteEventShift();
 
     const { getUserId } = useAuth();
 
     const [selectedShift, setSelectedShift] = useState<Shift>();
     const [editShiftOpened, { open: openEditShift, close: closeEditShift }] = useDisclosure(false);
+
+    let dialogText = "";
+    const [dialogOpened, { open: openDialog, close: closeDialog }] = useDisclosure(false);
 
     if(isLoading) {
         return <Loader />
@@ -47,11 +49,11 @@ export default function EventShiftsComponent({ eventId }: EventShiftsComponentPr
     }
 
     const handleJoinClick = (shift: Shift) => {
-        shift.userPhone = getUserId();
-
         joinShift.mutate(shift.id,
             {
-                onSuccess: () => {
+                onSuccess: (data) => {
+                    dialogText = data;
+                    openDialog();
                     invalidateShiftQuery();
                 }
             }
@@ -108,6 +110,9 @@ export default function EventShiftsComponent({ eventId }: EventShiftsComponentPr
                     />
                 }
             </Modal>
+            <Dialog opened={dialogOpened} withCloseButton onClose={closeDialog} size="lg" radius="md">
+                <Text>Forespørsel sendt</Text>
+            </Dialog>
             {items}
         </Table>
     );
