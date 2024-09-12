@@ -2,7 +2,7 @@ import { Button, Fieldset, NumberInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import RoleSelect from "src/features/roles/components/role-select";
 import { DateTimePicker } from "@mantine/dates";
-import useCreateEventShifts from "../hooks/use-create-event-shift";
+import useCreateEventShifts from "src/features/events/hooks/use-create-shift";
 
 interface CreateEventShiftFormProps {
     eventId: number,

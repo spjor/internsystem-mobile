@@ -1,7 +1,6 @@
 import api from 'src/lib/api-client';
 import Event from 'src/types/event'
 import Shift from 'src/types/shift';
-import Shift from 'src/types/shift';
 
 const ENDPOINT = 'event';
 
@@ -92,16 +91,6 @@ export async function deleteEvent(id: number): Promise<void> {
     await api.delete(`${ENDPOINT}/${id}`);
 }
 
-type EventSignUp = {
-    eventId: number
-    userPhone: string,
-    role: number,
-}
-
-export async function signUpForEvent({ eventId, ...payload }: EventSignUp): Promise<void> {
-    await api.post(`eventattendance/${eventId}/register`, payload);
-}
-
 type CreateEventShiftsInput = {
     eventId: number,
     role: number,
@@ -126,7 +115,7 @@ type RawEventShiftData = {
     toDate: string,
 }
 
-function transformEventShift(shift: RawEventShiftData) {
+function transformEventShift(shift: RawEventShiftData): Shift {
     return {
         ...shift,
         fromDate: new Date(shift.fromDate),
@@ -165,4 +154,12 @@ export async function deleteEventShift(id: number): Promise<Shift> {
     const shift = transformEventShift(data);
     
     return shift;
+}
+
+type ShiftRequestStatus = "accepted" | "pending" | "declined";
+ 
+export async function requestJoinShift(shiftId: number): Promise<ShiftRequestStatus> {
+    const { data } = await api.post(`shift/${shiftId}/join`);
+    
+    return data.status;
 }

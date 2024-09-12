@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { createEventShifts } from "src/features/events/services/event-service";
 
-export default function useCreateEventShifts() {
+export default function useCreateShifts() {
     const mutation = useMutation({
         mutationFn: createEventShifts
     });

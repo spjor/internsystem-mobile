@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Shift from "src/types/shift";
-import useUpdateEventShift from "../hooks/use-update-event-shift";
+import useUpdateEventShift from "../hooks/use-update-shift";
 import UserSelect from "src/features/users/components/user-select";
 import { Button, Stack } from "@mantine/core";
 import RoleSelect from "src/features/roles/components/role-select";

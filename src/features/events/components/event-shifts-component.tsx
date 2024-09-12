@@ -3,14 +3,15 @@ import useEventShifts from "../hooks/use-event-shifts";
 import { toTimeIntervalString } from "src/util/date-format";
 import IconDeleteButton from "src/components/buttons/IconDeleteButton";
 import Shift from "src/types/shift";
-import useUpdateEventShift from "../hooks/use-update-event-shift";
-import useDeleteEventShift from "../hooks/use-delete-event-shift";
+import useUpdateEventShift from "../hooks/use-update-shift";
+import useDeleteEventShift from "../hooks/use-delete-shift";
 import useAuth from "src/hooks/use-auth";
 import queryClient from "src/lib/react-query";
 import { useState } from "react";
 import IconEditButton from "src/components/buttons/IconEditButton";
 import { useDisclosure } from "@mantine/hooks";
 import EditShiftForm from "./edit-shift-form";
+import useJoinShift from "../hooks/use-join-shift";
 
 interface EventShiftsComponentProps {
     eventId: number
@@ -18,6 +19,7 @@ interface EventShiftsComponentProps {
 
 export default function EventShiftsComponent({ eventId }: EventShiftsComponentProps) {
     const { data, isLoading, isError, error } = useEventShifts(eventId);
+    const joinShift = useJoinShift();
     const updateShift = useUpdateEventShift();
     const deleteShift = useDeleteEventShift();
 
@@ -44,10 +46,10 @@ export default function EventShiftsComponent({ eventId }: EventShiftsComponentPr
         })
     }
 
-    const handleSignUpClick = (shift: Shift) => {
+    const handleJoinClick = (shift: Shift) => {
         shift.userPhone = getUserId();
 
-        updateShift.mutate(shift,
+        joinShift.mutate(shift.id,
             {
                 onSuccess: () => {
                     invalidateShiftQuery();
@@ -84,7 +86,7 @@ export default function EventShiftsComponent({ eventId }: EventShiftsComponentPr
                 <Table.Td>
                     {shift.userName
                         ? shift.userName
-                        : <Button onClick={() => handleSignUpClick(shift)} variant="light" size="compact-xs">Meld på</Button>}
+                        : <Button onClick={() => handleJoinClick(shift)} variant="light" size="compact-xs">Meld på</Button>}
                 </Table.Td>
                 <Table.Td>
                     <Group align="center" justify="flex-end">

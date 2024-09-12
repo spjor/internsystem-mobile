@@ -13,14 +13,13 @@ import useDeleteEvent from "src/features/events/hooks/use-delete-event";
 import queryClient from "src/lib/react-query";
 import CreateEventShiftsForm from "src/features/events/components/create-event-shifts-form";
 import useEvent from "src/features/events/hooks/use-event";
-import EventSignUpForm from "src/features/events/components/event-signup-form";
 
 export default function ViewEvents() {
     const [eventId, setEventId] = useState<number>(); 
     
     const [editEventOpened, { open: openEditEvent, close: closeEditEvent }] = useDisclosure(false);
     const [createShiftsOpened, { open: openCreateShifts, close: closeCreateShifts }] = useDisclosure(false);
-    const [signUpOpened, { open: openSignUp, close: closeSignUp }] = useDisclosure(false);
+    const [signUpOpened, { open: openJoinEvent, close: closeJoinEvent }] = useDisclosure(false);
 
     const event = useEvent(eventId ? eventId : -1);
     const deleteEvent = useDeleteEvent();
@@ -51,7 +50,7 @@ export default function ViewEvents() {
         onSuccess: () => invalidateGetEventQueries
     });
 
-    const handleSignUpClick = () => openSignUp();
+    const handleJoinEventClick = () => openJoinEvent();
 
     const handleEditEventSuccess = () => {
         closeEditEvent();
@@ -64,8 +63,8 @@ export default function ViewEvents() {
 
     }
 
-    const handleSignUpSuccess = () => {
-        closeSignUp();
+    const handleJoinEventSuccess = () => {
+        closeJoinEvent();
         invalidateGetEventQueries();
     }
 
@@ -113,17 +112,6 @@ export default function ViewEvents() {
                                 <EventInfoComponent eventId={eventId} />
                                 
                                 </Stack>
-                                <Card.Section>
-                                    <Modal miw="300" opened={signUpOpened} onClose={closeSignUp} title="Meld på vakt" size="auto">
-                                        <EventSignUpForm
-                                            eventId={eventId} 
-                                            onSuccess={handleSignUpSuccess} 
-                                        />
-                                    </Modal>
-                                    <Button fullWidth onClick={handleSignUpClick}>
-                                        Bli med!
-                                    </Button>
-                                </Card.Section>   
                                
                                
                                                             
