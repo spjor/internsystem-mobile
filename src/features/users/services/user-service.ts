@@ -42,7 +42,8 @@ type UserResponse = {
     suspended: boolean,
     points: number,
     shiftsThisSemester: number,
-    totalShifts: number
+    totalShifts: number,
+    temporaryleave: boolean
 }
 
 function transformUser(data: UserResponse): User {
@@ -72,6 +73,7 @@ function transformUser(data: UserResponse): User {
         shiftsThisSemester: data.shiftsThisSemester,
         totalShifts: data.totalShifts,
         maxShiftRequirement: maxShiftRequirement,
+        temporaryleave: data.temporaryleave
     };
 }
 
@@ -166,6 +168,37 @@ export async function updateUserRole(phone: string, roleId: number): Promise<voi
     await api.post(`/user/${phone}/assign-role`, { roleId });
 }
 
+export async function updateUserRoles(phone: string, roleIds: number[]): Promise<void> {
+    try {
+        await api.put(`/user/${phone}/update-roles`, roleIds);
+    } catch (error) {
+        console.error('Error updating roles:', error);
+        throw error;
+    }
+}
+
+export const suspendUser = async (phone: string, suspendData: { suspendedDate: string | null, suspensionReason: string, suspendedByPhone: string }) => {
+    try {
+      const response = await api.put(`/user/${phone}/suspend`, suspendData);
+      return response.data;
+    } catch (error) {
+      console.error('Error suspending user:', error);
+      throw error;
+    }
+  };
+
+
+  export const markUserTempleave = async (phone: string, templeaveData: { templeaveDate: string | null, templeaveText: string, templeaveByPhone: string }) => {
+    try {
+      const response = await api.put(`/user/${phone}/templeave`, templeaveData);
+      return response.data;
+    } catch (error) {
+      console.error('Error marking user on temporary leave:', error);
+      throw error;
+    }
+  };
+  
+
 
 // Password Reset
 export async function requestPasswordReset(email: string): Promise<void> {
@@ -203,6 +236,32 @@ export async function updateUserInfo(phone: string, payload: UpdateUserInfoInput
         throw error;
     }
 }
+
+// Unsuspend User Function
+export const unsuspendUser = async (phone: string): Promise<void> => {
+    try {
+      const response = await api.post(`/user/updateStatus`, null, {
+        params: { phone, suspended: false }
+      });
+      return response.data;
+    } catch (error) {
+      console.error('Error unsuspending user:', error);
+      throw error;
+    }
+  };
+  
+  // Remove Temporary Leave Function
+  export const removeTemporaryLeave = async (phone: string): Promise<void> => {
+    try {
+      const response = await api.post(`/user/updateStatus`, null, {
+        params: { phone, temporaryLeave: false }
+      });
+      return response.data;
+    } catch (error) {
+      console.error('Error removing temporary leave:', error);
+      throw error;
+    }
+  };
 
 
 // Phone Recovery

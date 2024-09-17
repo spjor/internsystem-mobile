@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Center, Loader, Table } from "@mantine/core";
+import { Center, Loader, Table, SegmentedControl } from "@mantine/core";
 import useUsers from "../hooks/use-users";
 import Priviledge from "src/types/priviledge";
 import { formatBirthday } from "src/util/date-format";
@@ -11,6 +11,7 @@ export default function UsersList() {
     const [selectedUser, setSelectedUser] = useState<User | null>(null);
     const [modalOpened, setModalOpened] = useState(false);
     const [sortConfig, setSortConfig] = useState<{ key: keyof User, direction: 'ascending' | 'descending' } | null>(null);
+    const [statusFilter, setStatusFilter] = useState<string>('Active'); 
 
     if (isLoading) {
         return <Center w="100%" h="100%"><Loader /></Center>;
@@ -80,8 +81,22 @@ export default function UsersList() {
         return bValue - aValue; 
     });
 
+    // Filter data by status
+    const filteredData = preSortedData.filter(user => {
+        switch (statusFilter) {
+            case 'Active':
+                return !user.suspended && !user.temporaryleave; 
+            case 'Suspended':
+                return user.suspended === true; 
+            case 'Temporary Leave':
+                return user.temporaryleave === true;
+            default:
+                return true;
+        }
+    });
+
     const sortedData = sortConfig
-        ? [...preSortedData].sort((a, b) => {
+        ? [...filteredData].sort((a, b) => {
             let aValue = getSortableValue(a, sortConfig.key);
             let bValue = getSortableValue(b, sortConfig.key);
 
@@ -98,7 +113,7 @@ export default function UsersList() {
             }
             return 0;
         })
-        : preSortedData;
+        : filteredData;
 
     const getSortIndicator = (key: keyof User) => {
         if (sortConfig && sortConfig.key === key) {
@@ -120,12 +135,23 @@ export default function UsersList() {
             <Table.Td>
                 {user.roles.map(role => role.description).join(', ')}
             </Table.Td>
-            <Table.Td>{user.suspended ? 'Inactive' : 'Active'}</Table.Td> 
+            <Table.Td>{user.suspended ? 'Suspended' : user.temporaryleave ? 'Temporary Leave' : 'Active'}</Table.Td> 
         </Table.Tr>
     ));
 
     return (
         <>
+            <SegmentedControl
+                value={statusFilter}
+                onChange={setStatusFilter}
+                data={[
+                    { label: 'Active', value: 'Active' },
+                    { label: 'Suspended', value: 'Suspended' },
+                    { label: 'Temporary Leave', value: 'Temporary Leave' }
+                ]}
+                fullWidth
+            />
+
             <Table striped highlightOnHover withTableBorder>
                 <Table.Thead>
                     <Table.Tr>
@@ -153,5 +179,5 @@ export default function UsersList() {
                 />
             )}
         </>
-    )
+    );
 }

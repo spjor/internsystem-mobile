@@ -13,6 +13,7 @@ type User = {
     shiftsThisSemester: number,
     totalShifts: number,
     maxShiftRequirement: number,
+    temporaryleave: boolean,
     
 }
 
