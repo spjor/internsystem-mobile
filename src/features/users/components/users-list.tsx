@@ -25,6 +25,8 @@ export default function UsersList() {
         return <p>Ingen her om sommeren</p>;
     }
 
+
+
     const getPriviledgeString = (priviledge: Priviledge) => {
         switch (priviledge) {
             case Priviledge.SuperUser:
@@ -129,7 +131,7 @@ export default function UsersList() {
             <Table.Td>{user.email}</Table.Td>
             <Table.Td>{formatBirthday(user.ssn)}</Table.Td>
             <Table.Td>{user.totalShifts ?? 0}</Table.Td> 
-            <Table.Td>{`${user.shiftsThisSemester ?? 0}/${user.maxShiftRequirement ?? 0}`}</Table.Td>
+            <Table.Td>{`${user.shiftsThisSemester ?? 0}/${user.shiftRequirement ?? 0}`}</Table.Td>
             <Table.Td>{user.points ?? 0}</Table.Td> 
             <Table.Td>{getPriviledgeString(user.priveledge)}</Table.Td>
             <Table.Td>

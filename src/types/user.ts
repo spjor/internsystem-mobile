@@ -14,6 +14,10 @@ type User = {
     totalShifts: number,
     maxShiftRequirement: number,
     temporaryleave: boolean,
+    suspendedText: string,
+    templeaveText: string,
+    pointsChangeText: string,
+    shiftRequirement: number
     
 }
 

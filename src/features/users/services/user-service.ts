@@ -43,7 +43,11 @@ type UserResponse = {
     points: number,
     shiftsThisSemester: number,
     totalShifts: number,
-    temporaryleave: boolean
+    temporaryleave: boolean,
+    suspendedText: string,
+    templeaveText: string,
+    pointsChangeText: string,
+    shiftRequirement: number
 }
 
 function transformUser(data: UserResponse): User {
@@ -73,7 +77,11 @@ function transformUser(data: UserResponse): User {
         shiftsThisSemester: data.shiftsThisSemester,
         totalShifts: data.totalShifts,
         maxShiftRequirement: maxShiftRequirement,
-        temporaryleave: data.temporaryleave
+        temporaryleave: data.temporaryleave,
+        suspendedText: data.suspendedText,
+        templeaveText: data.templeaveText,
+        pointsChangeText: data.pointsChangeText,
+        shiftRequirement: data.shiftRequirement
     };
 }
 
@@ -224,7 +232,7 @@ type UpdateUserInfoInput = {
     email: string;
     ssn: string;
     priviledge: number;
-    points: number;
+    shiftRequirement: number;
 };
 
 export async function updateUserInfo(phone: string, payload: UpdateUserInfoInput): Promise<void> {
@@ -263,6 +271,19 @@ export const unsuspendUser = async (phone: string): Promise<void> => {
     }
   };
 
+  export const updateUserPoints = async (phone: string, newPoints: number, pointsChangeText: string, updatedByPhone: string): Promise<void> => {
+    try {
+        const response = await api.put(`/user/${phone}/points`, {
+            newPoints: newPoints,
+            pointsChangeText: pointsChangeText,
+            updatedPointsBy: updatedByPhone
+        });
+        return response.data;
+    } catch (error) {
+        console.error('Error updating points:', error);
+        throw error;
+    }
+};
 
 // Phone Recovery
 /*

@@ -5,6 +5,7 @@ import UserEditPanel from './UserEditPanel';
 import { useState } from 'react';
 import UserSuspendPanel from './UserSuspendedPanel';
 import UserTempleavePanel from './UserTempLeavePanel';
+import UserPointsEditPanel from './UserPointsPanel';
 
 function UserModal({ opened, onClose, user, onSave }: UserModalProps) {
   const [activeTab, setActiveTab] = useState<string>('info');
@@ -21,7 +22,8 @@ function UserModal({ opened, onClose, user, onSave }: UserModalProps) {
           <Tabs.Tab value="info">Info</Tabs.Tab>
           <Tabs.Tab value="edit">Edit</Tabs.Tab>
           <Tabs.Tab value="suspend">Suspend</Tabs.Tab>
-          <Tabs.Tab value="templeave">Temporary Leave</Tabs.Tab> {/* Add the new tab */}
+          <Tabs.Tab value="templeave">Temporary Leave</Tabs.Tab>
+          <Tabs.Tab value="points">Points Edit</Tabs.Tab>  {/* New Tab for Points Edit */}
         </Tabs.List>
 
         {/* Separate components for each panel */}
@@ -33,13 +35,18 @@ function UserModal({ opened, onClose, user, onSave }: UserModalProps) {
           <UserEditPanel user={user} onSave={onSave} onClose={onClose} />
         </Tabs.Panel>
 
-        <Tabs.Panel value="suspend" pt="xs"> {/* Suspend Tab Panel */}
+        <Tabs.Panel value="suspend" pt="xs"> 
           <UserSuspendPanel user={user} onSave={onSave} />
         </Tabs.Panel>
 
-        <Tabs.Panel value="templeave" pt="xs"> {/* Temporary Leave Tab Panel */}
+        <Tabs.Panel value="templeave" pt="xs"> 
           <UserTempleavePanel user={user} onSave={onSave} />
         </Tabs.Panel>
+
+        <Tabs.Panel value="points" pt="xs">  {/* New Points Edit Tab Panel */}
+          <UserPointsEditPanel user={user} onSave={onSave} />
+        </Tabs.Panel>
+
       </Tabs>
     </Modal>
   );

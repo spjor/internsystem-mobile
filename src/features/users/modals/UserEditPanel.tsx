@@ -1,4 +1,4 @@
-import { Stack, TextInput, Select, MultiSelect, NumberInput, Button, Group } from '@mantine/core';
+import { Stack, TextInput, Select, MultiSelect, Button, Group, NumberInput } from '@mantine/core';
 import { updateUserPhone, updateUserRoles, updateUserInfo, unsuspendUser, removeTemporaryLeave } from '../services/user-service';
 import { useEffect, useState } from 'react';
 import { getAllRole } from 'src/features/roles/services/role-service';
@@ -16,7 +16,7 @@ const UserEditPanel: React.FC<UserEditPanelProps> = ({ user, onSave, onClose }) 
   const [email, setEmail] = useState<string>(user.email);
   const [birthday, setBirthday] = useState<string>(user.ssn);
   const [privilege, setPrivilege] = useState<number>(user.priveledge);
-  const [points, setPoints] = useState<number>(user.points || 0);
+  const [shiftRequirement, setShiftRequirement] = useState<number>(user.shiftRequirement); // Add state for ShiftRequirement
   const [selectedRoles, setSelectedRoles] = useState<string[]>(user.roles.map(role => role.roleId.toString()));
   const [availableRoles, setAvailableRoles] = useState<{ value: string, label: string }[]>([]);
 
@@ -35,7 +35,7 @@ const UserEditPanel: React.FC<UserEditPanelProps> = ({ user, onSave, onClose }) 
 
   const handleSave = async () => {
     try {
-      await updateUserInfo(user.phone, { name, email, ssn: birthday, priviledge: privilege, points });
+      await updateUserInfo(user.phone, { name, email, ssn: birthday, priviledge: privilege, shiftRequirement }); // Include ShiftRequirement
       if (phone !== user.phone) await updateUserPhone(user.phone, phone);
       const updatedRoles = selectedRoles.map(roleId => parseInt(roleId, 10));
       await updateUserRoles(user.phone, updatedRoles);
@@ -81,19 +81,13 @@ const UserEditPanel: React.FC<UserEditPanelProps> = ({ user, onSave, onClose }) 
           { value: '3', label: 'Superbruker' }
         ]}
       />
-   <NumberInput
-      label="Points"
-      value={points}
-      onChange={(value) => {
-        if (typeof value === 'string') {
-          setPoints(parseInt(value, 10)); 
-        } else {
-          setPoints(value || 0); 
-        }
-      }}
-      min={0}
-   />
-
+      {/* Add the ShiftRequirement input */}
+      <NumberInput
+        label="Shift Requirement"
+        value={shiftRequirement}
+        onChange={(value) => setShiftRequirement(Number(value ?? 0))} // Handle null values
+        min={0}
+      />
       <MultiSelect
         label="Roles"
         data={availableRoles}
@@ -104,12 +98,9 @@ const UserEditPanel: React.FC<UserEditPanelProps> = ({ user, onSave, onClose }) 
         nothingFoundMessage="No options"
       />
 
-      
       <Group justify="right" mt="md">
-        
         <Button onClick={handleSave} color="red">Save</Button>
         
-      
         {user.suspended && (
           <Button color="red" onClick={handleUnsuspend}>
             Unsuspend User
@@ -120,8 +111,7 @@ const UserEditPanel: React.FC<UserEditPanelProps> = ({ user, onSave, onClose }) 
             Remove Temporary Leave
           </Button>
         )}
-
-       
+        
         <Button color="red" onClick={onClose}>Cancel</Button>
       </Group>
     </Stack>
