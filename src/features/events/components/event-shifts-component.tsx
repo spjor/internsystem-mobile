@@ -3,9 +3,8 @@ import useEventShifts from "../hooks/use-event-shifts";
 import { toTimeIntervalString } from "src/util/date-format";
 import IconDeleteButton from "src/components/buttons/IconDeleteButton";
 import Shift from "src/types/shift";
-import useUpdateEventShift from "../hooks/use-update-shift";
 import useDeleteEventShift from "../hooks/use-delete-shift";
-import useAuth from "src/hooks/use-auth";
+//import useAuth from "src/hooks/use-auth";
 import queryClient from "src/lib/react-query";
 import { useState } from "react";
 import IconEditButton from "src/components/buttons/IconEditButton";
@@ -22,11 +21,16 @@ export default function EventShiftsComponent({ eventId }: EventShiftsComponentPr
     const joinShift = useJoinShift();
     const deleteShift = useDeleteEventShift();
 
-    const { getUserId } = useAuth();
+    
+   
+    //const { getUserId } = useAuth();
 
     const [selectedShift, setSelectedShift] = useState<Shift>();
     const [editShiftOpened, { open: openEditShift, close: closeEditShift }] = useDisclosure(false);
 
+    // eslint-disable-next-line
+    // @ts-ignore
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     let dialogText = "";
     const [dialogOpened, { open: openDialog, close: closeDialog }] = useDisclosure(false);
 

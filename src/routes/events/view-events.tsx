@@ -19,6 +19,9 @@ export default function ViewEvents() {
     
     const [editEventOpened, { open: openEditEvent, close: closeEditEvent }] = useDisclosure(false);
     const [createShiftsOpened, { open: openCreateShifts, close: closeCreateShifts }] = useDisclosure(false);
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars,@typescript-eslint/ban-ts-comment
+    // @ts-expect-error
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const [signUpOpened, { open: openJoinEvent, close: closeJoinEvent }] = useDisclosure(false);
 
     const event = useEvent(eventId ? eventId : -1);
@@ -50,6 +53,9 @@ export default function ViewEvents() {
         onSuccess: () => invalidateGetEventQueries
     });
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars,@typescript-eslint/ban-ts-comment
+    // @ts-expect-error
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const handleJoinEventClick = () => openJoinEvent();
 
     const handleEditEventSuccess = () => {
@@ -63,6 +69,9 @@ export default function ViewEvents() {
 
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars,@typescript-eslint/ban-ts-comment
+    // @ts-expect-error
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const handleJoinEventSuccess = () => {
         closeJoinEvent();
         invalidateGetEventQueries();
