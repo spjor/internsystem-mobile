@@ -6,7 +6,7 @@ const ENDPOINT = 'event';
 
 type CreateEventInput = {
     name: string,
-    description: string,
+    description: string | "",
     fromDate: Date,
     toDate: Date,
     hidden: number,
@@ -27,7 +27,7 @@ export async function createEvent(payload: CreateEventInput): Promise<EventCreat
 type RawEventData = {
     id: number,
     name: string,
-    description: string,
+    description?: string,
     createdDate: string,
     creator: string,
     eventType: number,
@@ -50,11 +50,12 @@ type RawEventData = {
     }[]
 }
 
-function transformEvent({ createdDate, fromDate, toDate, ...other }: RawEventData) {
+function transformEvent({ createdDate, fromDate, toDate, description, ...other }: RawEventData) {
     return {
         createdDate: new Date(createdDate),
         fromDate: new Date(fromDate),
         toDate: new Date(toDate),
+        description: description ?? '',
         ...other
     }
 }

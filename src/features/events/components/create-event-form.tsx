@@ -30,7 +30,7 @@ export default function CreateEventForm({ onSuccess }: CreateEventFormProps) {
 
         createEvent.mutate({
             name: input.name,
-            description: input.description,
+            description: input.description ? input.description : '',
             eventTypeId: input.type,
             fromDate: input.fromDate,
             toDate: input.toDate,
@@ -53,7 +53,9 @@ export default function CreateEventForm({ onSuccess }: CreateEventFormProps) {
                 />
                 <Textarea                        
                     label="Beskrivelse"
-                    required
+                    placeholder="Skriv en beskrivelse av arrangementet dersom nødvendig"
+                    required={false}
+                    withAsterisk={false}
                     autoFocus
                     key={form.key('description')}
                     {...form.getInputProps('description')}

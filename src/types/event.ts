@@ -1,7 +1,7 @@
 type Event = {
     id: number,
     name: string,
-    description: string,
+    description: string | "",
     createdDate: Date,
     creator: string,
     eventType: number,

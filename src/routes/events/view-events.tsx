@@ -21,7 +21,6 @@ export default function ViewEvents() {
     const [createShiftsOpened, { open: openCreateShifts, close: closeCreateShifts }] = useDisclosure(false);
     const [signUpOpened, { open: openJoinEvent, close: closeJoinEvent }] = useDisclosure(false);
 
-    const event = useEvent(eventId ? eventId : -1);
     const deleteEvent = useDeleteEvent();
 
     const navigate = useNavigate();
@@ -69,6 +68,8 @@ export default function ViewEvents() {
     }
 
     const hasSelectedEvent = eventId != undefined;
+    const event = useEvent(eventId as number);
+
 
     return (    
         <DefaultPageLayout title="Arrangementer">
