@@ -8,10 +8,8 @@ const api = axios.create({
     headers: { 'Access-Control-Allow-Credentials': '*' },
 });
 
-/* Adds jwt access token to request headers (if token exists) */
 api.interceptors.request.use(
     async (config) => {
-        console.log(config.data);
         
         const accessToken = getAccessToken();
 
@@ -30,7 +28,6 @@ api.interceptors.response.use(
         console.log(error);
         
         if (error.response && error.response.status === 401) {
-            // Handle token expiration here (e.g., logout, refresh token)
             clearAccessToken();
             router.navigate('/login');
         }

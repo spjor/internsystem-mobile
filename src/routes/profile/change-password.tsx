@@ -12,52 +12,51 @@ const ChangePassword: React.FC = () => {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        setError(null); 
-
-        
+        setError(null);
+       
         if (newPassword !== confirmPassword) {
-            setError("New password and confirmation do not match.");
+            setError("Nytt passord og bekreftelse stemmer ikke overens.");
             return;
         }
 
         try {
-            const phone = getUserId(); 
+            const phone = getUserId();
             const isVerified = await verifyPassword(phone, currentPassword);
+
             if (!isVerified) {
-                setError("Current password is incorrect.");
+                setError("Nåværende passord er feil.");
                 return;
             }
-
-      
+     
             await updateUserPassword(phone, newPassword);
-            alert("Password updated successfully.");
+            alert("Passord oppdatert.");
         } catch (err) {
             console.error("Error changing password:", err);
-            setError("An error occurred while updating the password.");
+            setError("En feil oppstod under oppdatering av passord.");
         }
     };
 
     return (
         <form onSubmit={handleSubmit} style={{ maxWidth: '400px', margin: 'auto' }}>
             <Stack>
-                <Fieldset legend="Change Password" style={{ padding: '20px', borderRadius: '8px', border: '1px solid #ccc' }}>
+                <Fieldset legend="Endre passord" style={{ padding: '20px', borderRadius: '8px', border: '1px solid #ccc' }}>
                     <PasswordInput
-                        label="Current Password"
-                        placeholder="Enter your current password"
+                        label="Nåværende passord"
+                        placeholder="Skriv inn ditt nåværende passord"
                         required
                         value={currentPassword}
                         onChange={(e) => setCurrentPassword(e.currentTarget.value)}
                     />
                     <PasswordInput
-                        label="New Password"
-                        placeholder="Enter a new password"
+                        label="Nytt passord"
+                        placeholder="Skriv inn et nytt passord"
                         required
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.currentTarget.value)}
                     />
                     <PasswordInput
-                        label="Confirm New Password"
-                        placeholder="Confirm your new password"
+                        label="Bekreft nytt passord"
+                        placeholder="Bekreft ditt nye passord"
                         required
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.currentTarget.value)}
@@ -65,9 +64,8 @@ const ChangePassword: React.FC = () => {
                     {error && <Text color="red">{error}</Text>}
                 </Fieldset>
             </Stack>
-
             <Button type="submit" fullWidth mt="md" radius="md" style={{ maxWidth: '400px', margin: 'auto' }}>
-                Update Password
+                Oppdater passord
             </Button>
         </form>
     );

@@ -1,5 +1,6 @@
 import api from 'src/lib/api-client';
 import Shift from 'src/types/shift';
+import ShiftRequest from 'src/types/shiftRequest';
 
 const ENDPOINT = '/eventattendance';
 
@@ -86,4 +87,36 @@ export async function getAllEvents(): Promise<Event[]> {
     const { data } = await api.get(ENDPOINT);
 
     return data.map((event: EventResponse) => transformEvent(event));
+}
+
+type AvailabilityResponse = { canAssign: boolean; message: string };
+
+export async function checkShiftAvailability(
+  shiftId: number,
+  userPhone: string,
+  eventId: number
+): Promise<AvailabilityResponse> {
+  const { data } = await api.get(`shift/${shiftId}/check-availability`, {
+    params: { userPhone, eventId }
+  });
+  return data;
+}
+
+export async function getPendingShiftRequests(): Promise<ShiftRequest[]> {
+    const { data } = await api.get('ShiftRequest/pending');
+     return data.map((request: any) => ({
+        ...request,
+        fromDate: new Date(request.fromDate),
+        toDate: new Date(request.toDate)
+        }));
+}
+
+export async function acceptShiftRequest(requestId: number) {
+    const { data } = await api.post(`ShiftRequest/${requestId}/accept`);
+    return data;
+}
+
+export async function declineShiftRequest(requestId: number) {
+    const { data } = await api.post(`ShiftRequest/${requestId}/decline`);
+    return data;
 }

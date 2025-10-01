@@ -24,7 +24,6 @@ type RoleResponse = {
     roleId: number;
     description: string;
     shiftRequirement: number;
-    extraPoints?: number;
     shiftWeight: number;
 };
 
@@ -33,7 +32,6 @@ function transformRole(data: RoleResponse) {
         roleId: data.roleId,
         description: data.description,
         shiftRequirement: data.shiftRequirement,
-        extraPoints: data.extraPoints,
         shiftWeight: data.shiftWeight,
     }
 }

@@ -10,7 +10,8 @@ export function getQueryKey(eventId?: number) {
 export default function useEventShifts(eventId: number) {
     const query = useQuery({
         queryKey: getQueryKey(eventId),
-        queryFn: () => getEventShifts(eventId)
+        queryFn: () => getEventShifts(eventId),
+        enabled: !!eventId
     })
 
     return query;

@@ -1,19 +1,22 @@
-import { Button, Fieldset, Textarea, TextInput } from "@mantine/core";
+import { Button, Fieldset, Textarea, TextInput, Select } from "@mantine/core";
 import { DateTimePicker } from "@mantine/dates";
 import { useForm } from "@mantine/form";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import useEvent from "src/features/events/hooks/use-event";
 import useUpdateEvent from "src/features/events/hooks/use-update-event";
-import PriviledgeSelect from "src/features/priviledge/components/priviledge-select";
+import { getEventTypes } from "src/features/eventType/service/eventType-service";
 import queryClient from "src/lib/react-query";
-import Event from "src/types/event"
+import Event from "src/types/event";
 
 interface EditEventFormProps {
     eventId: number,
     onSuccess: (event: Event) => void
-} 
+}
 
 export default function EditEventForm({ eventId, onSuccess }: EditEventFormProps) {
+    const [selectedEventType, setSelectedEventType] = useState<string>('');
+    
     const form = useForm({
         mode: 'uncontrolled',
         initialValues: {
@@ -23,16 +26,49 @@ export default function EditEventForm({ eventId, onSuccess }: EditEventFormProps
             eventTypeId: 1,
             fromDate: new Date(),
             toDate: new Date(),
-            hidden: 1,
-
         },
+        validate: {
+            name: (value) => value.trim().length === 0 ? 'Navn er påkrevd' : null,
+            eventTypeId: (value) => !value ? 'Arrangementtype er påkrevd' : null,
+            fromDate: (value) => {
+                if (!value) return 'Starttidspunkt er påkrevd';
+                return null;
+            },
+            toDate: (value, values) => {
+                if (!value) return 'Sluttidspunkt er påkrevd';
+                if (!values.fromDate) return null; 
+                
+                if (new Date(value).getTime() <= new Date(values.fromDate).getTime()) {
+                    return 'Sluttidspunkt må være etter starttidspunkt';
+                }
+                
+                return null;
+            },
+        },
+        validateInputOnBlur: true,
+        validateInputOnChange: false,
     });
-    
+   
     const event = useEvent(eventId);
     const updateEvent = useUpdateEvent();
+   
+    const { data: eventTypes } = useQuery({
+        queryKey: ['eventTypes'],
+        queryFn: getEventTypes,
+    });
+
+    const handleFromDateBlur = () => {
+        const fromDate = form.values.fromDate;
+        const toDate = form.values.toDate;
+        
+        if (fromDate && toDate && fromDate >= toDate) {
+            const newEndDate = new Date(fromDate.getTime() + 60 * 60 * 1000); 
+            form.setFieldValue('toDate', newEndDate);
+        }
+    };
 
     useEffect(() => {
-        if(event.data) {
+        if(event.data && eventTypes) {
             const data = {
                 id: event.data.id,
                 name: event.data.name,
@@ -40,17 +76,21 @@ export default function EditEventForm({ eventId, onSuccess }: EditEventFormProps
                 eventTypeId: event.data.eventType,
                 fromDate: event.data.fromDate,
                 toDate: event.data.toDate,
-                hidden: event.data.hidden
             }
             form.setInitialValues(data);
             form.setValues(data);
+            form.resetDirty(); 
+            
+            setSelectedEventType(event.data.eventType.toString());
         }
-    }, []);
+    }, [event.data, eventTypes]);
+
+    if (event.isLoading || !event.data || !eventTypes) {
+        return <div>Loading...</div>;
+    }
 
     const handleSubmit = async (input: typeof form.values) => {
-        console.log(input)
-
-        updateEvent.mutate(input, { 
+        updateEvent.mutate(input, {
                 onSuccess: (event) => {
                     queryClient.invalidateQueries({
                         queryKey: ["events"]
@@ -68,36 +108,59 @@ export default function EditEventForm({ eventId, onSuccess }: EditEventFormProps
             <Fieldset legend="Detaljer" radius="md">
                 <TextInput                        
                     label="Navn"
+                    required
                     autoFocus
                     key={form.key('name')}
                     {...form.getInputProps('name')}
                 />
+                
                 <Textarea                        
                     label="Beskrivelse"
-                    autoFocus
                     key={form.key('description')}
                     {...form.getInputProps('description')}
                 />
-                <DateTimePicker                       
+                
+                <DateTimePicker                      
                     label="Fra"
+                    required
                     valueFormat="DD/MM/YYYY HH:mm"
                     key={form.key('fromDate')}
                     {...form.getInputProps('fromDate')}
+                    onBlur={handleFromDateBlur}
                 />
+                
                 <DateTimePicker                      
                     label="Til"
+                    required
                     valueFormat="DD/MM/YYYY HH:mm"
                     key={form.key('toDate')}
                     {...form.getInputProps('toDate')}
+                    minDate={form.values.fromDate || undefined}
                 />
-                <PriviledgeSelect
+                
+                <Select
                     label="Synlighet"
-                    key={form.key('hidden')}
-                    {...form.getInputProps('hidden')}
+                    required
+                    placeholder="Velg arrangementtype"
+                    data={eventTypes?.map(t => ({ value: t.id.toString(), label: t.name })) || []}
+                    value={selectedEventType}
+                    onChange={(value) => {
+                        if (value) {
+                            setSelectedEventType(value); 
+                            form.setFieldValue('eventTypeId', parseInt(value)); 
+                        }
+                    }}
+                    error={form.errors.eventTypeId}
                 />
             </Fieldset>
-            
-            <Button type="submit" fullWidth mt="md" radius="md" >
+           
+            <Button 
+                type="submit" 
+                fullWidth 
+                mt="md" 
+                radius="md"
+                loading={updateEvent.isPending}
+            >
                 Lagre
             </Button>
         </form>

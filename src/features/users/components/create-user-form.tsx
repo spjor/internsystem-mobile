@@ -42,13 +42,6 @@ export default function CreateUserForm({ onSuccess }: CreateUserFormProps) {
     const createUser = useCreateUser();
 
     const handleSubmit = async ({ roles, priviledge, ...other }: typeof form.values) => {
-        console.log({
-            roles: roles, 
-            priviledge: parseInt(priviledge),
-            ...other
-        });
-    
-        
         
         createUser.mutate({
             roles: roles,  

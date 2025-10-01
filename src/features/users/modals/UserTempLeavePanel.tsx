@@ -1,8 +1,9 @@
-import { Button, Textarea, Stack, Group } from '@mantine/core';
+import { Button, Textarea, Stack, Group, InputWrapper } from '@mantine/core';
 import { DatePicker } from '@mantine/dates';
 import { useState } from 'react';
-import { markUserTempleave } from '../services/user-service'; 
+import { markUserTempleave } from '../services/user-service';
 import useAuth from 'src/hooks/use-auth';
+import { toast } from 'react-toastify';
 
 interface User {
   phone: string;
@@ -14,45 +15,51 @@ interface UserTempleavePanelProps {
 }
 
 const UserTempleavePanel: React.FC<UserTempleavePanelProps> = ({ user, onSave }) => {
-  const { getUserId } = useAuth();  // Get the logged-in user's phone number
+  const { getUserId } = useAuth();
   const [templeaveDate, setTempleaveDate] = useState<Date | null>(new Date());
-  const [templeaveText, setTempleaveReason] = useState<string>(''); 
+  const [templeaveText, setTempleaveReason] = useState<string>('');
 
   const handleTempleave = async () => {
-    try {
-      // Convert the date to ISO string or null
-      const formattedTempleaveDate = templeaveDate ? templeaveDate.toISOString() : null;
+    if (!templeaveText.trim()) {
+      toast.error('Vennligst oppgi en grunn for midlertidig permisjon');
+      return;
+    }
 
-      // Call the API to mark the user on temporary leave and include the logged-in user's phone number
+    try {
+      const formattedTempleaveDate = templeaveDate ? templeaveDate.toISOString() : null;
       await markUserTempleave(user.phone, {
         templeaveDate: formattedTempleaveDate,
         templeaveText,
-        templeaveByPhone: getUserId()  // Get the logged-in user's phone
+        templeaveByPhone: getUserId()
       });
-
-      onSave(); // Trigger a save callback (refresh or close panel, etc.)
+      toast.success('Midlertidig permisjon registrert!');
+      onSave();
     } catch (error) {
-      console.error('Error marking user on temporary leave:', error);
+      console.error('Feil ved registrering av midlertidig permisjon:', error);
+      toast.error('Kunne ikke registrere midlertidig permisjon. Vennligst prøv igjen.');
     }
   };
 
   return (
     <Stack gap="md">
-      <DatePicker
-        value={templeaveDate}
-        onChange={setTempleaveDate}
-        allowDeselect
-      />
-
+      <InputWrapper label="Dato for permisjon">
+        <DatePicker
+          value={templeaveDate}
+          onChange={setTempleaveDate}
+          allowDeselect
+        />
+      </InputWrapper>
       <Textarea
-        label="Temporary Leave Reason"
+        label="Grunn for midlertidig permisjon"
         value={templeaveText}
         onChange={(e) => setTempleaveReason(e.currentTarget.value)}
-        placeholder="Enter reason for temporary leave"
+        placeholder="Skriv inn grunn for midlertidig permisjon"
+        required
       />
-
       <Group justify="right">
-        <Button color="red" onClick={handleTempleave}>Mark Temporary Leave</Button>
+        <Button color="red" onClick={handleTempleave}>
+          Registrer permisjon
+        </Button>
       </Group>
     </Stack>
   );

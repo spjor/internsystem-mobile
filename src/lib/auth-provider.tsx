@@ -12,6 +12,7 @@ interface AuthProviderProps {
 export default function AuthProvider({ children }: AuthProviderProps) {
     const [userId, setUserId] = useState("");
     const [priviledge, setPriviledge] = useState(Priviledge.Unauthenticated);
+    const [userRoles, setUserRoles] = useState<string[]>([]); 
 
     if(userId == '') {
         clearAccessToken();
@@ -21,16 +22,19 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         const payload = { username: username, password: password };
         const response = await api.post('/login', payload);
 
-        console.log(response);
 
         storeAccessToken(response.data.token);
         setUserId(response.data.phone);
         setPriviledge(response.data.priviledge);
+        const userRoles = response.data.roles.map((role: any) => role.description);
+        setUserRoles(userRoles);
     };
 
     const logout = async () => {
         clearAccessToken();
         setUserId("");
+        setPriviledge(Priviledge.Unauthenticated);
+        setUserRoles([]);
         router.navigate('/login');
     };
 
@@ -46,8 +50,12 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         return priviledge;
     }
 
+    const getUserRolles = () => {
+        return userRoles;
+    }
+
     return (
-        <AuthContext.Provider value={{ login, logout, isAuthenticated, getUserId, getPriviledge }}>
+        <AuthContext.Provider value={{ login, logout, isAuthenticated, getUserId, getPriviledge, getUserRolles }}>
             {children}
         </AuthContext.Provider>
     );

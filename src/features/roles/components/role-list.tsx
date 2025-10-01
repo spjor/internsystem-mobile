@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Center, Loader, Table } from "@mantine/core";
-import useRoles from "../hooks/use-roles"; 
+import useRoles from "../hooks/use-roles";
 import { Role } from "src/types/role";
 import RoleModal from '../modals/role-modal';
 import { deleteRole } from '../services/role-service';
@@ -16,22 +16,20 @@ export default function RolesList() {
     }
 
     if (isError) {
-        return <p>Unexpected error: {error.message}</p>;
+        return <p>Uventet feil: {error.message}</p>;
     }
 
     if (!data || data.length === 0) {
-        return <p>No roles available</p>;
+        return <p>Ingen roller tilgjengelig</p>;
     }
 
     const handleDelete = async (roleId: number) => {
-    
         try {
             await deleteRole(roleId);
-            refetch(); 
+            refetch();
         } catch (error) {
-            console.error('Failed to delete role:', error);
+            console.error('Kunne ikke slette rolle:', error);
         }
-
     };
 
     const openModal = (role: Role) => {
@@ -40,7 +38,7 @@ export default function RolesList() {
     };
 
     const handleSave = () => {
-        refetch(); 
+        refetch();
         setModalOpened(false);
     };
 
@@ -48,12 +46,11 @@ export default function RolesList() {
         <Table.Tr key={role.roleId} onClick={() => openModal(role)} style={{ cursor: 'pointer' }}>
             <Table.Td>{role.description}</Table.Td>
             <Table.Td>{role.shiftRequirement}</Table.Td>
-            <Table.Td>{role.extraPoints ?? 'N/A'}</Table.Td>
             <Table.Td>{role.shiftWeight}</Table.Td>
             <Table.Td>
                 <IconDeleteButton
                     onClick={(e) => {
-                        e.stopPropagation(); 
+                        e.stopPropagation();
                         handleDelete(role.roleId);
                     }}
                />
@@ -66,11 +63,10 @@ export default function RolesList() {
             <Table striped highlightOnHover withTableBorder>
                 <Table.Thead>
                     <Table.Tr>
-                        <Table.Th>Description</Table.Th>
-                        <Table.Th>Shift Requirement</Table.Th>
-                        <Table.Th>Extra Points</Table.Th>
-                        <Table.Th>Shift Weight</Table.Th>
-                        <Table.Th>Action</Table.Th>
+                        <Table.Th>Beskrivelse</Table.Th>
+                        <Table.Th>Skiftkrav</Table.Th>
+                        <Table.Th>Skiftvekt</Table.Th>
+                        <Table.Th>Handling</Table.Th>
                     </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>{rows}</Table.Tbody>

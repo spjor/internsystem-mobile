@@ -6,18 +6,18 @@ import React from 'react';
 export default function AppLayout() {
     return (
         <AppShell
-            header={{ height: "60" }}
+            header={{ height: 60 }}
             padding="xs"
         >
-            <AppShell.Header >
+            <AppShell.Header>
                 <Navbar />
             </AppShell.Header>
-            
-            <AppShell.Main >
+           
+            <AppShell.Main style={{ overflowX: 'hidden' }}>
                 <React.Suspense fallback={<Center><Loader /></Center>}>
                     <Outlet />
                 </React.Suspense>
-            </AppShell.Main >
+            </AppShell.Main>
         </AppShell>
     );
 }

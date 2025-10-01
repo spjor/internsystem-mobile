@@ -13,12 +13,18 @@ export default function PostsList({ allowEdit, allowDelete }: PostsListProps) {
     if(isLoading) {
         return <Center w="100%" h="100%"><Loader /></Center>;
     }
-
     if(isError) {
         return <p>{error.message}</p>;
     }
 
-    const items = data?.map((post) => <PostEditor key={post.id} post={post} allowEdit={allowEdit} allowDelete={allowDelete} />);
+    const items = data?.map((post) => 
+        <PostEditor 
+            key={post.id} 
+            post={post} 
+            allowEdit={allowEdit} 
+            allowDelete={allowDelete} 
+        />
+    );
 
     return (
         <Stack>

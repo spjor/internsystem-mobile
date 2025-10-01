@@ -5,6 +5,7 @@ import KronbarLogoLink from "../logo/kronbar-logo-link";
 import { useDisclosure } from "@mantine/hooks";
 import useAuth from "src/hooks/use-auth";
 import { IconChevronDown } from "@tabler/icons-react";
+import Priviledge from "src/types/priviledge";
 
 interface NavbarItemProps {
     label: React.ReactNode
@@ -13,7 +14,7 @@ interface NavbarItemProps {
 }
 
 function Navbar() {
-    const { isAuthenticated, logout} = useAuth();
+    const { isAuthenticated, logout, getPriviledge } = useAuth();
     const navigate = useNavigate();
     const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
     const justifyHeader = useMatches({ base: 'space-between', sm: 'space-around'});
@@ -23,6 +24,11 @@ function Navbar() {
     }
 
     const onClickLogout = () => logout().then(() => navigate("/login"));
+
+    const hasPrivilege = (requiredPrivilege: Priviledge) => {
+        return getPriviledge() >= requiredPrivilege;
+    };
+
 
     const renderItem = ({ label, route, children }: NavbarItemProps) => {
         return (
@@ -51,11 +57,18 @@ function Navbar() {
     
     const mainItemsProps: NavbarItemProps[] = [
         { label: "Hovedside", route: "/" },
-    ]
-    mainItemsProps.push({ label: "Arrangement", route: "/events" });
-    mainItemsProps.push({label: "Frivillige", route: "/users"});
-    mainItemsProps.push({label: "Vakter", route: "/shifts"});
-    mainItemsProps.push({label: "Roller", route: "/roles"});
+        { label: "Arrangement", route: "/events" },
+    ];
+
+    if (hasPrivilege(Priviledge.SuperUser)) {
+        mainItemsProps.push({label: "Frivillige", route: "/users"});
+        mainItemsProps.push({label: "Maler", route: "/event-templates"});
+    }
+
+    if (hasPrivilege(Priviledge.SuperUser)) {
+        mainItemsProps.push({label: "Roller", route: "/roles"});
+    }
+
     mainItemsProps.push({ label: "Informasjon", route: "/information" });
 
     const rightItemsProps = [
@@ -68,6 +81,7 @@ function Navbar() {
 
     const mainItems = mainItemsProps.map((props) => renderItem(props));
     const rightItems = rightItemsProps.map((props) => renderItem(props));
+
 
     return (
         <>

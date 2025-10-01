@@ -6,6 +6,7 @@ export type Auth = {
     logout: () => Promise<void>
     isAuthenticated: () => boolean
     getUserId: () => string
+    getUserRolles: () => string[]
     getPriviledge: () => Priviledge
 }
 

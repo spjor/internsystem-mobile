@@ -52,17 +52,13 @@ interface PostEditorProps {
 }
 
 const categories = [
-        { label: 'General Info', value: PostCategory.GeneralInfo.toString() },
         { label: "Info" , value: PostCategory.Info.toString()},
         { label: 'FAQ', value: PostCategory.FAQ.toString() },
-        { label: 'Introduction', value: PostCategory.Introduction.toString() },
-        { label: 'Economy', value: PostCategory.Economy.toString() },
-        { label: 'Roles', value: PostCategory.Roles.toString() },
-        { label: 'Meetings', value: PostCategory.Meetings.toString() },
-        { label: 'Kaffee', value: PostCategory.Kaffee.toString() },
-        { label: 'Avakt', value: PostCategory.Avakt.toString() },
-        { label: 'Bar', value: PostCategory.Bar.toString() },
-        // blablabla
+        { label: 'Introduksjon', value: PostCategory.Introduction.toString() },
+        { label: 'Økonomi', value: PostCategory.Economy.toString() },
+        { label: 'Roller', value: PostCategory.Roles.toString() },
+        { label: 'Møter', value: PostCategory.Meetings.toString() },
+    
 ];
 
 export default function PostEditor({ post, allowEdit, allowDelete, onSave, onDelete }: PostEditorProps) {
@@ -106,12 +102,16 @@ export default function PostEditor({ post, allowEdit, allowDelete, onSave, onDel
         })
     }
 
-    const handleDelete = () => {
-        deletePost.mutate(post.id, {
-            onSuccess: onDelete
-        })
-    }
-
+   const handleDelete = () => {
+    deletePost.mutate(post.id, {
+        onSuccess: () => {
+            
+            if (onDelete) {
+                onDelete();
+            }
+        }
+    });
+}
     editor?.setEditable(editable);
 
     return (

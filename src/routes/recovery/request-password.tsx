@@ -5,21 +5,37 @@ import { requestPasswordReset } from 'src/features/users/services/user-service';
 import KronbarLogo from 'src/components/logo/kronbar-logo';
 
 export default function RequestPasswordReset() {
+    const [loading, setLoading] = useState(false);
+    const [message, setMessage] = useState('');
+    const [error, setError] = useState('');
+
     const form = useForm({
         mode: 'uncontrolled',
         initialValues: {
             email: '',
         },
+        validate: {
+            email: (value) => (/^\S+@\S+$/.test(value) ? null : 'Ugyldig e-postadresse'),
+        },
     });
 
-    const [message, setMessage] = useState('');
-
     const handleSubmit = async (data: typeof form.values) => {
+        setLoading(true);
+        setError('');
+        setMessage('');
+        
         try {
             await requestPasswordReset(data.email);
-            setMessage('Password reset link sent to your email, please check SPAM');
-        } catch (error) {
-            setMessage('Failed to send password reset link');
+            setMessage('Tilbakestillingslenke sendt til din e-post. Sjekk også spam-mappen.');
+            form.reset();
+        } catch (err: any) {
+            if (err?.response?.status === 404 || err?.message?.includes('not found') || err?.message?.includes('does not exist')) {
+                setError('Denne e-posten finnes ikke');
+            } else {
+                setError('Kunne ikke sende tilbakestillingslenke. Prøv igjen.');
+            }
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -30,28 +46,52 @@ export default function RequestPasswordReset() {
                     <KronbarLogo size="180px" />
                 </Center>
                 <Title order={2} ta="center" mt="md" mb="lg">
-                    Password Reset
+                    Tilbakestill Passord
                 </Title>
+                
                 <form onSubmit={form.onSubmit(handleSubmit)}>
                     <Stack>
+                        {error && (
+                            <Alert color="red" variant="light">
+                                {error}
+                            </Alert>
+                        )}
+                        {message && (
+                            <Alert color="green" variant="light">
+                                {message}
+                            </Alert>
+                        )}
+                        
                         <TextInput
                             required
-                            label="Email"
-                            placeholder="Enter your email"
+                            label="E-post"
+                            placeholder="Skriv inn din e-post"
                             autoComplete="email"
                             autoFocus
+                            disabled={loading}
                             key={form.key('email')}
                             {...form.getInputProps('email')}
                         />
-                        <Button type="submit" fullWidth mt="md" radius="md">Send Password Reset Link</Button>
-                        {message && <Alert color="green" mt="md">{message}</Alert>}
+                        
+                        <Button 
+                            type="submit" 
+                            fullWidth 
+                            radius="md" 
+                            loading={loading}
+                            style={{ marginTop: '1rem' }}
+                        >
+                            Send tilbakestillingslenke
+                        </Button>
+                        
                         <Button
                             onClick={() => window.location.href = "/login"}
                             fullWidth
-                            mt="md"
                             radius="md"
+                            variant="default"
+                            disabled={loading}
+                            style={{ marginTop: '1rem', backgroundColor: '#f8d7da', color: '#721c24', border: 'none' }}
                         >
-                            Go to Login
+                            Tilbake til innlogging
                         </Button>
                     </Stack>
                 </form>
