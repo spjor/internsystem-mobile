@@ -60,6 +60,7 @@ function UserModal({ opened, onClose, user, onSave }: UserModalProps) {
     }
   };
 
+ 
   return (
     <Modal opened={opened} onClose={onClose} title="Brukerdetaljer" centered size="lg">
       <Tabs value={activeTab} onChange={setActiveTab}>
