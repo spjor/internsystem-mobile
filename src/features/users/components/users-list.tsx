@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Center, Loader, Table, SegmentedControl } from "@mantine/core";
+import { Center, Loader, Table, Tabs, Box } from "@mantine/core";
 import useUsers from "../hooks/use-users";
 import Priviledge from "src/types/priviledge";
 import { formatBirthday } from "src/util/date-format";
@@ -11,21 +11,19 @@ export default function UsersList() {
     const [selectedUser, setSelectedUser] = useState<User | null>(null);
     const [modalOpened, setModalOpened] = useState(false);
     const [sortConfig, setSortConfig] = useState<{ key: keyof User, direction: 'ascending' | 'descending' } | null>(null);
-    const [statusFilter, setStatusFilter] = useState<string>('Active'); 
+    const [statusFilter, setStatusFilter] = useState<string>('active'); 
 
     if (isLoading) {
         return <Center w="100%" h="100%"><Loader /></Center>;
     }
 
     if (isError) {
-        return <p>Unexpected error: {error.message}</p>;
+        return <p>Uventet feil: {error.message}</p>;
     }
 
     if (!data || data.length === 0) {
-        return <p>Ingen her om sommeren</p>;
+        return <p>Ingen brukere tilgjengelig</p>;
     }
-
-
 
     const getPriviledgeString = (priviledge: Priviledge) => {
         switch (priviledge) {
@@ -45,7 +43,6 @@ export default function UsersList() {
 
     const handleSave = () => {
         refetch();
-        setModalOpened(false);
     };
 
     const requestSort = (key: keyof User) => {
@@ -83,14 +80,13 @@ export default function UsersList() {
         return bValue - aValue; 
     });
 
-    // Filter data by status
     const filteredData = preSortedData.filter(user => {
         switch (statusFilter) {
-            case 'Active':
+            case 'active':
                 return !user.suspended && !user.temporaryleave; 
-            case 'Suspended':
+            case 'suspended':
                 return user.suspended === true; 
-            case 'Temporary Leave':
+            case 'templeave':
                 return user.temporaryleave === true;
             default:
                 return true;
@@ -124,6 +120,12 @@ export default function UsersList() {
         return '';
     };
 
+    const getStatusBadge = (user: User) => {
+        if (user.suspended) return 'Suspendert';
+        if (user.temporaryleave) return 'Midlertidig permisjon';
+        return 'Aktiv';
+    };
+
     const rows = sortedData.map((user) => (
         <Table.Tr key={user.phone} onClick={() => openModal(user)} style={{ cursor: 'pointer' }}>
             <Table.Td>{user.name}</Table.Td>
@@ -137,36 +139,61 @@ export default function UsersList() {
             <Table.Td>
                 {user.roles.map(role => role.description).join(', ')}
             </Table.Td>
-            <Table.Td>{user.suspended ? 'Suspended' : user.temporaryleave ? 'Temporary Leave' : 'Active'}</Table.Td> 
+            <Table.Td>{getStatusBadge(user)}</Table.Td>
         </Table.Tr>
     ));
 
     return (
         <>
-            <SegmentedControl
-                value={statusFilter}
-                onChange={setStatusFilter}
-                data={[
-                    { label: 'Active', value: 'Active' },
-                    { label: 'Suspended', value: 'Suspended' },
-                    { label: 'Temporary Leave', value: 'Temporary Leave' }
-                ]}
-                fullWidth
-            />
+            <Box mb="md">
+                <Tabs value={statusFilter} onChange={(value) => setStatusFilter(value || 'active')}>
+                    <Tabs.List grow>
+                        <Tabs.Tab value="active">
+                            Aktive ({preSortedData.filter(u => !u.suspended && !u.temporaryleave).length})
+                        </Tabs.Tab>
+                        <Tabs.Tab value="suspended">
+                            Suspenderte ({preSortedData.filter(u => u.suspended).length})
+                        </Tabs.Tab>
+                        <Tabs.Tab value="templeave">
+                            Permisjon ({preSortedData.filter(u => u.temporaryleave).length})
+                        </Tabs.Tab>
+                    </Tabs.List>
+                </Tabs>
+            </Box>
 
             <Table striped highlightOnHover withTableBorder>
                 <Table.Thead>
                     <Table.Tr>
-                        <Table.Th onClick={() => requestSort('name')}>Navn {getSortIndicator('name')}</Table.Th>
-                        <Table.Th onClick={() => requestSort('phone')}>Telefon {getSortIndicator('phone')}</Table.Th>
-                        <Table.Th onClick={() => requestSort('email')}>E-post {getSortIndicator('email')}</Table.Th>
-                        <Table.Th onClick={() => requestSort('ssn')}>Bursdag {getSortIndicator('ssn')}</Table.Th>
-                        <Table.Th onClick={() => requestSort('totalShifts')}>Antall Vakter {getSortIndicator('totalShifts')}</Table.Th>
-                        <Table.Th onClick={() => requestSort('maxShiftRequirement')}>Dette semester {getSortIndicator('maxShiftRequirement')}</Table.Th>
-                        <Table.Th onClick={() => requestSort('points')}>Poeng {getSortIndicator('points')}</Table.Th>
-                        <Table.Th onClick={() => requestSort('priveledge')}>Tilgangsnivå {getSortIndicator('priveledge')}</Table.Th>
-                        <Table.Th onClick={() => requestSort('roles')}>Roller {getSortIndicator('roles')}</Table.Th>
-                        <Table.Th onClick={() => requestSort('suspended')}>Status {getSortIndicator('suspended')}</Table.Th>
+                        <Table.Th onClick={() => requestSort('name')} style={{ cursor: 'pointer' }}>
+                            Navn {getSortIndicator('name')}
+                        </Table.Th>
+                        <Table.Th onClick={() => requestSort('phone')} style={{ cursor: 'pointer' }}>
+                            Telefon {getSortIndicator('phone')}
+                        </Table.Th>
+                        <Table.Th onClick={() => requestSort('email')} style={{ cursor: 'pointer' }}>
+                            E-post {getSortIndicator('email')}
+                        </Table.Th>
+                        <Table.Th onClick={() => requestSort('ssn')} style={{ cursor: 'pointer' }}>
+                            Bursdag {getSortIndicator('ssn')}
+                        </Table.Th>
+                        <Table.Th onClick={() => requestSort('totalShifts')} style={{ cursor: 'pointer' }}>
+                            Antall Vakter {getSortIndicator('totalShifts')}
+                        </Table.Th>
+                        <Table.Th onClick={() => requestSort('maxShiftRequirement')} style={{ cursor: 'pointer' }}>
+                            Dette semester {getSortIndicator('maxShiftRequirement')}
+                        </Table.Th>
+                        <Table.Th onClick={() => requestSort('points')} style={{ cursor: 'pointer' }}>
+                            Poeng {getSortIndicator('points')}
+                        </Table.Th>
+                        <Table.Th onClick={() => requestSort('priveledge')} style={{ cursor: 'pointer' }}>
+                            Tilgangsnivå {getSortIndicator('priveledge')}
+                        </Table.Th>
+                        <Table.Th onClick={() => requestSort('roles')} style={{ cursor: 'pointer' }}>
+                            Roller {getSortIndicator('roles')}
+                        </Table.Th>
+                        <Table.Th onClick={() => requestSort('suspended')} style={{ cursor: 'pointer' }}>
+                            Status {getSortIndicator('suspended')}
+                        </Table.Th>
                     </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>{rows}</Table.Tbody>

@@ -1,10 +1,12 @@
-import { ActionIcon, Card, Center, Grid, Title, Text, Button, Loader, Group, ScrollArea, Stack, SegmentedControl } from "@mantine/core";
+import { ActionIcon, Card, Center, Grid, Title, Text, Button, Loader, Group, ScrollArea, Stack } from "@mantine/core";
 import useEvents from "../hooks/use-events";
 import Event from "src/types/event"
 import dayjs from "dayjs";
 import React, { useState } from "react";
 import { IconArrowBadgeLeftFilled, IconArrowBadgeRightFilled } from "@tabler/icons-react";
 import { toTimeIntervalString } from "src/util/date-format";
+import useAuth from "src/hooks/use-auth";  
+import Priviledge from "src/types/priviledge";  
 
 interface EventsCalendarEventProps {
     id: number,
@@ -67,6 +69,30 @@ interface EventsCalendarProps {
 export default function EventsCalendar({ onEventClick, headerComponent, width = "100%" }: EventsCalendarProps) {
     const [date, setDate] = useState(dayjs());
     const { data, isLoading, isError, error } = useEvents();
+    const { getPriviledge } = useAuth();  
+    
+    const getFilteredEvents = () => {
+        if (!data) return [];
+        
+        const isOrdinaryUser = getPriviledge() < Priviledge.ShiftLeader;
+        
+        if (isOrdinaryUser) {
+            return data.filter(event => {
+                const hiddenEventTypeIds = [3,4];
+                if (event.eventType && hiddenEventTypeIds.includes(event.eventType)) {
+                    return false;
+                }
+                
+                if (event.eventType === 1) {
+                    return false;
+                }
+                
+                return true;
+            });
+        }
+        
+        return data;
+    };
 
     if(isLoading) {
         return <Center w="100%" h="100%"><Loader /></Center>;
@@ -87,7 +113,9 @@ export default function EventsCalendar({ onEventClick, headerComponent, width = 
             }
         }
     
-        data?.forEach((event) => {
+        const filteredEvents = getFilteredEvents();
+        
+        filteredEvents?.forEach((event) => {
             try {
                 if(event.fromDate.getMonth() === date.month() && event.fromDate.getFullYear() === date.year()) {
                     calendarDays[event.fromDate.getDate() - 1].events.push(event);
@@ -111,6 +139,7 @@ export default function EventsCalendar({ onEventClick, headerComponent, width = 
     const monthStartOffset = date.startOf('month').day() - 1;
     const calendarDays = createDaysProps();
     
+   
     return (
         <Stack w={width}>
             <Group align="center" justify="space-between">
@@ -127,14 +156,6 @@ export default function EventsCalendar({ onEventClick, headerComponent, width = 
                     {headerComponent}
                 </Group>
                
-                <SegmentedControl
-                        value={"month"}
-                        onChange={() => {}}
-                        data={[
-                            { label: 'Måned', value: 'month' },
-                            { label: 'Uke', value: 'week' },
-                        ]}
-                        />
                     
                     
             </Group>

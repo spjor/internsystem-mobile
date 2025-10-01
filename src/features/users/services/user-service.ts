@@ -91,7 +91,6 @@ export async function getAllUsers(): Promise<User[]> {
     return data.map((user: UserResponse) => transformUser(user));
 }
 
-// Vlad
 export async function getCurrentUser(phone: string): Promise<User> {
     const { data } = await api.get(`${ENDPOINT}/${phone}`);
     return transformUser(data);
@@ -111,7 +110,6 @@ export async function updateUserPassword(phone: string, newPassword: string): Pr
 export async function verifyPassword(phone: string, providedPassword: string): Promise<boolean> {
     try {
         const { data } = await api.post(`${ENDPOINT}/${phone}/verify-password`, { password:providedPassword });
-        console.log(data);
         return data.verified;
     } catch (error) {
         console.error('Error verifying password:', error);
@@ -138,14 +136,6 @@ export async function updateUserPhone(phone: string, newPhone: string): Promise<
     }
 }
 
-export async function updateUserBirthday(phone: string, newBirthday: string): Promise<void> {
-    try {
-        await api.put(`${ENDPOINT}/${phone}/update-birthday`, { ssn: newBirthday });
-    } catch (error) {
-        console.error('Error updating birthday:', error);
-        throw error;
-    }
-}
 
 export async function deleteUser(phone: string): Promise<void> {
     try {
@@ -208,7 +198,6 @@ export const suspendUser = async (phone: string, suspendData: { suspendedDate: s
   
 
 
-// Password Reset
 export async function requestPasswordReset(email: string): Promise<void> {
     try {
         await api.post(`${ENDPOINT}/request-password-reset`, { email });
@@ -236,7 +225,6 @@ type UpdateUserInfoInput = {
 };
 
 export async function updateUserInfo(phone: string, payload: UpdateUserInfoInput): Promise<void> {
-    console.log("Payload:", payload);
     try {
         await api.put(`${ENDPOINT}/${phone}/update-info`, payload);
     } catch (error) {
@@ -245,7 +233,6 @@ export async function updateUserInfo(phone: string, payload: UpdateUserInfoInput
     }
 }
 
-// Unsuspend User Function
 export const unsuspendUser = async (phone: string): Promise<void> => {
     try {
       const response = await api.post(`/user/updateStatus`, null, {
@@ -258,7 +245,6 @@ export const unsuspendUser = async (phone: string): Promise<void> => {
     }
   };
   
-  // Remove Temporary Leave Function
   export const removeTemporaryLeave = async (phone: string): Promise<void> => {
     try {
       const response = await api.post(`/user/updateStatus`, null, {
@@ -285,24 +271,12 @@ export const unsuspendUser = async (phone: string): Promise<void> => {
     }
 };
 
-// Phone Recovery
-/*
-export async function requestPhoneRecovery(email:string) {
+export async function unassignUserFromShift(shiftId: number): Promise<void> {
     try {
-        await api.post(`${ENDPOINT}/request-phone-recovery`, { email });
+        await api.post(`/eventattendance/${shiftId}/unassign-user`);
     } catch (error) {
-        console.error('Error requesting phone recovery:', error);
+        console.error('Error unassigning user from shift:', error);
         throw error;
     }
 }
 
-export async function recoverPhone(token: string): Promise<{ data: { phone: string, message: string } }> {
-    try {
-      const response = await api.post(`${ENDPOINT}/api/recover-phone`, { token });
-      return response; 
-    } catch (error) {
-      console.error('Error recovering phone:', error);
-      throw error;
-    }
-}  
-*/

@@ -4,8 +4,10 @@ import { Outlet } from 'react-router-dom';
 
 export default function RootLayout() {
     return (
-        <React.Suspense fallback={<Center><Loader /></Center>}>
-            <Outlet />
-        </React.Suspense>
+        <div style={{ maxWidth: '100vw', overflowX: 'hidden' }}>
+            <React.Suspense fallback={<Center><Loader /></Center>}>
+                <Outlet />
+            </React.Suspense>
+        </div>
     );
 }

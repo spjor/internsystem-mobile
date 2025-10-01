@@ -1,5 +1,6 @@
 export interface EventAttendance {
     timeInterval: string;
+    id: number;
     date: string;
     eventId:number;
     name: string;

@@ -6,19 +6,17 @@ import { RoleModalProps } from 'src/types/role';
 function RoleModal({ opened, onClose, role, onSave }: RoleModalProps) {
   const [description, setDescription] = useState(role.description);
   const [shiftRequirement, setShiftRequirement] = useState<number>(role.shiftRequirement);
-  const [extraPoints, setExtraPoints] = useState<number>(role.extraPoints ?? 0);
   const [shiftWeight, setShiftWeight] = useState<number>(role.shiftWeight);
   const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
     setDescription(role.description);
     setShiftRequirement(role.shiftRequirement);
-    setExtraPoints(role.extraPoints ?? 0);
     setShiftWeight(role.shiftWeight);
   }, [role]);
 
   const handleSave = async () => {
-    const updatedRole = { ...role, description, shiftRequirement, extraPoints, shiftWeight };
+    const updatedRole = { ...role, description, shiftRequirement, shiftWeight };
     await updateRole(role.roleId, updatedRole); 
     onSave(updatedRole);
     onClose();
@@ -51,17 +49,6 @@ function RoleModal({ opened, onClose, role, onSave }: RoleModalProps) {
             value={shiftRequirement}
             required
             onChange={(value) => setShiftRequirement(value as number)}
-            min={0}
-          />
-        </Grid.Col>
-
-        <Grid.Col span={4}>
-          <Text style={{ fontWeight: 500 }}>Extra Points</Text>
-        </Grid.Col>
-        <Grid.Col span={8}>
-          <NumberInput
-            value={extraPoints}
-            onChange={(value) => setExtraPoints(value as number)}
             min={0}
           />
         </Grid.Col>

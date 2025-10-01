@@ -4,10 +4,12 @@ import AppLayout from 'src/components/layouts/app-layout';
 import RootLayout from 'src/components/layouts/root-layout';
 import ProtectedRoute from './routes/protected-route';
 import Priviledge from './types/priviledge';
+import { createInformationRoutes } from './routes/information/component/information-navigation';
+
 
 const Login = React.lazy(() => import('src/routes/login/login'));
 
-const ViewPosts = React.lazy(() => import('src/routes/posts/view-posts'));
+const ViewPosts = React.lazy(() => import('src/routes/hovedside'));
 const NewPost = React.lazy(() => import('src/routes/posts/new-post'));
 
 const ViewEvents = React.lazy(() => import('src/routes/events/view-events'));
@@ -18,11 +20,11 @@ const NewUser = React.lazy(() => import('src/routes/users/new-user'));
 
 
 /**
- * Shift routes
+ * Event Template routes
  */
 
-const ViewShifts = React.lazy(() => import('src/routes/shifts/view-shift'));
-const NewShift = React.lazy(() => import('src/routes/shifts/new-shift'));
+const ViewEventTemplate = React.lazy(() => import('src/routes/event-templates/view-event-template'));
+const NewEventTemplate = React.lazy(() => import('src/routes/event-templates/new-event-template'));
 
 /**
  * Role routes
@@ -31,18 +33,7 @@ const NewShift = React.lazy(() => import('src/routes/shifts/new-shift'));
 const ViewRoles = React.lazy(() => import('src/routes/roles/view-roles'));
 const NewRole = React.lazy(() => import('src/routes/roles/new-role'));
 
-/**
- * Information routes
- */
 
-const Information = React.lazy(() => import('src/routes/information/information'));
-const Retningslinjer = React.lazy(() => import('src/routes/information/introduksjon'));
-const GenerellInfo = React.lazy(() => import('src/routes/information/generell-info'));
-const RollerInfo = React.lazy(() => import('src/routes/information/roller'));
-const FAQInfo = React.lazy(() => import('src/routes/information/faq'));
-const StyreInfo = React.lazy(() => import('src/routes/information/styre-møter'));
-const ØkonomiInfo = React.lazy(() => import('src/routes/information/økonomi'));
-const OsvInfo = React.lazy(() => import('src/routes/information/osv'));
 
 /**
  * Profile routes
@@ -83,47 +74,39 @@ const routes = createRoutesFromElements(
                 } />
             </Route>
             
-            <Route path="/users">
-                <Route index element={
-                    <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
-                        <ViewUsers />
-                    </ProtectedRoute>
-                } />
+            <Route path="/users" element={
+                <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
+                
+                </ProtectedRoute>
+            }>
+                <Route index element={<ViewUsers />} />
+                <Route path="new" element={<NewUser />} />
+            </Route>
+
+            <Route path="/event-templates" element={
+                <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
+                    
+                </ProtectedRoute>
+            }>
+                <Route index element={<ViewEventTemplate />} /> 
                 <Route path="new" element={
-                     <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
-                        <NewUser />
+                    <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
+                        <NewEventTemplate />
                     </ProtectedRoute>
                 } />
             </Route>
 
-            <Route path="/shifts">
-                <Route index element={<ViewShifts />} /> 
-                <Route path="new" element={
-                    <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
-                        <NewShift />
-                    </ProtectedRoute>
-                } />
-            </Route>
-            <Route path="/roles">
+            <Route path="/roles" element={
+                <ProtectedRoute allowed={Priviledge.SuperUser} redirect='/'>
+                </ProtectedRoute>
+            }>
                 <Route index element={<ViewRoles/>}/>
-                <Route path="new" element={
-                    <ProtectedRoute allowed={Priviledge.SuperUser}>
-                        <NewRole />
-                    </ProtectedRoute>
-                } />
+                <Route path="new" element={<NewRole />} />
             </Route>
 
-            <Route path="/information" >
-               
-                <Route index element={<Information />}/>
-                <Route path="introduksjon" element={<Retningslinjer />} />
-                <Route path="generell-info" element={<GenerellInfo />} />
-                <Route path="roller" element={<RollerInfo />} />
-                <Route path="faq" element={<FAQInfo />} />
-                <Route path="styre-møter" element={<StyreInfo />} />
-                <Route path="økonomi" element={<ØkonomiInfo />} />
-                <Route path="osv" element={<OsvInfo />} />
-            </Route>
+           <Route path="/information">
+           {createInformationRoutes()}
+           </Route>
 
             <Route path="/profile">
                 <Route index element={<Profile />} />
@@ -136,7 +119,6 @@ const routes = createRoutesFromElements(
         <Route path="/reset-password" element={<ResetPassword />} />
     </Route>
 );
-
 const router = createBrowserRouter(routes);
 
 export default router;

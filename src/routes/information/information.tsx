@@ -1,54 +1,57 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { getPostsByCategory } from "src/features/posts/services/post-service";
-import Post from "src/types/post";
+import { useParams, Link } from "react-router-dom";
+import { Button } from "@mantine/core";
 import PageLayout from "src/components/layouts/info-page-layout";
 import PostEditor from "src/features/posts/components/post-editor";
-import { PostCategory } from "src/types/postCategory"; 
+import { PostCategory } from "src/types/postCategory";
+import useAuth from "src/hooks/use-auth";
+import Priviledge from "src/types/priviledge";
+import usePostsByCategory from "src/features/posts/hooks/use-post-by-category"; 
 
 const Information = () => {
-    const { id } = useParams<{ id: string }>();
-    const [posts, setPosts] = useState<Post[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
-    useEffect(() => {
-        const fetchPosts = async () => {
-            try {
-                const fetchedPosts = await getPostsByCategory(PostCategory.Info);
-                setPosts(fetchedPosts);
-            } catch (err) {
-                setError("Failed to fetch posts");
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchPosts();
-    }, [id]);
+    const {} = useParams<{ id: string }>();
+    const { getPriviledge } = useAuth();
+    
+    const { data: posts = [], isLoading: loading, isError } = usePostsByCategory(PostCategory.Info);
+    
+    const allowEdit = getPriviledge() >= Priviledge.SuperUser;
+    const allowDelete = getPriviledge() >= Priviledge.SuperUser;
 
     if (loading) return <div>Loading...</div>;
-    if (error) return <div>{error}</div>;
+    if (isError) return <div>Failed to fetch posts</div>;
 
     const handleSave = () => {
-        // handle save logic
     };
 
     return (
         <PageLayout title="Informasjon">
+            {getPriviledge() >= Priviledge.ShiftLeader && (
+                <div style={{ marginBottom: '20px' }}>
+                    <Button
+                        component={Link}
+                        to="/posts/new"
+                        color="red"
+                    >
+                        Nytt innlegg
+                    </Button>
+                </div>
+            )}
+           
             {posts.length > 0 ? (
                 posts.map((post) => (
                     <PostEditor
-                        key={post.id} 
+                        key={post.id}
                         post={post}
-                        allowEdit={true}
-                        allowDelete={false}
+                        allowEdit={allowEdit}
+                        allowDelete={allowDelete}
                         onSave={handleSave}
-                        onDelete={() => {}} 
+                        onDelete={() => {}}
                     />
                 ))
             ) : (
-                <div>No posts available for this category.</div>
+                <div>
+                    <h2>Velkommen til informasjonssiden</h2>
+                    <p>Velg en kategori fra menyen til høyre for å se relevant informasjon.</p>
+                </div>
             )}
         </PageLayout>
     );

@@ -1,37 +1,24 @@
-import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getPostsByCategory } from "src/features/posts/services/post-service";
-import Post from "src/types/post";
 import PageLayout from "src/components/layouts/info-page-layout";
 import PostEditor from "src/features/posts/components/post-editor";
 import { PostCategory } from "src/types/postCategory";
+import useAuth from "src/hooks/use-auth";
+import Priviledge from "src/types/priviledge";
+import usePostsByCategory from "src/features/posts/hooks/use-post-by-category";
 
 const GenerellInfo = () => {
-    const { id } = useParams<{ id: string }>();
-    const [posts, setPosts] = useState<Post[]>([]); 
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
-    useEffect(() => {
-        const fetchPosts = async () => {
-            try {
-                const fetchedPosts = await getPostsByCategory(PostCategory.GeneralInfo);
-                setPosts(fetchedPosts);
-            } catch (err) {
-                setError("Failed to fetch posts");
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchPosts();
-    }, [id]);
+    const {} = useParams<{ id: string }>();
+    const { getPriviledge } = useAuth();
+    
+    const { data: posts = [], isLoading: loading, isError } = usePostsByCategory(PostCategory.GeneralInfo);
+    
+    const allowEdit = getPriviledge() >= Priviledge.SuperUser;
+    const allowDelete = getPriviledge() >= Priviledge.SuperUser;
 
     if (loading) return <div>Loading...</div>;
-    if (error) return <div>{error}</div>;
+    if (isError) return <div>Failed to fetch posts</div>;
 
     const handleSave = () => {
-        // handle save logic
     };
 
     return (
@@ -39,12 +26,12 @@ const GenerellInfo = () => {
             {posts.length > 0 ? (
                 posts.map((post) => (
                     <PostEditor
-                        key={post.id} 
+                        key={post.id}
                         post={post}
-                        allowEdit={true}
-                        allowDelete={false}
+                        allowEdit={allowEdit}
+                        allowDelete={allowDelete}
                         onSave={handleSave}
-                        onDelete={() => {}} 
+                        onDelete={() => {}}
                     />
                 ))
             ) : (

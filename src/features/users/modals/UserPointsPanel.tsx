@@ -1,7 +1,8 @@
 import { Button, Textarea, Stack, Group, NumberInput } from '@mantine/core';
 import { useState } from 'react';
 import { updateUserPoints } from '../services/user-service';  
-import useAuth from 'src/hooks/use-auth';  
+import useAuth from 'src/hooks/use-auth';
+import { toast } from 'react-toastify';
 
 interface UserPointsEditPanelProps {
   user: { phone: string; points: number };
@@ -14,35 +15,40 @@ const UserPointsEditPanel: React.FC<UserPointsEditPanelProps> = ({ user, onSave 
   const [pointsChangeReason, setPointsChangeReason] = useState<string>('');  
 
   const handlePointsChange = async () => {
-    try {
-     
-      await updateUserPoints(user.phone, newPoints, pointsChangeReason, getUserId());
+    if (!pointsChangeReason.trim()) {
+      toast.error('Vennligst oppgi en grunn for poengendringen');
+      return;
+    }
 
+    try {
+      await updateUserPoints(user.phone, newPoints, pointsChangeReason, getUserId());
+      toast.success('Poeng oppdatert!');
       onSave();  
     } catch (error) {
-      console.error('Error changing points:', error);
+      console.error('Feil ved endring av poeng:', error);
+      toast.error('Kunne ikke oppdatere poeng. Vennligst prøv igjen.');
     }
   };
 
   return (
     <Stack gap="md">
       <NumberInput
-        label="New Points"
+        label="Nye poeng"
         value={newPoints}
         onChange={(value) => setNewPoints(Number(value || 0))}  
         min={0}
       />
-
       <Textarea
-        label="Reason for Points Change"
+        label="Grunn for poengendring"
         value={pointsChangeReason}
         onChange={(e) => setPointsChangeReason(e.currentTarget.value)}
-        placeholder="Enter reason for points change"
+        placeholder="Skriv inn grunn for poengendring"
         required
       />
-
       <Group justify="right">
-        <Button color="red" onClick={handlePointsChange}>Save Points</Button>
+        <Button color="red" onClick={handlePointsChange}>
+          Lagre poeng
+        </Button>
       </Group>
     </Stack>
   );

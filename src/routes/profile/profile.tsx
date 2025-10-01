@@ -15,23 +15,40 @@ export default function Profile() {
     const [error, setError] = useState<string | null>(null);
     const [activeTab, setActiveTab] = useState<string | null>('vaktkrav');
 
-    useEffect(() => {
+    const getPrivilegeName = (privilege: number): string => {
+        switch (privilege) {
+            case 1:
+                return 'Ordinær';
+            case 2:
+                return 'Avakt';
+            case 3:
+                return 'Superbruker';
+            default:
+                return 'Ukjent';
+        }
+    };
+
+     useEffect(() => {
         if (isAuthenticated()) {
             const userId = getUserId();
+            
             getCurrentUser(userId)
                 .then((userData) => {
-                    console.log('Fetched User:', userData);
                     setUser(userData);
-                    return getUserEventAttendances(userId);
-                })
-                .then((attendanceData) => {
-                    setEventAttendances(attendanceData);
                     setLoading(false);
                 })
                 .catch((err) => {
-                    console.error("Error fetching user data or event attendances:", err);
-                    setError(err.message || "An unexpected error occurred");
+                    console.error("Error fetching user data:", err);
+                    setError(err.message || "En uventet feil oppstod");
                     setLoading(false);
+                });
+            getUserEventAttendances(userId)
+                .then((attendanceData) => {
+                    setEventAttendances(attendanceData);
+                })
+                .catch((err) => {
+                    console.warn("Could not fetch event attendances: ", err);
+                    setEventAttendances([]);
                 });
         } else {
             setLoading(false);
@@ -39,31 +56,31 @@ export default function Profile() {
     }, [isAuthenticated, getUserId]);
 
     if (loading) {
-        return <p>Loading...</p>;
+        return <p>Laster...</p>;
     }
 
     if (error) {
-        return <p>Error loading profile: {error}</p>;
+        return <p>Feil ved lasting av profil: {error}</p>;
     }
 
     if (!user) {
-        return <p>No user data found.</p>;
+        return <p>Ingen brukerdata funnet.</p>;
     }
 
     return (
         <Container size="sm" style={{ textAlign: 'center' }}>
             <Avatar src={'default-profile-image.png'} size="xl" mx="auto" />
             <Title order={2} mt="sm">{user.name}</Title>
-            <Text color="dimmed">Privilege: {user.priveledge}</Text>
+            <Text color="dimmed">Privilegium: {getPrivilegeName(user.priveledge)}</Text>
 
             <Card withBorder radius="md" mt="xl" shadow="sm">
                 <Stack align="left" px="md" py="sm">
-                    <Text size="sm"><strong>Contact Information:</strong></Text>
-                    <Text size="sm"><strong>Phone:</strong> {formatPhoneNumber(user.phone)}</Text>
-                    <Text size="sm"><strong>Email:</strong> {user.email}</Text>
-                    <Text size="sm"><strong>Birthday:</strong> {formatBirthday(user.ssn) || 'N/A'}</Text>
-                    <Text size="sm" mt="sm"><strong>Roles: </strong></Text>
-                    <Text size="sm">{user.roles.map(role => role.description).join(', ') || 'No roles assigned'}</Text>
+                    <Text size="sm"><strong>Kontaktinformasjon:</strong></Text>
+                    <Text size="sm"><strong>Telefon:</strong> {formatPhoneNumber(user.phone)}</Text>
+                    <Text size="sm"><strong>E-post:</strong> {user.email}</Text>
+                    <Text size="sm"><strong>Fødselsdag:</strong> {formatBirthday(user.ssn) || 'Ikke tilgjengelig'}</Text>
+                    <Text size="sm" mt="sm"><strong>Roller: </strong></Text>
+                    <Text size="sm">{user.roles.map(role => role.description).join(', ') || 'Ingen roller tildelt'}</Text>
                 </Stack>
             </Card>
 
@@ -84,14 +101,14 @@ export default function Profile() {
 
                     <Tabs.Panel value="historikk" pt="xs">
                         <Stack align="left" px="md" py="sm">
-                            <Text size="sm"><strong>Event Attendances:</strong></Text>
+                            <Text size="sm"><strong>Arrangementsdeltakelse:</strong></Text>
                             <Table>
                                 <thead>
                                     <tr>
-                                        <th>Event</th>
-                                        <th>Date</th>
-                                        <th>Time</th>
-                                        <th>Role</th>
+                                        <th>Arrangement</th>
+                                        <th>Dato</th>
+                                        <th>Tid</th>
+                                        <th>Rolle</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -106,7 +123,7 @@ export default function Profile() {
                                         ))
                                     ) : (
                                         <tr>
-                                            <td colSpan={4}>No event attendances found</td>
+                                            <td colSpan={4}>Ingen arrangementsdeltakelse funnet</td>
                                         </tr>
                                     )}
                                 </tbody>

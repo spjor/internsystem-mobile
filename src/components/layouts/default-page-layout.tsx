@@ -7,32 +7,33 @@ interface DefaultPageLayoutProps {
     children?: React.ReactElement | React.ReactElement[]
 }
 
-export default function DefaultPageLayout({ title, width = "95vw", children }: DefaultPageLayoutProps) {
+export default function DefaultPageLayout({ title, width = "100%", children }: DefaultPageLayoutProps) {
     return (
-        <Container fluid>
-            <Flex 
-                direction="column" 
-                w="100%" 
+        <Container fluid style={{ maxWidth: '100vw', overflowX: 'hidden' }} px="xs">
+            <Flex
+                direction="column"
+                w="100%"
                 mih="80vh"  
-                align="center" 
+                align="center"
                 gap="sm"
             >
-                <Flex direction="column" gap="sm">
-                    <Title order={2} pt={16} ta="center" >
+                <Flex direction="column" gap="sm" w="100%">
+                    <Title order={2} pt={16} ta="center">
                         {title}
                     </Title>
                     <Center>
-                        <Divider w="460" />
+                        <Divider w="min(460px, 90vw)" />
                     </Center>
                 </Flex>
-                
+               
                 <Stack
-                    gap="sm" 
-                    mih="60vh" 
-                    w={width}
+                    gap="sm"
+                    mih="60vh"
+                    w="100%"
+                    style={{ maxWidth: typeof width === 'string' && width.includes('vw') ? width : width }}
                 >
                     {children ? <>{children}</> : <Outlet />}
-                </Stack> 
+                </Stack>
             </Flex>  
         </Container>
     );

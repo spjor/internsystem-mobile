@@ -6,12 +6,12 @@ const ENDPOINT = 'event';
 
 type CreateEventInput = {
     name: string,
-    description: string,
+    description: string | "",
     fromDate: Date,
     toDate: Date,
-    hidden: number,
     creator: string,
-    eventTypeId: number
+    eventTypeId: number,
+    eventTemplateId?: number
 }
 
 type EventCreated = {
@@ -27,21 +27,36 @@ export async function createEvent(payload: CreateEventInput): Promise<EventCreat
 type RawEventData = {
     id: number,
     name: string,
-    description: string,
+    description?: string,
     createdDate: string,
     creator: string,
     eventType: number,
     eventTypeDetails: {
         id: number,
         approveFirst: boolean,
-        hiddenPublick: number,
-        hiddenShift: number,
-        intern: number,
+        hiddenPublic: boolean,
+        hiddenShift: boolean,
+        intern: boolean,
         name: string,
     }
     fromDate: string,
     toDate: string,
-    hidden: number,
+    eventTemplateId?: number,
+    eventTemplateDetails?: {
+        id: number,
+        name: string,
+        description?: string,
+        defaultDurationHours?: number,
+        createdDate: string,
+        requiredRoles?: {
+            id: number,
+            eventTemplateId: number,
+            roleId: number,
+            requiredCount: number,
+            roleName?: string,
+            roleDescription?: string,
+        }[]
+    },
     eventAttendances: {
         eventId: number,
         userPhone: string,
@@ -50,11 +65,16 @@ type RawEventData = {
     }[]
 }
 
-function transformEvent({ createdDate, fromDate, toDate, ...other }: RawEventData) {
+function transformEvent({ createdDate, fromDate, toDate, description, eventTemplateDetails,...other }: RawEventData) {
     return {
         createdDate: new Date(createdDate),
         fromDate: new Date(fromDate),
         toDate: new Date(toDate),
+        description: description ?? '',
+        eventTemplateDetails: eventTemplateDetails ? {
+            ...eventTemplateDetails,
+            createdDate: new Date(eventTemplateDetails.createdDate)
+        } : undefined,
         ...other
     }
 }
@@ -77,8 +97,8 @@ type UpdateEventInput = {
     description: string,
     fromDate: Date,
     toDate: Date,
-    hidden: number,
     eventTypeId: number,
+    eventTemplateId?: number
 }
 
 export async function updateEvent({ id, ...payload }: UpdateEventInput): Promise<Event> {
@@ -162,4 +182,18 @@ export async function requestJoinShift(shiftId: number): Promise<ShiftRequestSta
     const { data } = await api.post(`shift/${shiftId}/join`);
     
     return data.status;
+}
+
+type CloneEventInput = {
+    name: string,
+    description: string,
+    fromDate: Date,
+    toDate: Date,
+    creator: string,
+    eventTypeId: number,
+}
+
+export async function cloneEvent(sourceEventId: number, payload: CloneEventInput): Promise<EventCreated> {
+    const { data } = await api.post(`event/clone/${sourceEventId}`, payload);
+    return data;
 }
