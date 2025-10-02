@@ -24,11 +24,14 @@ export default function BulkShiftEditor({
   onClose,
   onSuccess 
 }: BulkShiftEditorProps) {
+  
+  const firstSelectedShift = shifts.find(s => selectedShiftIds.includes(s.id));
+  
   const bulkForm = useForm({
     mode: "controlled",
     initialValues: {
-      fromDate: null as Date | null,
-      toDate: null as Date | null,
+      fromDate: firstSelectedShift?.fromDate || null as Date | null,
+      toDate: firstSelectedShift?.toDate || null as Date | null,
     },
     validate: {
       fromDate: (value) => {
@@ -50,10 +53,16 @@ export default function BulkShiftEditor({
   });
 
   useEffect(() => {
-    if (opened) {
-      bulkForm.reset();
+    if (opened && selectedShiftIds.length > 0) {
+      const firstShift = shifts.find(s => selectedShiftIds.includes(s.id));
+      if (firstShift) {
+        bulkForm.setValues({
+          fromDate: new Date(firstShift.fromDate),
+          toDate: new Date(firstShift.toDate)
+        });
+      }
     }
-  }, [opened]);
+  }, [opened, selectedShiftIds]);
 
   const handleFromDateChange = (date: Date | null) => {
     bulkForm.setFieldValue("fromDate", date);
