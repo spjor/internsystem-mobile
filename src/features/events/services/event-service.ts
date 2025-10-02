@@ -161,10 +161,14 @@ type UpdateEventShiftInput = {
 }
 
 export async function updateEventShift({ id, ...payload }: UpdateEventShiftInput): Promise<Shift> {
-    const { data } = await api.put(`shift/${id}`, payload);
-
-    const shift = transformEventShift(data);
+    const adjustedPayload = {
+        ...payload,
+        fromDate: new Date(payload.fromDate.getTime() - payload.fromDate.getTimezoneOffset() * 60000),
+        toDate: new Date(payload.toDate.getTime() - payload.toDate.getTimezoneOffset() * 60000)
+    };
     
+    const { data } = await api.put(`shift/${id}`, adjustedPayload);
+    const shift = transformEventShift(data);
     return shift;
 }
 

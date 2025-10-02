@@ -23,12 +23,21 @@ export default function CreateEventShiftForm({ eventId, initialFromDate, initial
     
     const createShifts = useCreateEventShifts();
 
+    
     const handleSubmit = (input: typeof form.values) => {
+
+        const fromDate = new Date(input.fromDate);
+        const toDate = new Date(input.toDate);
+        
+        // Adjust for timezone offset to maintain the time the user selected
+        const adjustedFromDate = new Date(fromDate.getTime() - fromDate.getTimezoneOffset() * 60000);
+        const adjustedToDate = new Date(toDate.getTime() - toDate.getTimezoneOffset() * 60000);
+        
         const data = {
             eventId: eventId,
             role: input.role,
-            fromDate: input.fromDate,
-            toDate: input.toDate,
+            fromDate: adjustedFromDate,
+            toDate: adjustedToDate,
             amount: input.amount
         }
 
