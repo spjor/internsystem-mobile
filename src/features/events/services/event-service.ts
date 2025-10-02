@@ -19,10 +19,15 @@ type EventCreated = {
 }
 
 export async function createEvent(payload: CreateEventInput): Promise<EventCreated> {
-    const { data } = await api.post(ENDPOINT, payload);
-
+    const adjustedPayload = {
+        ...payload,
+        fromDate: new Date(payload.fromDate.getTime() - payload.fromDate.getTimezoneOffset() * 60000),
+        toDate: new Date(payload.toDate.getTime() - payload.toDate.getTimezoneOffset() * 60000)
+    };
+    
+    const { data } = await api.post(ENDPOINT, adjustedPayload);
     return data;
-}   
+}
 
 type RawEventData = {
     id: number,
@@ -198,6 +203,12 @@ type CloneEventInput = {
 }
 
 export async function cloneEvent(sourceEventId: number, payload: CloneEventInput): Promise<EventCreated> {
-    const { data } = await api.post(`event/clone/${sourceEventId}`, payload);
+    const adjustedPayload = {
+        ...payload,
+        fromDate: new Date(payload.fromDate.getTime() - payload.fromDate.getTimezoneOffset() * 60000),
+        toDate: new Date(payload.toDate.getTime() - payload.toDate.getTimezoneOffset() * 60000)
+    };
+    
+    const { data } = await api.post(`event/clone/${sourceEventId}`, adjustedPayload);
     return data;
 }
